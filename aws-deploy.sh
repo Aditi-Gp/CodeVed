@@ -51,7 +51,11 @@ build_and_push() {
     local IMAGE_TAG="${ECR_BASE_URL}/${IMAGE_NAME}:latest"
     
     echo -e "${GREEN}Building ${SERVICE}...${NC}"
-    docker build -t $IMAGE_NAME -f $SERVICE/Dockerfile $SERVICE/
+    local context="$SERVICE/"
+    if [ "$SERVICE" = "server" ]; then
+        context="."
+    fi
+    docker build -t "$IMAGE_NAME" -f "$SERVICE/Dockerfile" "$context"
     
     echo -e "${GREEN}Tagging ${IMAGE_NAME}...${NC}"
     docker tag $IMAGE_NAME:latest $IMAGE_TAG

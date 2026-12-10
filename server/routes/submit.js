@@ -1,259 +1,79 @@
-/**
- * Submission route - Handles problem submissions with multi-language support
- * Uses the new modular executor system for secure, sandboxed execution
- */
-
 import express from 'express';
+import mongoose from 'mongoose';
 import Problem from '../models/Problem.js';
-import User from '../models/User.js';
 import Submission from '../models/Submission.js';
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
-import { v4 as uuid } from 'uuid';
-import { getExecutor, isLanguageSupported } from '../../backend/executors/index.js';
-import { generateFile } from '../../backend/generateFile.js';
-import { generateInputFile } from '../../backend/generateInputFile.js';
+import { isLanguageSupported } from '../../backend/executors/index.js';
 import { logger } from '../../backend/utils/logger.js';
 import { authenticate } from '../middleware/auth.js';
+import { judgeSubmission, verdicts } from '../services/judgeSubmission.js';
 
 const router = express.Router();
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-const inputPath = path.join(__dirname, '../../backend/inputs');
-const codePath = path.join(__dirname, '../../backend/codes');
-
-if (!fs.existsSync(inputPath)) fs.mkdirSync(inputPath, { recursive: true });
-if (!fs.existsSync(codePath)) fs.mkdirSync(codePath, { recursive: true });
-
-// Execution configuration
-const EXECUTION_CONFIG = {
-  timeout: 10000, // 10s per test case
-  memoryLimit: 256 * 1024 * 1024, // 256MB
-  maxOutputSize: 10 * 1024 * 1024, // 10MB
-};
-
-const sanitizeSubmissionError = (message) => message
-  .replaceAll(process.cwd(), '[workspace]')
-  .replace(/[A-Z]:\\[^\r\n ]+/gi, '[path]')
-  .replace(/\/[^\r\n ]+\/(?:codes|inputs|outputs)\/[^\r\n ]+/g, '[path]');
-
-/**
- * Submit solution to a problem
- * Requires authentication
- * Rate limited to prevent abuse
- */
 router.post('/:id', authenticate, async (req, res) => {
-  const requestId = req.id || uuid();
-  const { code, language = 'cpp' } = req.body;
   const { id } = req.params;
-  const userId = req.userId;
+  const { code, language = 'cpp' } = req.body ?? {};
+  const requestId = req.id;
 
-  logger.info('Submission request', { 
-    requestId, 
-    problemId: id, 
-    language, 
-    userId,
-    codeLength: code?.length || 0 
-  });
-
-  // Input validation
-  if (!code || typeof code !== 'string' || code.trim() === '') {
-    return res.status(400).json({ 
-      error: 'Empty code! Please provide code to submit.',
-      requestId,
-    });
+  if (!mongoose.isObjectIdOrHexString(id)) {
+    return res.status(400).json({ error: 'Invalid problem ID', requestId });
   }
-
-  // Validate language support
+  if (typeof code !== 'string' || !code.trim() || Buffer.byteLength(code) > 100 * 1024) {
+    return res.status(400).json({ error: 'Provide code up to 100 KB', requestId });
+  }
   if (!isLanguageSupported(language)) {
-    return res.status(400).json({ 
-      error: `Unsupported language: ${language}`,
-      requestId,
-    });
+    return res.status(400).json({ error: 'Unsupported language', requestId });
   }
+  const normalizedLanguage = language.toLowerCase();
 
   try {
-    const problem = await Problem.findById(id);
-    if (!problem) {
-      logger.warn('Problem not found', { requestId, problemId: id });
-      return res.status(404).json({ error: 'Problem not found', requestId });
-    }
+    const problem = await Problem.findById(id).lean();
+    if (!problem) return res.status(404).json({ error: 'Problem not found', requestId });
 
-    logger.info('Processing submission', { 
-      requestId, 
-      problemId: id, 
-      language, 
-      testCasesCount: problem.testCases.length 
+    const { verdict, results } = await judgeSubmission({
+      code,
+      language: normalizedLanguage,
+      testCases: problem.testCases,
     });
+    const infrastructureFailure = verdict === verdicts.infrastructure;
 
-    const results = [];
-    const executor = getExecutor(language, EXECUTION_CONFIG);
-    const normalizedLanguage = language.toLowerCase();
-    const filesToCleanup = [];
-
-    let filePath;
-    let compiledExecutablePath;
-    try {
-      filePath = await generateFile(language, code);
-      filesToCleanup.push(filePath);
-
-      if (['cpp', 'java'].includes(normalizedLanguage)) {
-        compiledExecutablePath = await executor.compile(filePath, requestId);
-        if (compiledExecutablePath && compiledExecutablePath !== filePath) {
-          filesToCleanup.push(compiledExecutablePath);
-        }
-      }
-    } catch (err) {
-      logger.error('Failed to prepare submission files', { requestId, language, error: err.message });
-      throw err;
-    }
-
-    // Process each test case
-    for (let i = 0; i < problem.testCases.length; i++) {
-      const testCase = problem.testCases[i];
-      const testCaseId = `${requestId}-${i}`;
-      
-      logger.info('Processing test case', { requestId, testCaseId, testCaseIndex: i });
-
-      let inputFilePath;
-
-      try {
-        inputFilePath = await generateInputFile(testCase.input);
-
-        const executablePath = compiledExecutablePath || filePath;
-        const output = await executor.runOnly(executablePath, inputFilePath, testCaseId);
-        const actual = output.trim();
-        const expected = testCase.output.trim();
-        const passed = actual === expected;
-
-        results.push({ 
-          input: testCase.input, 
-          expected, 
-          actual, 
-          passed,
-          testCaseIndex: i,
-        });
-
-        logger.info('Test case completed', { 
-          requestId, 
-          testCaseId, 
-          passed,
-          testCaseIndex: i,
-        });
-      } catch (err) {
-        logger.error('Test case execution failed', { 
-          requestId, 
-          testCaseId, 
-          error: err.message,
-          testCaseIndex: i,
-        });
-
-        results.push({ 
-          input: testCase.input, 
-          expected: testCase.output, 
-          actual: err.message, 
-          passed: false,
-          testCaseIndex: i,
-        });
-      } finally {
-        try {
-          if (inputFilePath && fs.existsSync(inputFilePath)) await fs.promises.unlink(inputFilePath);
-        } catch (cleanupErr) {
-          logger.warn('Input cleanup failed', { requestId, testCaseId: `${requestId}-${i}`, error: cleanupErr.message });
-        }
-      }
-    }
-
-    try {
-      await executor.cleanup(filesToCleanup);
-    } catch (cleanupErr) {
-      logger.warn('Final cleanup failed', { requestId, error: cleanupErr.message });
-    }
-
-    const passedAll = results.every(r => r.passed);
-    const verdict = passedAll ? 'Accepted' : 'Wrong Answer';
-    const status = passedAll ? 'success' : 'failed';
-
-    // Update user progress
-    try {
-      const user = await User.findById(userId);
-      if (user) {
-        user.progress.totalAttempted += 1;
-        if (passedAll) {
-          user.progress.totalSolved += 1;
-          
-          // Update topic-wise stats
-          if (problem.topics && Array.isArray(problem.topics)) {
-            problem.topics.forEach((topic) => {
-              if (user.progress.topicWise[topic] !== undefined) {
-                user.progress.topicWise[topic] += 1;
-              }
-            });
-          }
-          
-          // Update difficulty stats
-          if (problem.difficulty && user.progress.difficultyWise[problem.difficulty] !== undefined) {
-            user.progress.difficultyWise[problem.difficulty] += 1;
-          }
-        }
-        await user.save();
-      }
-    } catch (progressErr) {
-      logger.warn('Failed to update user progress', { 
-        requestId, 
-        error: progressErr.message 
-      });
-    }
-
-    // Save submission to database
-    try {
-      const submission = new Submission({
-        userId,
-        problemId: id,
-        problemName: problem.name || 'Unknown Problem',
-        code,
-        language,
-        verdict,
-        status,
-      });
-      await submission.save();
-    } catch (submissionErr) {
-      logger.warn('Failed to save submission', { 
-        requestId, 
-        error: submissionErr.message 
-      });
-    }
-
-    logger.info('Submission completed', { 
-      requestId, 
-      problemId: id, 
-      language, 
+    const submission = await Submission.create({
+      userId: req.userId,
+      problemId: id,
+      problemName: problem.name || 'Unknown Problem',
+      code,
+      language: normalizedLanguage,
       verdict,
-      passedTests: results.filter(r => r.passed).length,
-      totalTests: results.length,
+      status: infrastructureFailure ? 'error' : verdict === verdicts.accepted ? 'success' : 'failed',
     });
 
-    res.json({ 
-      verdict, 
+    logger.info('Submission recorded', { requestId, submissionId: submission.id, verdict });
+    return res.status(infrastructureFailure ? 503 : 200).json({
+      submissionId: submission.id,
+      verdict,
       results,
-      language,
+      language: normalizedLanguage,
       requestId,
+      ...(infrastructureFailure && { error: 'The judge could not complete this submission' }),
     });
-  } catch (err) {
-    logger.error('Submission failed', { 
-      requestId, 
-      problemId: id, 
-      error: err.message,
-      stack: err.stack,
-    });
-    res.status(500).json({ 
-      error: 'Submission failed', 
-      requestId,
-      details: process.env.NODE_ENV === 'development' ? sanitizeSubmissionError(err.message || '') : undefined,
-    });
+  } catch (error) {
+    logger.error('Submission could not be recorded', { requestId, problemId: id, errorType: error.name });
+    return res.status(503).json({ error: 'Submission could not be recorded', requestId });
+  }
+});
+
+router.get('/:id', authenticate, async (req, res) => {
+  if (!mongoose.isObjectIdOrHexString(req.params.id)) {
+    return res.status(400).json({ error: 'Invalid submission ID' });
+  }
+  try {
+    const submission = await Submission.findOne({ _id: req.params.id, userId: req.userId })
+      .select('problemId problemName language verdict status submittedAt')
+      .lean();
+    if (!submission) return res.status(404).json({ error: 'Submission not found' });
+    return res.json(submission);
+  } catch (error) {
+    logger.error('Submission lookup failed', { requestId: req.id, errorType: error.name });
+    return res.status(503).json({ error: 'Submission history is unavailable' });
   }
 });
 

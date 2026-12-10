@@ -75,22 +75,28 @@ function ProblemDetailsApp() {
     setVerdict({ type: "running", title: "Pending execution..." });
     try {
       if (action === "run") {
+        if (input || !problem.examples?.length) {
+          const response = await runCode(language, code, input);
+          setVerdict({ type: "success", title: "Run completed", output: response.output });
+          return;
+        }
+
         const results = [];
-        for (const testCase of problem?.testCases || []) {
+        for (const testCase of problem?.examples || []) {
           const response = await runCode(language, code, testCase.input || "");
           const actual = (response.output || "").trim();
           const expected = (testCase.output || "").trim();
           results.push({ input: testCase.input, expected, actual, passed: actual === expected });
         }
         const passed = results.length > 0 && results.every((result) => result.passed);
-        setVerdict({ type: passed ? "success" : "fail", title: passed ? "✓ All test cases passed" : "✗ Some test cases failed", passed, results });
+        setVerdict({ type: passed ? "success" : "fail", title: passed ? "✓ All public examples passed" : "✗ Some public examples failed", passed, results });
       } else {
         const response = await submitCode(problem?._id, language, code);
         const passed = response.verdict === "Accepted";
         setVerdict({ type: passed ? "success" : "fail", title: passed ? "✓ Accepted" : `✗ ${response.verdict || "Submission failed"}`, passed, results: response.results || [] });
       }
     } catch (requestError) {
-      setVerdict({ type: "fail", title: requestError.message || "Execution failed. Check that the backend is running." });
+      setVerdict({ type: "fail", title: requestError.verdict || requestError.message || "Execution failed. Check that the backend is running." });
     } finally {
       setRunning(false);
     }
@@ -116,7 +122,7 @@ function ProblemDetailsApp() {
             <span className="grid h-6 w-6 -rotate-1 place-items-center border-[1.5px] border-[var(--ink)] font-mono text-[11px]">&lt;/&gt;</span>
             CodeVed
           </a>
-          <nav className="hidden gap-[30px] text-sm text-[var(--muted)] md:flex"><a href="/problemlist" className="font-semibold text-[var(--ink)]">Problems</a><a href="/compiler">Compiler</a><a href="/">Learn</a></nav>
+          <nav className="hidden gap-[30px] text-sm text-[var(--muted)] md:flex"><a href="/problemlist" className="font-semibold text-[var(--ink)]">Problems</a><a href="/compiler">Compiler</a><a href="/#curriculum">Learn</a></nav>
           <div className="hidden items-center gap-[18px] sm:flex">{authenticated ? <button onClick={() => { clearSession(); setAuthenticated(false); }} className="text-sm text-[var(--muted)]">Log out</button> : <a href="/login&register" className="text-sm text-[var(--muted)]">Sign in</a>}<a href="/dashboard" className="border border-[var(--ink)] bg-[var(--white)] px-4 py-2 font-sans text-[13px] font-semibold shadow-[2px_2px_0_var(--ink)]">Dashboard ↗</a></div>
         </div>
       </header>
@@ -125,7 +131,7 @@ function ProblemDetailsApp() {
         {loading && <div className="absolute inset-0 z-10 flex items-center justify-center bg-[var(--paper)] font-mono text-lg font-semibold text-[var(--muted)]">Loading Problem...</div>}
         <section ref={leftPaneRef} style={{ "--left-pane-width": `${leftWidth}%` }} className="flex min-h-[520px] flex-none flex-col overflow-auto border border-[var(--ink)] bg-[var(--white)] pb-6 shadow-[6px_6px_0_rgba(24,23,20,.08)] lg:w-[var(--left-pane-width)] lg:overflow-auto">
           <div className="sticky top-0 z-[2] border-b border-[var(--line)] bg-[var(--paper2)] px-6 py-5"><h1 className="mb-2 font-serif text-[28px] font-medium leading-tight tracking-[-.02em]">{problem?.name || "Problem unavailable"}</h1><span className="inline-block border border-[var(--ink)] bg-[var(--acid)] px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-[.05em]">{problem?.difficulty || "Unspecified"}</span></div>
-          <div className="p-6 text-[15px] leading-[1.7]"><p className="mb-4 whitespace-pre-wrap">{problem?.statement || "This problem could not be loaded. Return to the problem list and choose another problem."}</p>{problem?.testCases?.length > 0 && <><h2 className="mb-4 mt-8 text-lg font-semibold">Examples</h2>{problem.testCases.slice(0, 3).map((testCase, index) => <CodeBlock key={index}><strong>Input:</strong> {testCase.input}{`\n`}<strong>Output:</strong> {testCase.output}</CodeBlock>)}</>}</div>
+          <div className="p-6 text-[15px] leading-[1.7]"><p className="mb-4 whitespace-pre-wrap">{problem?.statement || "This problem could not be loaded. Return to the problem list and choose another problem."}</p>{problem?.examples?.length > 0 && <><h2 className="mb-4 mt-8 text-lg font-semibold">Examples</h2>{problem.examples.slice(0, 3).map((testCase, index) => <CodeBlock key={index}><strong>Input:</strong> {testCase.input}{`\n`}<strong>Output:</strong> {testCase.output}</CodeBlock>)}</>}</div>
           {aiMessage && <div className="mt-auto border-y border-[var(--green)] bg-[#f0f7f4]"><div className="bg-[var(--green)] px-4 py-2.5 font-mono text-[11px] font-semibold uppercase text-[var(--white)]">✨ CodeVed AI // Explanation</div><div className="whitespace-pre-wrap p-5 text-sm leading-[1.6]">{aiMessage}</div></div>}
         </section>
         <button type="button" aria-label="Resize problem description pane" onPointerDown={() => setResizing(true)} className={`group hidden w-2 shrink-0 cursor-col-resize items-center justify-center lg:flex ${resizing ? "bg-[var(--orange)]" : "bg-transparent hover:bg-[var(--line)]"}`}>
@@ -148,7 +154,7 @@ function ProblemDetailsApp() {
 function CodeBlock({ children }) { return <pre className="mb-4 overflow-x-auto border border-[var(--line)] border-l-4 border-l-[var(--orange)] bg-[var(--paper2)] p-4 font-mono text-[13px]">{children}</pre>; }
 function Verdict({ verdict, onClose }) {
   const isRunning = verdict.type === "running";
-  return <div className="max-h-[45%] shrink-0 overflow-y-auto border-t border-[var(--ink)] bg-[var(--white)]"><div className="sticky top-0 z-[2] flex items-center justify-between border-b border-[var(--line)] bg-[var(--paper2)] px-5 py-3 font-mono text-[13px] font-semibold"><span>Execution Result</span><button onClick={onClose} className="text-lg leading-none">×</button></div><div className="p-5"><div className={`mb-5 flex items-center gap-3 border px-4 py-3 font-sans text-[15px] font-semibold ${isRunning ? "border-[var(--muted)] bg-[var(--paper)] text-[var(--ink)]" : verdict.type === "success" ? "border-[var(--green)] bg-[#eef7f4] text-[var(--green)]" : "border-[var(--red)] bg-[#fff2ef] text-[var(--red)]"}`}>{verdict.title}</div>{verdict.results?.map((result, index) => <div key={`${result.input}-${index}`} className={`mb-4 border border-[var(--line)] border-l-4 p-4 font-mono text-[13px] ${result.passed ? "border-l-[var(--green)] bg-[#f9fdfa]" : "border-l-[var(--red)] bg-[#fffaf9]"}`}><span className="mb-1 block text-[11px] uppercase text-[var(--muted)]">Test Case {index + 1}</span><div className="break-all">Input: {result.input}</div><div>Expected: {result.expected}</div><div>Actual: {result.actual}</div></div>)}</div></div>;
+  return <div className="max-h-[45%] shrink-0 overflow-y-auto border-t border-[var(--ink)] bg-[var(--white)]"><div className="sticky top-0 z-[2] flex items-center justify-between border-b border-[var(--line)] bg-[var(--paper2)] px-5 py-3 font-mono text-[13px] font-semibold"><span>Execution Result</span><button onClick={onClose} className="text-lg leading-none">×</button></div><div className="p-5"><div className={`mb-5 flex items-center gap-3 border px-4 py-3 font-sans text-[15px] font-semibold ${isRunning ? "border-[var(--muted)] bg-[var(--paper)] text-[var(--ink)]" : verdict.type === "success" ? "border-[var(--green)] bg-[#eef7f4] text-[var(--green)]" : "border-[var(--red)] bg-[#fff2ef] text-[var(--red)]"}`}>{verdict.title}</div>{verdict.output !== undefined && <pre className="whitespace-pre-wrap">{verdict.output}</pre>}{verdict.results?.map((result, index) => <div key={`${result.input}-${index}`} className={`mb-4 border border-[var(--line)] border-l-4 p-4 font-mono text-[13px] ${result.passed ? "border-l-[var(--green)] bg-[#f9fdfa]" : "border-l-[var(--red)] bg-[#fffaf9]"}`}><span className="mb-1 block text-[11px] uppercase text-[var(--muted)]">Test Case {index + 1}</span><div className="break-all">Input: {result.input}</div><div>Expected: {result.expected}</div><div>Actual: {result.actual}</div></div>)}</div></div>;
 }
 
 createRoot(document.getElementById("root")).render(<ProblemDetailsApp />);

@@ -11,7 +11,7 @@ const problems = [
     statement: "Read two integers and print their sum.",
     difficulty: "Easy",
     testCases: [
-      { input: "2 3", output: "5" },
+      { input: "2 3", output: "5", isPublic: true },
       { input: "100 50", output: "150" }
     ]
   },
@@ -20,7 +20,7 @@ const problems = [
     statement: "Print the factorial of a number N.",
     difficulty: "Easy",
     testCases: [
-      { input: "5", output: "120" },
+      { input: "5", output: "120", isPublic: true },
       { input: "1", output: "1" }
     ]
   },
@@ -29,7 +29,7 @@ const problems = [
     statement: "Check if the given string is a palindrome.",
     difficulty: "Medium",
     testCases: [
-      { input: "madam", output: "YES" },
+      { input: "madam", output: "YES", isPublic: true },
       { input: "hello", output: "NO" }
     ]
   },
@@ -38,7 +38,7 @@ const problems = [
     statement: "Compute the GCD of two numbers.",
     difficulty: "Medium",
     testCases: [
-      { input: "12 18", output: "6" },
+      { input: "12 18", output: "6", isPublic: true },
       { input: "100 25", output: "25" }
     ]
   },
@@ -47,25 +47,22 @@ const problems = [
     statement: "Count the number of digits in a given number.",
     difficulty: "Easy",
     testCases: [
-      { input: "12345", output: "5" },
+      { input: "12345", output: "5", isPublic: true },
       { input: "0", output: "1" }
     ]
   }
 ];
 
-mongoose.connect(process.env.MONGO_URI || 'mongodb://localhost:27017/algou'
-, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true
-}).then(async () => {
-  console.log("Connected to MongoDB");
 
-  await Problem.deleteMany(); 
-  await Problem.insertMany(problems);
-
-  console.log("Inserted problems successfully");
-  process.exit();
-}).catch(err => {
-  console.error("Error:", err);
-  process.exit(1);
-});
+try {
+  await mongoose.connect(process.env.MONGO_URI || 'mongodb://localhost:27017/algou');
+  for (const problem of problems) {
+    await Problem.updateOne({ name: problem.name }, { $setOnInsert: problem }, { upsert: true });
+  }
+  console.log('Sample problems are available');
+} catch (error) {
+  console.error('Could not seed sample problems:', error.message);
+  process.exitCode = 1;
+} finally {
+  await mongoose.disconnect();
+}

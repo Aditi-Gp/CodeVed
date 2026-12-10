@@ -4,6 +4,7 @@
  */
 
 import express from 'express';
+import { getSubmissionProgress } from '../services/submissionProgress.js';
 import mongoose from 'mongoose'; // IMPORT MONGOOSE FOR ObjectId CASTING
 import User from '../models/User.js';
 import Submission from '../models/Submission.js';
@@ -30,22 +31,7 @@ router.get('/me/dashboard', authenticate, async (req, res) => {
       });
     }
 
-    // Get user progress
-    const progress = user.progress || {
-      totalSolved: 0,
-      totalAttempted: 0,
-      streak: 0,
-      topicWise: {},
-      difficultyWise: {},
-    };
-
-    // Calculate accuracy
-    const accuracy = progress.totalAttempted > 0
-      ? ((progress.totalSolved / progress.totalAttempted) * 100).toFixed(2)
-      : '0.00';
-
-    // Get total submissions count
-    const totalSubmissions = await Submission.countDocuments({ userId });
+    const { progress, accuracy } = await getSubmissionProgress(userId, user.progress);
 
     // Get recent submissions (last 5)
     const recentSubmissions = await Submission.find({ userId })
@@ -115,8 +101,8 @@ router.get('/me/dashboard', authenticate, async (req, res) => {
         analytics: {
           totalAttempted: progress.totalAttempted || 0,
           problemsSolved: progress.totalSolved || 0,
-          accuracy: parseFloat(accuracy),
-          totalSubmissions: totalSubmissions,
+          accuracy,
+          totalSubmissions: progress.totalAttempted,
           streakDays: progress.streak || 0,
           topicWise: progress.topicWise || {},
           difficultyWise: progress.difficultyWise || {},

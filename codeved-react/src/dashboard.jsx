@@ -20,6 +20,7 @@ function DashboardApp() {
       setData({
         totalSolved: analytics.problemsSolved,
         totalAttempted: analytics.totalAttempted,
+        accuracy: analytics.accuracy,
         streakDays: analytics.streakDays || 0,
         topics: Object.entries(analytics.topicWise || {}),
         difficulties: Object.entries(analytics.difficultyWise || {}),
@@ -79,7 +80,7 @@ function StateView({ view }) {
 }
 
 function DashboardData({ data }) {
-  const accuracy = data.totalAttempted ? `${((data.totalSolved / data.totalAttempted) * 100).toFixed(1)}%` : "NaN%";
+  const accuracy = `${(data.accuracy ?? 0).toFixed(1)}%`;
   return (
     <div className="animate-[slideUp_.5s_ease]">
       <div className="relative mb-[60px] pt-5">

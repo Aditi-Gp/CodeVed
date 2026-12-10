@@ -33,8 +33,8 @@ function ProblemListApp() {
           <nav className={`${menuOpen ? "flex" : "hidden"} absolute left-0 right-0 top-[72px] flex-col gap-5 border-b border-[var(--line)] bg-[var(--paper)] px-6 py-[22px] text-sm text-[var(--muted)] md:static md:flex md:flex-row md:gap-[30px] md:border-0 md:bg-transparent md:p-0`}>
             <a href="/problemlist" className="font-semibold text-[var(--ink)]">Problems</a>
             <a href="/compiler">Compiler</a>
-            <a href="/">Learn</a>
-            <a href="/">Mentors</a>
+            <a href="/#curriculum">Learn</a>
+            <a href="/#mentors">Mentors</a>
           </nav>
           <div className="hidden items-center gap-[18px] md:flex">
             <a href="/login&register" className="text-sm text-[var(--muted)] hover:text-[var(--ink)]">Sign in</a>

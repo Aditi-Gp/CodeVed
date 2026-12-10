@@ -13,8 +13,8 @@ const templates = {
 
 const languages = [
   ["cpp", "C++ (GCC)"],
-  ["java", "Java (JDK 21)"],
-  ["python", "Python (3.11)"],
+  ["java", "Java"],
+  ["python", "Python"],
 ];
 
 function CompilerApp() {
@@ -52,11 +52,12 @@ function CompilerApp() {
     try {
       const response = await executeCode(language, code, input);
       setOutput(response.output || "");
-      setStatus(`Executed in ${response.executionTime ?? "?"}ms`);
+      setStatus(Number.isFinite(response.executionTime) ? `Server time ${response.executionTime} ms` : "Run completed");
     } catch (requestError) {
       setOutput("");
       setError(requestError.message);
-      setStatus("Runtime Error");
+      const statuses = { compile: "Compilation Error", runtime: "Runtime Error", timeout: "Time Limit Exceeded" };
+      setStatus(statuses[requestError.kind] || "Execution unavailable");
     } finally {
       setRunning(false);
     }
@@ -73,8 +74,8 @@ function CompilerApp() {
           <nav className={`${menuOpen ? "flex" : "hidden"} absolute left-0 right-0 top-[72px] flex-col gap-5 border-b border-[var(--line)] bg-[var(--paper)] px-8 py-[22px] text-sm text-[var(--muted)] md:static md:flex md:flex-row md:gap-[30px] md:border-0 md:bg-transparent md:p-0`}>
             <a href="/problemlist">Problems</a>
             <a href="/compiler" className="font-semibold text-[var(--ink)]">Compiler</a>
-            <a href="/">Learn</a>
-            <a href="/">Mentors</a>
+            <a href="/#curriculum">Learn</a>
+            <a href="/#mentors">Mentors</a>
           </nav>
           <div className="hidden items-center gap-[18px] md:flex">
             <a href="/login&register" className="text-sm text-[var(--muted)] hover:text-[var(--ink)]">Sign in</a>
