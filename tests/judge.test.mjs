@@ -31,6 +31,7 @@ async function startService(directory, script, env = {}) {
       EXECUTION_TIMEOUT: '1500',
       COMPILATION_TIMEOUT: '15000',
       MAX_OUTPUT_SIZE: '4096',
+      OPENAI_API_KEY: '',
       TMP: workspace,
       TEMP: workspace,
       TMPDIR: workspace,
@@ -129,7 +130,7 @@ after(async () => {
   }
 });
 
-test('publishes only explicitly public examples and rejects unauthenticated submissions', async () => {
+test('starts without AI credentials, publishes only public examples, and requires submission auth', async () => {
   const list = await request(api, '/api/problems');
   const detail = await request(api, `/api/problems/${problemId}`);
   assert.equal(list.status, 200);
@@ -141,6 +142,13 @@ test('publishes only explicitly public examples and rejects unauthenticated subm
     method: 'POST', body: { code: validCode, language: 'python' },
   });
   assert.equal(denied.status, 401);
+  for (const service of [api, runner]) {
+    const explanation = await request(service, '/api/explain', {
+      method: 'POST', body: { code: validCode, language: 'python' },
+    });
+    assert.equal(explanation.status, 503);
+    assert.match(explanation.body.error, /not configured/);
+  }
 });
 
 test('records two concurrent accepted attempts as one unique solve and retrieves the verdict', async () => {

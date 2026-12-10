@@ -15,10 +15,8 @@ dotenv.config();
 
 const router = express.Router();
 
-// Initialize OpenAI client with latest API
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
+const apiKey = process.env.OPENAI_API_KEY?.trim();
+const openai = apiKey ? new OpenAI({ apiKey }) : null;
 
 // Configuration
 const AI_CONFIG = {
@@ -68,6 +66,10 @@ async function callWithRetry(apiCall, retries = AI_CONFIG.maxRetries, requestId 
  * Generate code explanation using OpenAI
  */
 router.post('/', rateLimiters.ai, optionalAuth, async (req, res) => {
+  if (!openai) {
+    return res.status(503).json({ success: false, error: 'AI explanations are not configured' });
+  }
+
   const requestId = req.id || 'unknown';
   const { code, language = 'unknown' } = req.body;
   const userId = req.userId || req.ip;

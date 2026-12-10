@@ -46,11 +46,8 @@ dotenv.config();
 
 const router = express.Router();
 
-const configuration = new Configuration({
-  apiKey: process.env.OPENAI_API_KEY,
-});
-
-const openai = new OpenAIApi(configuration);
+const apiKey = process.env.OPENAI_API_KEY?.trim();
+const openai = apiKey ? new OpenAIApi(new Configuration({ apiKey })) : null;
 
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 async function callWithRetry(apiCall, retries = 3) {
@@ -68,6 +65,10 @@ async function callWithRetry(apiCall, retries = 3) {
 }
 
 router.post('/', async (req, res) => {
+  if (!openai) {
+    return res.status(503).json({ success: false, error: 'AI explanations are not configured' });
+  }
+
   const { code } = req.body;
 
   // GUARDRAIL 1: Input Validation & Size Limit
