@@ -22,23 +22,21 @@ const snippets = {
     ["06", <>{"      "}<span className="text-[#ff9d7a]">return</span> {"{"}seen[target - nums[i]], i{"}"}</>],
     ["07", <>{"    "}seen[nums[i]] = i;</>],
   ],
-  js: [
-    ["01", <span className="text-[#77736c] italic">// keep the useful past nearby</span>],
-    ["02", <><span className="text-[#ff9d7a]">function</span> <span className="text-[#d9ff5a]">twoSum</span>(nums, target) {"{"}</>],
-    ["03", <>{"  "}<span className="text-[#ff9d7a]">const</span> seen = <span className="text-[#ff9d7a]">new</span> Map();</>],
-    ["04", <>{"  "}<span className="text-[#ff9d7a]">for</span> (<span className="text-[#ff9d7a]">let</span> i = <span className="text-[#e9be73]">0</span>; i &lt; nums.length; i++) {"{"}</>],
-    ["05", <>{"    "}<span className="text-[#ff9d7a]">if</span> (seen.has(target - nums[i]))</>],
-    ["06", <>{"      "}<span className="text-[#ff9d7a]">return</span> [seen.get(target - nums[i]), i];</>],
-    ["07", <>{"    "}seen.set(nums[i], i);</>],
+  java: [
+    ["01", <>public class Main {"{"}</>],
+    ["02", <>{"  "}public static void main(String[] args) {"{"}</>],
+    ["03", <>{"    "}System.out.println("CodeVed is ready");</>],
+    ["04", <>{"  }"}</>],
+    ["05", <>{"}"}</>],
   ],
 };
 
-const languages = ["Python","C++","java21","JavaScript","Rust","Go","Kotlin","TypeScript","Swift","Ruby","Scala","PHP","C#","Haskell","Elixir"];
+const languages = ["Python", "C++", "Java"];
 
 const runnableSnippets = {
   py: 'print("CodeVed is ready")',
   cpp: '#include <iostream>\nint main() { std::cout << "CodeVed is ready"; return 0; }',
-  js: 'console.log("CodeVed is ready")',
+  java: 'public class Main { public static void main(String[] args) { System.out.println("CodeVed is ready"); } }',
 };
 
 function App() {
@@ -56,7 +54,7 @@ function App() {
     setRunning(true);
     setAccepted(false);
     try {
-      await runCode(lang === "py" ? "python" : lang === "cpp" ? "cpp" : "javascript", runnableSnippets[lang]);
+      await runCode(lang === "py" ? "python" : lang, runnableSnippets[lang]);
       setAccepted(true);
     } catch {
       setAccepted(false);
@@ -80,6 +78,7 @@ function App() {
             <a href="/compiler">Compiler</a>
             <a href="#curriculum">Learn</a>
             <a href="#mentors">Mentors</a>
+            <a href="/login&register" className="md:hidden">Sign in</a>
           </nav>
           <div className="hidden items-center gap-[18px] md:flex">
             <a href="/login&register" className="text-sm text-[var(--muted)] hover:text-[var(--ink)]">Sign in</a>
@@ -194,14 +193,7 @@ function App() {
         <section className="overflow-hidden bg-[var(--ink)] py-[120px] text-[var(--paper)]">
           <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-10 px-8 lg:flex-row">
             <h3 className="max-w-[400px] font-serif text-5xl font-medium text-[var(--white)]">One judge.<br /><em className="text-[var(--acid)]">Many ways to think.</em></h3>
-            <div className="flex flex-wrap gap-8">
-              {[["38","LANGUAGES"],["99.9%","UPTIME"],["<400ms","MEDIAN"]].map(([n,l]) => (
-                <div key={l} className="flex flex-col gap-1.5">
-                  <b className="font-mono text-4xl leading-none text-[var(--orange)]">{n}</b>
-                  <span className="font-mono text-[11px] uppercase tracking-[.05em] text-[#9e9a92]">{l}</span>
-                </div>
-              ))}
-            </div>
+
           </div>
           <div className="mt-20 flex overflow-hidden whitespace-nowrap [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
             <div className="marquee flex shrink-0 gap-6 pl-6">
@@ -217,19 +209,15 @@ function App() {
             <div>
               <h2 className="mb-3 font-serif text-[42px] font-medium leading-tight tracking-[-.03em]">One keystroke away.</h2>
               <p className="mb-8 text-lg text-[var(--muted)]">Begin your session.</p>
-              <button className="bg-[var(--ink)] px-[17px] py-3 text-[13px] font-semibold text-[var(--paper)] shadow-[4px_4px_0_var(--orange)]">Start coding free ↗</button>
+              <a href="/compiler" className="inline-block bg-[var(--ink)] px-[17px] py-3 text-[13px] font-semibold text-[var(--paper)] shadow-[4px_4px_0_var(--orange)]">Start coding free ↗</a>
             </div>
-            <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
-              {[
-                ["Product","Compiler","Curriculum","Mentorship","Pricing"],
-                ["Philosophy","The Manifesto","Learning vs Ranking","Engineering Blog"],
-                ["Legal","Privacy Policy","Terms of Service"]
-              ].map(([heading,...links]) => (
-                <div key={heading}>
-                  <h4 className="mb-6 font-mono text-xs font-semibold uppercase tracking-[.05em]">{heading}</h4>
-                  {links.map(x => <a href="/" key={x} className="mb-4 block text-[15px] text-[var(--muted)] hover:text-[var(--orange)]">{x}</a>)}
-                </div>
-              ))}
+            <div className="grid grid-cols-2 gap-8">
+              <div>
+                <h4 className="mb-6 font-mono text-xs font-semibold uppercase tracking-[.05em]">Product</h4>
+                <a href="/compiler" className="mb-4 block text-[15px] text-[var(--muted)] hover:text-[var(--orange)]">Compiler</a>
+                <a href="#curriculum" className="mb-4 block text-[15px] text-[var(--muted)] hover:text-[var(--orange)]">Curriculum</a>
+                <a href="#mentors" className="mb-4 block text-[15px] text-[var(--muted)] hover:text-[var(--orange)]">Mentorship</a>
+              </div>
               <div>
                 <h4 className="mb-6 font-mono text-xs font-semibold uppercase tracking-[.05em]">Connect</h4>
                 <a href="https://github.com/Aditi-Gp" target="_blank" rel="noreferrer" className="mb-3 flex items-center justify-between border-2 border-[var(--ink)] bg-[var(--acid)] px-3 py-2.5 font-mono text-sm font-semibold text-[var(--ink)] shadow-[3px_3px_0_var(--ink)] transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[var(--orange)] hover:text-[var(--white)] hover:shadow-[5px_5px_0_var(--ink)]">GitHub <span>↗</span></a>
@@ -255,9 +243,9 @@ function Compiler({lang,setLang,run,running,accepted,currentSnippet}) {
         <div className="flex h-[54px] items-center justify-between border-b border-[#45413c] px-3.5">
           <div className="flex gap-1.5"><span className="h-2 w-2 rounded-full bg-[#5b5750]" /><span className="h-2 w-2 rounded-full bg-[#5b5750]" /><span className="h-2 w-2 rounded-full bg-[#5b5750]" /></div>
           <div className="flex h-full items-end font-mono text-[11px]">
-            {["py","cpp","js"].map(x => (
+            {["py","cpp","java"].map(x => (
               <button key={x} onClick={() => setLang(x)} className={`px-2.5 pb-4 ${lang===x ? "border-b-2 border-[var(--acid)] text-[var(--acid)]" : "text-[#9e9a92]"}`}>
-                {x==="py" ? "two_sum.py" : x==="cpp" ? "two_sum.cpp" : "two_sum.js"}
+                {x==="py" ? "two_sum.py" : x==="cpp" ? "two_sum.cpp" : "Main.java"}
               </button>
             ))}
           </div>

@@ -5,6 +5,7 @@ import express from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
+import { getSubmissionProgress } from '../services/submissionProgress.js';
 import { rateLimiters } from '../middleware/rateLimiter.js';
 import { authenticate } from '../middleware/auth.js';
 import { logger } from '../../backend/utils/logger.js';
@@ -293,11 +294,12 @@ router.get("/:id/progress", authenticate, async (req, res) => {
       });
     }
 
+    const { progress } = await getSubmissionProgress(user.id, user.progress);
     logger.info('Progress retrieved', { requestId, userId: req.params.id });
 
     res.json({ 
       success: true,
-      progress: user.progress 
+      progress
     });
   } catch (err) {
     logger.error('Progress retrieval error', { 

@@ -91,7 +91,6 @@ frontend/dist/
 frontend/build/
 
 # Docker
-.dockerignore
 docker-compose.override.yml
 *.dockerfile.local
 

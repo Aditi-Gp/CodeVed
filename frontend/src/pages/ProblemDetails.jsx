@@ -8,6 +8,7 @@ import { codeTemplates, getLanguageName, getPrismLanguage } from '../utils/codeT
 export default function ProblemDetails() {
   const { id } = useParams();
   const [problem, setProblem] = useState(null);
+  const [problemError, setProblemError] = useState('');
   const [language, setLanguage] = useState('cpp');
   const [code, setCode] = useState(codeTemplates.cpp);
   const [verdict, setVerdict] = useState(null);
@@ -18,7 +19,14 @@ export default function ProblemDetails() {
   const [supportedLanguages, setSupportedLanguages] = useState(['cpp', 'java', 'python']);
 
   useEffect(() => {
-    api.get(`/api/problems/${id}`).then(res => setProblem(res.data));
+    const controller = new AbortController();
+    setProblem(null);
+    setProblemError('');
+    api.get(`/api/problems/${id}`, { signal: controller.signal })
+      .then(res => setProblem(res.data))
+      .catch(() => {
+        if (!controller.signal.aborted) setProblemError('Could not load this problem. Please reload to try again.');
+      });
     
     // Fetch supported languages from execution backend
     const fetchLanguages = async () => {
@@ -32,6 +40,7 @@ export default function ProblemDetails() {
       }
     };
     fetchLanguages();
+    return () => controller.abort();
   }, [id]);
 
   useEffect(() => {
@@ -62,7 +71,11 @@ export default function ProblemDetails() {
         throw new Error(res.data.error || 'Submission failed');
       }
     } catch (err) {
-      console.error('Submission error:', err);
+      if (err.response?.data?.verdict) {
+        setVerdict(err.response.data.verdict);
+        setResults(err.response.data.results || []);
+        return;
+      }
       
       let errorMsg = 'Submission failed';
       
@@ -117,12 +130,22 @@ export default function ProblemDetails() {
     }
   };
 
-  if (!problem) return <div className="p-6 text-white">Loading...</div>;
+  if (!problem) return <div className="p-6 text-white" role="status">{problemError || "Loading..."}</div>;
 
   return (
     <div className="min-h-screen bg-gray-950 text-white p-6 space-y-4">
       <h1 className="text-3xl font-bold text-indigo-400">{problem.name}</h1>
       <p className="text-lg">{problem.statement}</p>
+      {!!problem.examples?.length && (
+        <section className="space-y-2">
+          <h2 className="font-semibold">Examples</h2>
+          {problem.examples.map(({ input, output }, index) => (
+            <pre key={index} className="whitespace-pre-wrap rounded bg-gray-900 p-3">
+              {`Input\n${input}\n\nExpected output\n${output}`}
+            </pre>
+          ))}
+        </section>
+      )}
 
       <div className="flex items-center justify-between mt-6">
         <label className="text-sm font-medium">Code</label>

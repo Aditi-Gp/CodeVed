@@ -33,7 +33,7 @@ const submissionSchema = new mongoose.Schema({
   verdict: {
     type: String,
     required: true,
-    enum: ['Accepted', 'Wrong Answer', 'Time Limit Exceeded', 'Runtime Error', 'Compilation Error'],
+    enum: ['Accepted', 'Wrong Answer', 'Time Limit Exceeded', 'Runtime Error', 'Compilation Error', 'Infrastructure Failure'],
   },
   status: {
     type: String,

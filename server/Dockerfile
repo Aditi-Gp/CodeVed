@@ -1,51 +1,25 @@
-# Production Dockerfile for Server (API & Auth Service)
-# Multi-stage build for optimized image size
+FROM node:22-bookworm-slim
 
-FROM node:18-alpine AS builder
+RUN apt-get update && apt-get install -y --no-install-recommends g++ python3 openjdk-17-jdk-headless \
+    && rm -rf /var/lib/apt/lists/*
 
-WORKDIR /app
+WORKDIR /app/server
+COPY server/package*.json ./
+RUN npm ci --omit=dev
 
-# Copy package files
-COPY package*.json ./
+WORKDIR /app/backend
+COPY backend/package*.json ./
+RUN npm ci --omit=dev
+COPY backend/executors ./executors
+COPY backend/utils ./utils
 
-# Install dependencies
-RUN npm ci --only=production && npm cache clean --force
+WORKDIR /app/server
+COPY server/server.js server/seed.js ./
+COPY server/middleware ./middleware
+COPY server/models ./models
+COPY server/routes ./routes
+COPY server/services ./services
 
-# Production stage
-FROM node:18-alpine
-
-# Create non-root user for security
-RUN addgroup -g 1001 -S nodejs && \
-    adduser -S nodejs -u 1001
-
-WORKDIR /app
-
-# Copy dependencies from builder
-COPY --from=builder --chown=nodejs:nodejs /app/node_modules ./node_modules
-
-# Copy application code
-COPY --chown=nodejs:nodejs . .
-
-# Switch to non-root user
-USER nodejs
-
-# Expose port
+USER node
 EXPOSE 5000
-
-# Health check
-HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-  CMD node -e "require('http').get('http://localhost:5000/health', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"
-
-# Start application
 CMD ["node", "server.js"]
-
-
-
-
-
-
-
-
-
-
-

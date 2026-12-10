@@ -9,11 +9,11 @@ dotenv.config();
 
 import express from 'express';
 import cors from 'cors';
-import bodyParser from 'body-parser';
+
 import { v4 as uuid } from 'uuid';
-import { generateFile } from './generateFile.js';
-import { generateInputFile } from './generateInputFile.js';
-import { getExecutor, isLanguageSupported, getSupportedLanguages } from './executors/index.js';
+
+
+import { withExecutionJob, ExecutionError, isLanguageSupported, getSupportedLanguages } from './executors/index.js';
 import { logger } from './utils/logger.js';
 import explainRoute from './routes/explain.js';
 
@@ -30,19 +30,9 @@ globalThis.Blob = Blob;
 globalThis.FormData = FormData;
 
 const app = express();
-const PORT = process.env.PORT || 8000;
+const PORT = Number(process.env.PORT ?? 8000);
 
-const EXECUTION_CONFIG = {
-  timeout: parseInt(process.env.EXECUTION_TIMEOUT) || 10000, // 10s
-  memoryLimit: parseInt(process.env.MEMORY_LIMIT) || 256 * 1024 * 1024, // 256MB
-  maxOutputSize: parseInt(process.env.MAX_OUTPUT_SIZE) || 10 * 1024 * 1024, // 10MB
-};
-
-const sanitizeExecutionError = (message) => message
-  .replaceAll(process.cwd(), "[workspace]")
-  .replace(/[A-Z]:\\[^\r\n ]+/gi, "[path]")
-  .replace(/\/[^\r\n ]+\/(?:codes|inputs|outputs)\/[^\r\n ]+/g, "[path]");
-
+const statuses = { compile: 400, runtime: 422, timeout: 408, infrastructure: 503 };
 const allowedOrigins = process.env.ALLOWED_ORIGINS 
   ? process.env.ALLOWED_ORIGINS.split(',')
   : ['http://codeved-frontend-bucket.s3-website.eu-north-1.amazonaws.com', 'http://localhost:5173', 'https://www.codeved.org', 'https://codeved.org/'];
@@ -65,7 +55,7 @@ app.use(cors({
 }));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json({ limit: '10mb' })); // Limit request size
-app.use(bodyParser.json());
+
 
 //route1
 app.use('/api/explain', explainRoute);
@@ -132,62 +122,34 @@ app.post("/run", async (req, res) => {
     });
   }
 
-  let filePath, inputPath;
-  const startTime = Date.now();
+  if (typeof input !== 'string') {
+    return res.status(400).json({ success: false, error: 'Input must be a string', requestId });
+  }
 
+  const startTime = performance.now();
   try {
-    // Generate temporary files
-    filePath = await generateFile(language, code);
-    inputPath = await generateInputFile(input || '');
-
-    // Get language-specific executor
-    const executor = getExecutor(language, EXECUTION_CONFIG);
-
-    // Execute code with proper error handling
-    const output = await executor.execute(filePath, inputPath, requestId);
-
-    const duration = Date.now() - startTime;
-    logger.info('Request completed successfully', { requestId, language, duration });
-
+    const { result: output, compilationMs, runtimeMs } = await withExecutionJob(language.toLowerCase(), code, run => run(input));
     res.json({
       success: true,
       output: output.trim(),
+      timings: { compilationMs, runtimeMs },
       language,
       requestId,
-      executionTime: duration,
+      executionTime: Math.round(performance.now() - startTime),
     });
   } catch (error) {
-    const duration = Date.now() - startTime;
-    logger.error('Execution failed', { 
-      requestId, 
-      language, 
-      error: error.message, 
-      duration 
-    });
-
-    // Determine error type for better user experience
-    let statusCode = 500;
-    let errorMessage = sanitizeExecutionError(error.message || 'An error occurred while executing the code');
-
-    if (error.message.includes('timeout') || error.message.includes('timed out')) {
-      statusCode = 408; // Request Timeout
-      errorMessage = `Execution timed out after ${EXECUTION_CONFIG.timeout}ms`;
-    } else if (error.message.includes('Compilation failed') || error.message.includes('compilation')) {
-      statusCode = 400; // Bad Request (compilation error)
-    } else if (error.message.includes('limit exceeded') || error.message.includes('size limit')) {
-      statusCode = 413; // Payload Too Large
-    }
-
-    res.status(statusCode).json({
+    const kind = error instanceof ExecutionError ? error.kind : 'infrastructure';
+    logger.error('Execution failed', { requestId, language, kind });
+    res.status(statuses[kind]).json({
       success: false,
-      error: errorMessage,
+      kind,
+      error: kind === 'infrastructure'
+        ? 'Execution service failed'
+        : error.message.replace(/[^\s"'()]*[\\/]codeved-[^\s"'()]+/g, '[workspace]'),
       language,
       requestId,
-      executionTime: duration,
+      executionTime: Math.round(performance.now() - startTime),
     });
-  } finally {
-    // Cleanup temporary files (executors handle their own cleanup, but ensure input files are cleaned)
-    // Note: File cleanup is handled by executors, but we can add additional cleanup here if needed
   }
 });
 
@@ -207,12 +169,12 @@ app.use((err, req, res, next) => {
 });
 
 // Start server
-app.listen(PORT, () => {
-  logger.info(`Server started on port ${PORT}`, {
-    port: PORT,
+const listener = app.listen(PORT, () => {
+  logger.info(`Server started on port ${listener.address().port}`, {
+    port: listener.address().port,
     environment: process.env.NODE_ENV || 'development',
     supportedLanguages: getSupportedLanguages(),
   });
-  console.log(` CodeVed Online Compiler Server listening on port ${PORT}!`);
+  console.log(` CodeVed Online Compiler Server listening on port ${listener.address().port}!`);
   console.log(` Supported languages: ${getSupportedLanguages().join(', ')}`);
 });

@@ -1,6 +1,6 @@
 # Scripts Directory
 
-This directory contains automation scripts for development, testing, and deployment.
+See the [project README](../README.md) for the current Compose setup and CI commands. The local setup scripts below target the older frontend in `frontend/`.
 
 ## Local Development Scripts
 
@@ -58,11 +58,7 @@ Tests that all services are running and responding:
 ## Docker Scripts
 
 ### `test-docker.sh`
-Tests Docker setup:
-- Verifies Docker is running
-- Checks all containers are running
-- Tests service health endpoints
-- Tests code execution
+Seeds sample problems in a running local Compose stack and runs the same HTTP smoke test as CI. Requires Node.js 22 or later.
 
 **Usage:**
 ```bash

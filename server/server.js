@@ -19,7 +19,7 @@ import { logger } from '../backend/utils/logger.js';
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = Number(process.env.PORT ?? 5000);
 
 // Request ID middleware for tracking
 app.use((req, res, next) => {
@@ -63,8 +63,9 @@ app.use(express.urlencoded({ extended: true }));
 
 // Health check endpoint
 app.get('/health', (req, res) => {
-  res.json({ 
-    status: 'ok', 
+  const connected = mongoose.connection.readyState === 1;
+  res.status(connected ? 200 : 503).json({
+    status: connected ? 'ok' : 'database unavailable',
     timestamp: new Date().toISOString(),
     uptime: process.uptime(),
   });
@@ -126,12 +127,12 @@ mongoose.connect(process.env.MONGO_URI)
   });
 
 // Start server
-app.listen(PORT, () => {
+const listener = app.listen(PORT, () => {
   logger.info('Server started', { 
-    port: PORT, 
+    port: listener.address().port,
     environment: process.env.NODE_ENV || 'development' 
   });
-  console.log(`Server started on port ${PORT}`);
+  console.log(`Server started on port ${listener.address().port}`);
   console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);
 });
 

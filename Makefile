@@ -21,7 +21,7 @@ help:
 AWS_REGION ?= us-east-1
 AWS_ACCOUNT_ID ?= $(shell aws sts get-caller-identity --query Account --output text 2>/dev/null)
 ECR_PREFIX ?= algou
-DOCKER_COMPOSE = docker-compose
+DOCKER_COMPOSE = docker compose
 
 # Build all images
 build: build-backend build-server build-frontend
@@ -32,7 +32,7 @@ build-backend:
 
 build-server:
 	@echo "Building server image..."
-	docker build -t $(ECR_PREFIX)-server -f server/Dockerfile server/
+	docker build -t $(ECR_PREFIX)-server -f server/Dockerfile .
 
 build-frontend:
 	@echo "Building frontend image..."
@@ -73,10 +73,7 @@ logs:
 
 # Testing
 test:
-	@echo "Running tests..."
-	@cd backend && npm test || true
-	@cd server && npm test || true
-	@cd frontend && npm test || true
+	node --test tests/judge.test.mjs
 
 # Cleanup
 clean:

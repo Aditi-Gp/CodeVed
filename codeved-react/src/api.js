@@ -48,6 +48,8 @@ async function request(baseUrl, endpoint, options = {}, retry = true) {
     }
     const error = new Error(payload.error || payload.message || `Request failed (${response.status})`);
     error.status = response.status;
+    error.kind = payload.kind;
+    error.verdict = payload.verdict;
     throw error;
   }
   return payload;
@@ -66,7 +68,7 @@ export const register = (details) => apiRequest("/api/auth/register", {
   body: JSON.stringify(details),
 });
 
-export const getProblems = () => apiRequest("/api/problems");
+export const getProblems = () => apiRequest("/api/problems", { signal: AbortSignal.timeout(15000) });
 export const getProblem = (id) => apiRequest(`/api/problems/${encodeURIComponent(id)}`);
 export const getDashboard = () => apiRequest("/api/users/me/dashboard");
 export const verifyToken = () => apiRequest("/api/auth/verify");
@@ -77,6 +79,7 @@ export const getExecutionHealth = () => executionRequest("/");
 export const runCode = (language, code, input = "") => executionRequest("/run", {
   method: "POST",
   body: JSON.stringify({ language, code, input }),
+  signal: AbortSignal.timeout(30000),
 });
 
 export const submitCode = (problemId, language, code) => apiRequest(`/api/submit/${encodeURIComponent(problemId)}`, {
