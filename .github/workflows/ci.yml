@@ -44,6 +44,8 @@ jobs:
   compose-smoke:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    env:
+      COMPOSE_PROJECT_NAME: codeved-ci
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -70,6 +72,10 @@ jobs:
           docker compose exec -T server node seed.js
       - name: Sign in, submit, and read persisted verdict
         run: node tests/smoke.mjs
+      - name: Verify worker dashboard and database outage recovery
+        run: |
+          docker compose exec -T worker node --input-type=module -e 'import assert from "node:assert/strict"; const metrics = await (await fetch("http://127.0.0.1:8090/metrics")).json(); assert.ok(metrics.totals.completed >= 3); assert.match(await (await fetch("http://127.0.0.1:8090/dashboard")).text(), /CodeVed worker metrics/);'
+          node tests/compose-outage.mjs
       - name: Run browser end-to-end tests
         run: node codeved-react/node_modules/@playwright/test/cli.js test --config=codeved-react/playwright.config.js
       - name: Upload Playwright diagnostics

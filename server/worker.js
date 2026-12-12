@@ -8,12 +8,17 @@ import { logger } from '../backend/utils/logger.js';
 import { claim, expireJobs, finish, heartbeatMs, renew, retry } from './services/executionQueue.js';
 import { judgeSubmission, verdicts } from './services/judgeSubmission.js';
 import { executeRun } from './services/runCode.js';
+import { workerDashboard } from './services/workerDashboard.js';
 
 const trustedTest = process.env.NODE_ENV === 'test' && process.env.CODEVED_TRUSTED_LOCAL === '1';
 mongoose.set('bufferCommands', false);
 let stopping = false;
 let lastDatabaseCheck = 0;
 let active = 0;
+const totals = {
+  claims: 0, recoveries: 0, completed: 0, failed: 0, infrastructureAttempts: 0,
+  processedAttempts: 0, processingMs: 0, queueMs: 0, terminalLatencyMs: 0,
+};
 const slots = Number(process.env.CODEVED_WORKER_CONCURRENCY || 2);
 if (!Number.isSafeInteger(slots) || slots < 1 || slots > 16) throw new Error('Set worker concurrency between 1 and 16');
 
@@ -33,6 +38,9 @@ async function work() {
 
 async function processJob(job) {
   active++;
+  totals.claims++;
+  if (job.recoveredLease) totals.recoveries++;
+  const started = performance.now();
   const id = String(job._id);
   let heartbeat;
   const timer = setInterval(() => {
@@ -41,23 +49,35 @@ async function processJob(job) {
     }).finally(() => { heartbeat = undefined; });
   }, heartbeatMs);
   const queueMs = Date.now() - job.submittedAt.getTime();
+  totals.queueMs += queueMs;
+  let infrastructureFailure = false;
   try {
     const result = job.jobKind === 'judge'
       ? await judgeSubmission(job)
       : await executeRun(job.language, job.code, job.input);
     const infrastructure = result.kind === 'infrastructure' || result.verdict === verdicts.infrastructure;
+    infrastructureFailure = infrastructure;
     const writeStart = performance.now();
     const updated = infrastructure ? await retry(job) : await finish(job, {
       ...result, timings: { ...result.timings, queueMs },
     });
+    if (updated.modifiedCount && !infrastructure) {
+      totals.completed++;
+      totals.terminalLatencyMs += Date.now() - job.submittedAt.getTime();
+      if (result.success === false || (result.verdict && result.verdict !== verdicts.accepted)) totals.failed++;
+    }
     logger.info('Execution attempt ended', {
       jobId: id, queueMs, attempt: job.attempts, infrastructure,
       persistenceMs: performance.now() - writeStart, leaseHeld: Boolean(updated.modifiedCount),
     });
   } catch (error) {
+    infrastructureFailure = true;
     logger.error('Execution result write failed', { jobId: id, errorType: error.name });
     await retry(job);
   } finally {
+    if (infrastructureFailure) totals.infrastructureAttempts++;
+    totals.processedAttempts++;
+    totals.processingMs += performance.now() - started;
     active--;
     clearInterval(timer);
     await heartbeat;
@@ -94,13 +114,18 @@ try {
 }
 
 const health = createServer(async (req, res) => {
+  if (req.url === '/dashboard') {
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-store');
+    return res.end(workerDashboard);
+  }
   res.statusCode = !stopping && Date.now() - lastDatabaseCheck < 5000 ? 200 : 503;
   if (res.statusCode === 200 && req.url === '/metrics') {
     try {
       const queued = await Submission.countDocuments({ jobState: 'queued' }).maxTimeMS(1000);
       const { user, system } = process.cpuUsage();
       res.setHeader('Content-Type', 'application/json');
-      return res.end(JSON.stringify({ queued, active, slots, rssBytes: process.memoryUsage.rss(), cpuMicros: user + system }));
+      return res.end(JSON.stringify({ queued, active, slots, rssBytes: process.memoryUsage.rss(), cpuMicros: user + system, totals }));
     } catch {
       res.statusCode = 503;
     }

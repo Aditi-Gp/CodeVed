@@ -46,6 +46,7 @@ const submissionSchema = new mongoose.Schema({
   testCases: [{ _id: false, input: String, output: String, isPublic: Boolean }],
   result: mongoose.Schema.Types.Mixed,
   attempts: { type: Number, default: 0 },
+  recoveredLease: Boolean,
   availableAt: Date,
   expiresAt: Date,
   jobDeadline: Date,

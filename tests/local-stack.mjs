@@ -12,7 +12,11 @@ uri.pathname = '/codeved_stack_' + process.pid + '_' + Date.now();
 const processes = [];
 const apiPort = process.env.CODEVED_TEST_API_PORT || '5000';
 const runPort = process.env.CODEVED_TEST_RUNNER_PORT || '8000';
-const workerPort = process.env.CODEVED_TEST_WORKER_PORT || '8097';
+const workerPort = Number(process.env.CODEVED_TEST_WORKER_PORT || 8097);
+const workerCount = Number(process.env.CODEVED_TEST_WORKERS || 1);
+assert.ok(Number.isSafeInteger(workerCount) && workerCount >= 1 && workerCount <= 4);
+assert.ok(Number.isSafeInteger(workerPort) && workerPort > 0 && workerPort + workerCount <= 65536);
+const workerPorts = Array.from({ length: workerCount }, (_, index) => workerPort + index);
 const api = 'http://localhost:' + apiPort;
 const runner = 'http://localhost:' + runPort;
 const frontend = 'http://localhost:5173';
@@ -22,7 +26,7 @@ const env = {
   ALLOWED_ORIGINS: frontend, CODEVED_QUEUE_API: api, CODEVED_WORKER_HEALTH_PORT: workerPort,
   BIND_HOST: '127.0.0.1',
   CODEVED_API_URL: api, CODEVED_RUNNER_URL: runner, CODEVED_FRONTEND_URL: frontend,
-  CODEVED_BENCH_METRICS_URL: 'http://127.0.0.1:' + workerPort + '/metrics',
+  CODEVED_BENCH_METRICS_URL: workerPorts.map(port => 'http://127.0.0.1:' + port + '/metrics').join(','),
 };
 
 function start(args, moreEnv = {}, inherit = false) {
@@ -61,10 +65,13 @@ try {
   assert.equal((await once(seed, 'exit'))[0], 0, 'Seed disposable database');
   const server = start(['server/server.js'], { PORT: apiPort });
   const compiler = start(['backend/index.js'], { PORT: runPort });
-  const worker = start(['server/worker.js']);
   const services = [
-    ready(api + '/health', server), ready(runner + '/', compiler), ready('http://127.0.0.1:' + workerPort + '/', worker),
+    ready(api + '/health', server), ready(runner + '/', compiler),
   ];
+  for (const port of workerPorts) {
+    const worker = start(['server/worker.js'], { CODEVED_WORKER_HEALTH_PORT: String(port) });
+    services.push(ready('http://127.0.0.1:' + port + '/', worker));
+  }
   if (process.env.CODEVED_TEST_HEADLESS_STACK !== '1') {
     const web = start(['codeved-react/node_modules/vite/bin/vite.js', 'preview', 'codeved-react', '--host', 'localhost', '--port', '5173', '--strictPort']);
     services.push(ready(frontend, web));

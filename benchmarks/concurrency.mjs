@@ -4,14 +4,16 @@ import os from 'node:os';
 import { setTimeout as delay } from 'node:timers/promises';
 
 const endpoint = new URL('/run', process.env.CODEVED_RUNNER_URL || 'http://127.0.0.1:8000');
-const metrics = process.env.CODEVED_BENCH_METRICS_URL && new URL(process.env.CODEVED_BENCH_METRICS_URL);
-for (const url of [endpoint, metrics].filter(Boolean)) {
+const metrics = (process.env.CODEVED_BENCH_METRICS_URL || '').split(',').filter(Boolean).map(url => new URL(url));
+for (const url of [endpoint, ...metrics]) {
   assert.ok(['localhost', '127.0.0.1', '[::1]'].includes(url.hostname), 'Use loopback services');
 }
 const levels = (process.env.CODEVED_BENCH_LEVELS || '1,5,10,25,50').split(',').map(Number);
 const runs = Number(process.env.CODEVED_BENCH_RUNS || 3);
 const minimum = Number(process.env.CODEVED_BENCH_SAMPLES || 50);
+const languages = (process.env.CODEVED_BENCH_LANGUAGES || 'cpp,python,java').split(',');
 assert.ok([runs, minimum, ...levels].every(value => Number.isSafeInteger(value) && value > 0));
+assert.ok(languages.every(language => ['cpp', 'python', 'java'].includes(language)));
 
 const workloads = {
   arithmetic: {
@@ -81,11 +83,20 @@ function percentiles(samples, key) {
   return Object.fromEntries([50, 90, 95, 99].map(p => ['p' + p, values[Math.ceil(p / 100 * values.length) - 1]]));
 }
 
-async function sampleWorker(target, controller, readings, start) {
+async function sampleWorkers(controller, readings, start) {
   try {
     while (!controller.signal.aborted) {
-      const response = await fetch(target, { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(1800)]) });
-      if (response.ok) readings.push({ offsetMs: performance.now() - start, ...await response.json() });
+      const workers = await Promise.all(metrics.map(async target => {
+        const response = await fetch(target, { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(1800)]) });
+        assert.ok(response.ok, 'Worker metrics unavailable');
+        return response.json();
+      }));
+      readings.push({
+        offsetMs: performance.now() - start, workers, queued: Math.max(...workers.map(worker => worker.queued)),
+        ...Object.fromEntries(['active', 'slots', 'rssBytes', 'cpuMicros'].map(key => [
+          key, workers.reduce((sum, worker) => sum + worker[key], 0),
+        ])),
+      });
       await delay(1000, undefined, { signal: controller.signal });
     }
   } catch (error) {
@@ -94,7 +105,7 @@ async function sampleWorker(target, controller, readings, start) {
 }
 
 const batches = [];
-for (const language of ['cpp', 'python', 'java']) {
+for (const language of languages) {
   for (let run = 1; run <= runs; run++) {
     const warmup = await job(language, selected[0]);
     for (const concurrency of levels) {
@@ -102,7 +113,7 @@ for (const language of ['cpp', 'python', 'java']) {
       const samples = [];
       const readings = [];
       const controller = new AbortController();
-      const sampling = metrics && sampleWorker(metrics, controller, readings, start);
+      const sampling = metrics.length && sampleWorkers(controller, readings, start);
       const count = Math.max(concurrency, minimum);
       await Promise.all(Array.from({ length: concurrency }, async (_, lane) => {
         for (let index = lane; index < count; index += concurrency) {
@@ -126,12 +137,32 @@ for (const language of ['cpp', 'python', 'java']) {
   }
 }
 
+let persistence;
+if (process.env.CODEVED_BENCH_VERIFY_PERSISTENCE === '1') {
+  const uri = new URL(process.env.MONGO_URI);
+  assert.ok(['localhost', '127.0.0.1', '[::1]'].includes(uri.hostname) && /^\/codeved_stack_\d+_\d+$/.test(uri.pathname));
+  const { default: mongoose } = await import('../server/node_modules/mongoose/index.js');
+  const { default: Submission } = await import('../server/models/Submission.js');
+  await mongoose.connect(uri.href, { autoIndex: false, autoCreate: false });
+  try {
+    const expected = batches.reduce((sum, batch) => sum + batch.samples.length, 0) + languages.length * runs;
+    const persisted = await Submission.countDocuments({ jobKind: 'run' });
+    const finished = await Submission.countDocuments({ jobKind: 'run', jobState: 'finished', 'result.success': true });
+    const distinctTokens = (await Submission.distinct('runToken', { jobKind: 'run' })).length;
+    persistence = { expected, persisted, finished, distinctTokens, excessRecords: Math.max(0, persisted - expected) };
+    if (finished !== expected || distinctTokens !== expected || persisted !== expected) process.exitCode = 1;
+  } finally {
+    await mongoose.disconnect();
+  }
+}
+
 await writeFile(process.env.CODEVED_BENCH_OUTPUT || 'benchmarks/latest.json', JSON.stringify({
   date: new Date().toISOString(), environment: {
     platform: os.platform(), release: os.release(), arch: os.arch(), node: process.version,
     logicalCpus: os.cpus().length, cpu: os.cpus()[0]?.model, totalMemoryBytes: os.totalmem(),
     workerConcurrency: process.env.CODEVED_WORKER_CONCURRENCY,
+    workerCount: metrics.length || undefined,
     mode: process.env.CODEVED_BENCH_MODE || 'unspecified',
-  }, levels, runs, minimum, selected, batches,
+  }, levels, runs, minimum, languages, selected, persistence, batches,
 }, null, 2) + '\n');
 if (batches.some(batch => batch.failureRate || batch.warmup.error)) process.exitCode = 1;

@@ -35,10 +35,13 @@ const claimable = now => ({
 
 export async function claim() {
   const now = new Date();
-  return Submission.findOneAndUpdate({ ...claimable(now), attempts: { $lt: maxAttempts }, jobDeadline: { $gt: now } }, {
-    $set: { jobState: 'running', leaseToken: randomUUID(), leaseUntil: new Date(+now + leaseMs) },
-    $inc: { attempts: 1 },
-  }, { new: true, sort: { submittedAt: 1, _id: 1 } }).lean();
+  return Submission.findOneAndUpdate({ ...claimable(now), attempts: { $lt: maxAttempts }, jobDeadline: { $gt: now } }, [{
+    $set: {
+      recoveredLease: { $eq: ['$jobState', 'running'] },
+      jobState: 'running', leaseToken: randomUUID(), leaseUntil: new Date(+now + leaseMs),
+      attempts: { $add: [{ $ifNull: ['$attempts', 0] }, 1] },
+    },
+  }], { new: true, sort: { submittedAt: 1, _id: 1 }, updatePipeline: true }).lean();
 }
 
 const owner = job => ({ _id: job._id, jobState: 'running', leaseToken: job.leaseToken, leaseUntil: { $gt: new Date() } });
