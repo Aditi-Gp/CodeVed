@@ -56,6 +56,11 @@ function percentile(values, p) {
   return values.length ? values[Math.ceil(values.length * p) - 1] : null;
 }
 
+function median(values) {
+  if (!values.length) return null;
+  return (values[Math.floor((values.length - 1) / 2)] + values[Math.floor(values.length / 2)]) / 2;
+}
+
 try {
   await mongoose.connect(uri.href, { serverSelectionTimeoutMS: 5000 });
   await Submission.init();
@@ -91,7 +96,7 @@ try {
   const result = {
     date: new Date().toISOString(), environment: { platform: os.platform(), node: process.version, cpu: os.cpus()[0]?.model },
     workerCount, slotsPerWorker: slots, interrupted: jobCount, recovered: times.length,
-    medianRecoveryMs: percentile(times, 0.5), p95RecoveryMs: percentile(times, 0.95),
+    medianRecoveryMs: median(times), p95RecoveryMs: percentile(times, 0.95),
     duplicateVerdicts: samples.reduce((sum, row) => sum + Math.max(0, row.resultRecords - 1), 0),
     missingRecords: samples.filter(row => !row.state).length,
     unrecoveredAtDeadline: jobCount - times.length, samples,

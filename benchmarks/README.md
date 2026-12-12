@@ -56,3 +56,41 @@ CODEVED_BENCH_MODE=native CODEVED_RUN_RATE_LIMIT=1000 CODEVED_RUN_POLL_LIMIT=600
 CODEVED_BENCH_RUNS=1 CODEVED_BENCH_SAMPLES=1 CODEVED_BENCH_WORKLOADS=arithmetic,array,recursion,memory \
 node tests/local-stack.mjs benchmarks/concurrency.mjs
 ```
+
+## Worker scaling at 50 clients
+
+Three waves of 50 Python jobs per configuration used a fixed rotation of arithmetic, array, recursion, allocation and standard-library workloads. Each wave began with one warm-up. All configurations ran on the same Windows host, MongoDB instance and toolchains with two execution slots per worker process. Each configuration used a fresh database. The load generator ran on the same machine and configurations ran in ascending order. This measures scaling worker processes on one host. Multi-host and Docker throughput require separate measurements.
+
+| Worker processes | Slots | Jobs/s | End-to-end p50 | End-to-end p95 | Queue p95 | Peak worker RSS | Peak worker CPU¹ | Failed jobs | Excess persisted records |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 2 | 5.33 | 4.40 s | 9.34 s | 6.91 s | 96 MiB | 31% | 0 | 0 |
+| 2 | 4 | 6.73 | 3.46 s | 7.50 s | 5.52 s | 176 MiB | 37% | 0 | 0 |
+| 4 | 8 | 6.26 | 3.81 s | 9.32 s | 6.57 s | 347 MiB | 54% | 0 | 0 |
+
+¹ CPU is the sum of sampled Node worker process CPU, expressed as a share of one logical core. CPU and RSS exclude language subprocesses, MongoDB, the API and the load generator. Queue depth peaked at 44, 42 and 39 respectively. MongoDB held exactly 153 finished records with 153 distinct run tokens per configuration, including warm-ups.
+
+Two workers improved throughput by **26.2%** and reduced p95 queue wait by **20.2%** versus one worker. Four workers reached all eight active slots, used more memory, and showed more variation across waves. Their pooled throughput was **17.5% above one worker** and below the two-worker configuration on this host. Throughput is completed jobs divided by the sum of measured wave durations. Percentiles pool the 150 measured jobs per configuration.
+
+[One worker raw results](native-scaling-1w-2026-12-13.json) · [Two workers raw results](native-scaling-2w-2026-12-13.json) · [Four workers raw results](native-scaling-4w-2026-12-13.json)
+
+```sh
+export CODEVED_TEST_MONGO_URI=mongodb://127.0.0.1:27017
+export CODEVED_TEST_HEADLESS_STACK=1 CODEVED_WORKER_CONCURRENCY=2
+export CODEVED_RUN_RATE_LIMIT=3000 CODEVED_RUN_POLL_LIMIT=10000
+export CODEVED_BENCH_LEVELS=50 CODEVED_BENCH_RUNS=3 CODEVED_BENCH_SAMPLES=50
+export CODEVED_BENCH_LANGUAGES=python CODEVED_BENCH_VERIFY_PERSISTENCE=1
+for workers in 1 2 4; do
+  CODEVED_TEST_WORKERS="$workers" CODEVED_BENCH_OUTPUT="benchmarks/scaling-${workers}w.json" \
+    node tests/local-stack.mjs benchmarks/concurrency.mjs || exit 1
+done
+```
+
+## Worker termination and recovery
+
+Four two-slot workers claimed eight judged Python jobs with a five-second fixture per job. The benchmark sent SIGKILL to the worker processes once all eight jobs were leased, started replacement workers, and waited for the original 30-second leases to expire naturally. The submission records and their idempotency keys were already durable in MongoDB. Recovery time runs from the start of worker termination to the persisted verdict timestamp and includes re-execution.
+
+**8 of 8** interrupted jobs recovered. Median recovery was **35.52 s**, p95 was **35.55 s**, and MongoDB showed **zero duplicate persisted verdicts, zero missing records, and zero unrecovered jobs** at the experiment deadline. Each submission completed on its second attempt. This experiment used the native test runner. It does not measure a host or database failure. [Raw recovery results](native-recovery-2026-12-13.json)
+
+```sh
+CODEVED_TEST_MONGO_URI=mongodb://127.0.0.1:27017 node benchmarks/recovery.mjs
+```

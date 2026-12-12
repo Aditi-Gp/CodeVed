@@ -6,6 +6,13 @@ import { logger } from '../../backend/utils/logger.js';
 const router = express.Router();
 const problemFields = 'name statement difficulty topics';
 
+router.use((req, res, next) => {
+  if (mongoose.connection.readyState !== 1) {
+    return res.status(503).json({ error: 'Problem catalogue unavailable', requestId: req.id });
+  }
+  next();
+});
+
 router.get('/', async (req, res) => {
   try {
     res.json(await Problem.find().select(problemFields).maxTimeMS(3500).lean());

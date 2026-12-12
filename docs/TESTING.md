@@ -47,3 +47,5 @@ node tests/local-stack.mjs codeved-react/node_modules/@playwright/test/cli.js te
 ```
 
 The harness starts the frontend preview, API, compiler adapter and separate worker. It removes its test database when the command ends. Its worker uses native execution, so a passing result does not validate Docker controls.
+
+The worker exposes JSON at `http://127.0.0.1:8090/metrics` and a small operational view at `http://127.0.0.1:8090/dashboard` when started directly on the host. In Compose, these are accessible inside the worker container. Run `docker compose exec -T worker node -e 'fetch("http://127.0.0.1:8090/metrics").then(r=>r.text()).then(console.log)'` to view the snapshot. Queue depth is database-wide. Other values are per-worker since startup. The sampled end-to-end HTTP percentiles are in the benchmark results, and the dashboard reports the worker's enqueue-to-persist time.

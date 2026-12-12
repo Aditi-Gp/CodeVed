@@ -29,12 +29,14 @@ after(async () => {
 test('an expired lease can be claimed once and stale owners cannot write or renew', async () => {
   await run();
   const first = await claim();
+  assert.equal(first.recoveredLease, false);
   assert.equal((await renew(first)).matchedCount, 1);
   await stale(first);
   const claims = (await Promise.all([claim(), claim(), claim()])).filter(Boolean);
   assert.equal(claims.length, 1);
   const [second] = claims;
   assert.equal(second.attempts, 2);
+  assert.equal(second.recoveredLease, true);
   assert.notEqual(second.leaseToken, first.leaseToken);
   assert.equal((await finish(first, { output: 'stale' })).matchedCount, 0);
   assert.equal((await renew(first)).matchedCount, 0);
