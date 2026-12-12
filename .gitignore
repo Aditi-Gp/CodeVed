@@ -127,3 +127,4 @@ playwright-report/
 
 # But keep README.md tracked
 !README.md
+!docs/*.md

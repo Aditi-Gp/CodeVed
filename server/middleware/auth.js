@@ -5,6 +5,7 @@
  */
 
 import jwt from 'jsonwebtoken';
+import mongoose from 'mongoose';
 import User from '../models/User.js';
 import { logger } from '../../backend/utils/logger.js';
 
@@ -46,7 +47,7 @@ export const authenticate = async (req, res, next) => {
     // Verify token
     let decoded;
     try {
-      decoded = jwt.verify(token, process.env.JWT_SECRET);
+      decoded = jwt.verify(token, process.env.JWT_SECRET, { algorithms: ['HS256'] });
     } catch (err) {
       if (err.name === 'TokenExpiredError') {
         logger.warn('Authentication failed: Token expired', {
@@ -71,6 +72,10 @@ export const authenticate = async (req, res, next) => {
         });
       }
       throw err;
+    }
+
+    if (!mongoose.isObjectIdOrHexString(decoded?.id) || ![undefined, 'access'].includes(decoded.type)) {
+      return res.status(401).json({ success: false, error: 'Invalid access token' });
     }
 
     // Fetch user from database

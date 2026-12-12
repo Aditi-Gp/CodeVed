@@ -34,7 +34,7 @@ router.get('/me/dashboard', authenticate, async (req, res) => {
     const { progress, accuracy } = await getSubmissionProgress(userId, user.progress);
 
     // Get recent submissions (last 5)
-    const recentSubmissions = await Submission.find({ userId })
+    const recentSubmissions = await Submission.find({ userId, verdict: { $exists: true } })
       .sort({ submittedAt: -1 })
       .limit(5)
       .select('problemName language verdict status submittedAt')
@@ -62,6 +62,7 @@ router.get('/me/dashboard', authenticate, async (req, res) => {
         // Step 1: Filter submissions to this user from the last year
         $match: { 
           userId: new mongoose.Types.ObjectId(userId), // Must cast to ObjectId in aggregations
+          verdict: { $exists: true },
           submittedAt: { $gte: oneYearAgo } 
         } 
       },

@@ -3,10 +3,10 @@
  * Production-grade Express server with authentication, rate limiting, and structured logging
  */
 
+import 'dotenv/config';
 import express from 'express';
 import mongoose from 'mongoose';
 import cors from 'cors';
-import dotenv from 'dotenv';
 import { v4 as uuid } from 'uuid';
 import problemRoutes from './routes/problems.js';
 import authRoutes from './routes/auth.js';
@@ -15,10 +15,10 @@ import submitRoutes from './routes/submit.js';
 import explainRoutes from './routes/explain.js';
 import { rateLimiters } from './middleware/rateLimiter.js';
 import { logger } from '../backend/utils/logger.js';
-
-dotenv.config();
+import Submission from './models/Submission.js';
 
 const app = express();
+mongoose.set('bufferCommands', false);
 const PORT = Number(process.env.PORT ?? 5000);
 
 // Request ID middleware for tracking
@@ -55,10 +55,11 @@ app.use(cors({
   },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'Idempotency-Key'],
+  exposedHeaders: ['X-Request-ID', 'Retry-After'],
 }));
 
-app.use(express.json({ limit: '10mb' })); // Limit request size
+app.use(express.json({ limit: '512kb' }));
 app.use(express.urlencoded({ extended: true }));
 
 // Health check endpoint
@@ -74,7 +75,7 @@ app.get('/health', (req, res) => {
 // API routes with rate limiting
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
-app.use('/api/submit', rateLimiters.execution, submitRoutes);
+app.use('/api/submit', submitRoutes);
 app.use('/api/problems', rateLimiters.api, problemRoutes);
 app.use('/api/explain', explainRoutes); // Rate limiting handled in route
 
@@ -111,23 +112,23 @@ app.use((req, res) => {
   });
 });
 
-// MongoDB connection
-mongoose.connect(process.env.MONGO_URI)
-  .then(() => {
-    logger.info('MongoDB connected successfully', {});
-    console.log('MongoDB connected');
-  })
-  .catch(err => {
-    logger.error('MongoDB connection failed', { 
-      error: err.message,
-      stack: err.stack 
-    });
-    console.error('MongoDB connection error:', err);
+try {
+  if (process.env.RENDER === 'true' && process.env.CODEVED_RENDER_WORKER_CONFIGURED !== '1') {
+    logger.error('Render rollout requires a verified CodeVed worker', {});
     process.exit(1);
-  });
+  }
+  if (!process.env.JWT_SECRET?.trim()) {
+    logger.error('JWT_SECRET is required for API startup', {});
+    process.exit(1);
+  }
+  await mongoose.connect(process.env.MONGO_URI, { serverSelectionTimeoutMS: 5000 });
+  await Submission.init();
+} catch (error) {
+  logger.error('Database initialization failed', { errorType: error.name });
+  process.exit(1);
+}
 
-// Start server
-const listener = app.listen(PORT, () => {
+const listener = app.listen(PORT, process.env.BIND_HOST, () => {
   logger.info('Server started', { 
     port: listener.address().port,
     environment: process.env.NODE_ENV || 'development' 
@@ -135,4 +136,8 @@ const listener = app.listen(PORT, () => {
   console.log(`Server started on port ${listener.address().port}`);
   console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);
 });
+
+for (const signal of ['SIGINT', 'SIGTERM']) {
+  process.once(signal, () => listener.close(() => mongoose.disconnect()));
+}
 

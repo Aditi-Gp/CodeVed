@@ -1,0 +1,3772 @@
+{
+  "date": "2026-12-12T18:38:58.846Z",
+  "environment": {
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "node": "v24.15.0",
+    "logicalCpus": 8,
+    "cpu": "Intel(R) Core(TM) i5-1035G1 CPU @ 1.00GHz",
+    "totalMemoryBytes": 16935964672,
+    "workerConcurrency": "2",
+    "workerCount": 4,
+    "mode": "native Windows, same-host worker processes"
+  },
+  "levels": [
+    50
+  ],
+  "runs": 3,
+  "minimum": 50,
+  "languages": [
+    "python"
+  ],
+  "selected": [
+    "arithmetic",
+    "array",
+    "recursion",
+    "memory",
+    "compile"
+  ],
+  "persistence": {
+    "expected": 153,
+    "persisted": 153,
+    "finished": 153,
+    "distinctTokens": 153,
+    "excessRecords": 0
+  },
+  "batches": [
+    {
+      "language": "python",
+      "run": 1,
+      "concurrency": 50,
+      "warmup": {
+        "workload": "arithmetic",
+        "polls": 0,
+        "endToEndMs": 560.2573,
+        "executionMs": 223,
+        "startupMs": 0,
+        "compilationMs": 148.38999999999987,
+        "runtimeMs": 68.28690000000006,
+        "queueMs": 44
+      },
+      "samples": [
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 779.0621000000001,
+          "executionMs": 529,
+          "startupMs": 0,
+          "compilationMs": 280.3602000000001,
+          "runtimeMs": 241.51150000000007,
+          "queueMs": 26
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 1018.3765999999999,
+          "executionMs": 613,
+          "startupMs": 0,
+          "compilationMs": 372.0627999999997,
+          "runtimeMs": 204.48390000000018,
+          "queueMs": 24
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 1024.0498000000002,
+          "executionMs": 779,
+          "startupMs": 0,
+          "compilationMs": 343.4216000000001,
+          "runtimeMs": 427.25369999999975,
+          "queueMs": 14
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 1021.5120999999999,
+          "executionMs": 626,
+          "startupMs": 0,
+          "compilationMs": 369.6882999999998,
+          "runtimeMs": 220.23329999999987,
+          "queueMs": 17
+        },
+        {
+          "workload": "compile",
+          "polls": 0,
+          "endToEndMs": 1238.3445000000002,
+          "executionMs": 697,
+          "startupMs": 0,
+          "compilationMs": 425.2914000000005,
+          "runtimeMs": 265.71769999999924,
+          "queueMs": 217
+        },
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 1239.9422,
+          "executionMs": 736,
+          "startupMs": 0,
+          "compilationMs": 469.85350000000017,
+          "runtimeMs": 229.11149999999998,
+          "queueMs": 226
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 1041.2226,
+          "executionMs": 607,
+          "startupMs": 0,
+          "compilationMs": 377.59299999999985,
+          "runtimeMs": 219.10879999999997,
+          "queueMs": 9
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 1503.1617999999999,
+          "executionMs": 911,
+          "startupMs": 0,
+          "compilationMs": 461.6774999999998,
+          "runtimeMs": 373.33550000000014,
+          "queueMs": 198
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 1492.8271,
+          "executionMs": 800,
+          "startupMs": 0,
+          "compilationMs": 514.5616999999997,
+          "runtimeMs": 278.5587999999998,
+          "queueMs": 435
+        },
+        {
+          "workload": "compile",
+          "polls": 0,
+          "endToEndMs": 1738.3628999999999,
+          "executionMs": 794,
+          "startupMs": 0,
+          "compilationMs": 496.8838000000005,
+          "runtimeMs": 289.6289999999999,
+          "queueMs": 609
+        },
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 1736.7412000000002,
+          "executionMs": 735,
+          "startupMs": 0,
+          "compilationMs": 436.91420000000016,
+          "runtimeMs": 284.66650000000027,
+          "queueMs": 625
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 1734.3676999999998,
+          "executionMs": 700,
+          "startupMs": 0,
+          "compilationMs": 429.8652000000002,
+          "runtimeMs": 262.83300000000054,
+          "queueMs": 631
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 1960.1508,
+          "executionMs": 913,
+          "startupMs": 0,
+          "compilationMs": 486.08680000000004,
+          "runtimeMs": 420.52549999999974,
+          "queueMs": 748
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 1958.4262,
+          "executionMs": 766,
+          "startupMs": 0,
+          "compilationMs": 520.3261000000002,
+          "runtimeMs": 238.48430000000008,
+          "queueMs": 878
+        },
+        {
+          "workload": "compile",
+          "polls": 0,
+          "endToEndMs": 1960.8698999999997,
+          "executionMs": 760,
+          "startupMs": 0,
+          "compilationMs": 531.4602000000004,
+          "runtimeMs": 221.48489999999947,
+          "queueMs": 919
+        },
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 2207.5358,
+          "executionMs": 738,
+          "startupMs": 0,
+          "compilationMs": 510.71920000000046,
+          "runtimeMs": 220.09339999999975,
+          "queueMs": 1091
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 2415.7227999999996,
+          "executionMs": 641,
+          "startupMs": 0,
+          "compilationMs": 406.0748000000003,
+          "runtimeMs": 223.78489999999965,
+          "queueMs": 1327
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 2420.0306,
+          "executionMs": 832,
+          "startupMs": 0,
+          "compilationMs": 482.83439999999973,
+          "runtimeMs": 342.9417000000003,
+          "queueMs": 1243
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 2509.8464999999997,
+          "executionMs": 629,
+          "startupMs": 0,
+          "compilationMs": 408.46059999999943,
+          "runtimeMs": 212.3056000000006,
+          "queueMs": 1388
+        },
+        {
+          "workload": "compile",
+          "polls": 0,
+          "endToEndMs": 2416.5963,
+          "executionMs": 649,
+          "startupMs": 0,
+          "compilationMs": 420.39180000000033,
+          "runtimeMs": 222.9505999999992,
+          "queueMs": 1350
+        },
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 2731.3950000000004,
+          "executionMs": 649,
+          "startupMs": 0,
+          "compilationMs": 430.0033999999996,
+          "runtimeMs": 204.7512999999999,
+          "queueMs": 1641
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 2660.3312,
+          "executionMs": 590,
+          "startupMs": 0,
+          "compilationMs": 408.23259999999937,
+          "runtimeMs": 175.35069999999996,
+          "queueMs": 1634
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 2732.5551,
+          "executionMs": 739,
+          "startupMs": 0,
+          "compilationMs": 419.85139999999956,
+          "runtimeMs": 312.7616000000007,
+          "queueMs": 1665
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 2979.4287,
+          "executionMs": 731,
+          "startupMs": 0,
+          "compilationMs": 414.7361000000001,
+          "runtimeMs": 309.3108000000002,
+          "queueMs": 1815
+        },
+        {
+          "workload": "compile",
+          "polls": 0,
+          "endToEndMs": 2889.2587,
+          "executionMs": 643,
+          "startupMs": 0,
+          "compilationMs": 436.5137000000004,
+          "runtimeMs": 193.78399999999965,
+          "queueMs": 1963
+        },
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 3122.8799,
+          "executionMs": 655,
+          "startupMs": 0,
+          "compilationMs": 435.04389999999967,
+          "runtimeMs": 213.40520000000015,
+          "queueMs": 2000
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 2983.1807,
+          "executionMs": 527,
+          "startupMs": 0,
+          "compilationMs": 354.8651,
+          "runtimeMs": 166.1803,
+          "queueMs": 2058
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 3222.1478,
+          "executionMs": 678,
+          "startupMs": 0,
+          "compilationMs": 348.39589999999953,
+          "runtimeMs": 323.09090000000015,
+          "queueMs": 2052
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 3433.9165000000003,
+          "executionMs": 772,
+          "startupMs": 0,
+          "compilationMs": 468.84879999999976,
+          "runtimeMs": 295.1219000000001,
+          "queueMs": 2196
+        },
+        {
+          "workload": "compile",
+          "polls": 0,
+          "endToEndMs": 3435.1186,
+          "executionMs": 710,
+          "startupMs": 0,
+          "compilationMs": 454.9552999999996,
+          "runtimeMs": 246.33960000000025,
+          "queueMs": 2264
+        },
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 3436.6554,
+          "executionMs": 637,
+          "startupMs": 0,
+          "compilationMs": 386.7655999999997,
+          "runtimeMs": 243.02300000000014,
+          "queueMs": 2389
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 3542.6964,
+          "executionMs": 694,
+          "startupMs": 0,
+          "compilationMs": 435.85419999999976,
+          "runtimeMs": 249.6818999999996,
+          "queueMs": 2517
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 3814.7044,
+          "executionMs": 911,
+          "startupMs": 0,
+          "compilationMs": 463.9348,
+          "runtimeMs": 439.8818999999994,
+          "queueMs": 2563
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 3580.9124,
+          "executionMs": 718,
+          "startupMs": 0,
+          "compilationMs": 437.6188000000002,
+          "runtimeMs": 274.2380000000003,
+          "queueMs": 2573
+        },
+        {
+          "workload": "compile",
+          "polls": 0,
+          "endToEndMs": 3806.0489,
+          "executionMs": 739,
+          "startupMs": 0,
+          "compilationMs": 520.9366,
+          "runtimeMs": 211.33960000000025,
+          "queueMs": 2628
+        },
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 3817.2182999999995,
+          "executionMs": 731,
+          "startupMs": 0,
+          "compilationMs": 458.4970999999996,
+          "runtimeMs": 266.20510000000013,
+          "queueMs": 2721
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 4058.2772999999997,
+          "executionMs": 723,
+          "startupMs": 0,
+          "compilationMs": 432.16989999999987,
+          "runtimeMs": 274.9243999999999,
+          "queueMs": 2959
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 4288.5261,
+          "executionMs": 897,
+          "startupMs": 0,
+          "compilationMs": 440.9832000000006,
+          "runtimeMs": 448.5823999999993,
+          "queueMs": 2952
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 4286.7162,
+          "executionMs": 750,
+          "startupMs": 0,
+          "compilationMs": 446.40509999999995,
+          "runtimeMs": 297.5114999999996,
+          "queueMs": 3210
+        },
+        {
+          "workload": "compile",
+          "polls": 0,
+          "endToEndMs": 4284.9964,
+          "executionMs": 767,
+          "startupMs": 0,
+          "compilationMs": 457.3292000000001,
+          "runtimeMs": 302.84940000000006,
+          "queueMs": 3034
+        },
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 4535.073200000001,
+          "executionMs": 713,
+          "startupMs": 0,
+          "compilationMs": 466.6228000000001,
+          "runtimeMs": 239.48840000000018,
+          "queueMs": 3281
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 4533.3873,
+          "executionMs": 748,
+          "startupMs": 0,
+          "compilationMs": 476.1889000000001,
+          "runtimeMs": 263.4890999999998,
+          "queueMs": 3362
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 4748.9227,
+          "executionMs": 810,
+          "startupMs": 0,
+          "compilationMs": 426.46270000000004,
+          "runtimeMs": 375.7463000000007,
+          "queueMs": 3462
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 4531.3917,
+          "executionMs": 715,
+          "startupMs": 0,
+          "compilationMs": 495.9511999999995,
+          "runtimeMs": 213.1923000000006,
+          "queueMs": 3447
+        },
+        {
+          "workload": "compile",
+          "polls": 0,
+          "endToEndMs": 4745.4677,
+          "executionMs": 668,
+          "startupMs": 0,
+          "compilationMs": 430.90769999999975,
+          "runtimeMs": 230.8733000000002,
+          "queueMs": 3654
+        },
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 4746.7628,
+          "executionMs": 558,
+          "startupMs": 0,
+          "compilationMs": 380.54050000000007,
+          "runtimeMs": 154.16960000000017,
+          "queueMs": 3775
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 4959.4808,
+          "executionMs": 599,
+          "startupMs": 0,
+          "compilationMs": 411.71969999999965,
+          "runtimeMs": 179.34519999999975,
+          "queueMs": 3805
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 4961.045099999999,
+          "executionMs": 602,
+          "startupMs": 0,
+          "compilationMs": 378.2671,
+          "runtimeMs": 217.16139999999996,
+          "queueMs": 3911
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 4959.5987,
+          "executionMs": 498,
+          "startupMs": 0,
+          "compilationMs": 371.4449999999997,
+          "runtimeMs": 120.42950000000019,
+          "queueMs": 3947
+        },
+        {
+          "workload": "compile",
+          "polls": 0,
+          "endToEndMs": 4957.3597,
+          "executionMs": 459,
+          "startupMs": 0,
+          "compilationMs": 364.6422999999995,
+          "runtimeMs": 89.03279999999995,
+          "queueMs": 4077
+        }
+      ],
+      "workerReadings": [
+        {
+          "offsetMs": 53.522500000000036,
+          "workers": [
+            {
+              "queued": 0,
+              "active": 0,
+              "slots": 2,
+              "rssBytes": 88870912,
+              "cpuMicros": 1452000,
+              "totals": {
+                "claims": 1,
+                "recoveries": 0,
+                "completed": 1,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 1,
+                "processingMs": 226.29439999999977,
+                "queueMs": 44,
+                "terminalLatencyMs": 269
+              }
+            },
+            {
+              "queued": 0,
+              "active": 0,
+              "slots": 2,
+              "rssBytes": 86921216,
+              "cpuMicros": 1374000,
+              "totals": {
+                "claims": 0,
+                "recoveries": 0,
+                "completed": 0,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 0,
+                "processingMs": 0,
+                "queueMs": 0,
+                "terminalLatencyMs": 0
+              }
+            },
+            {
+              "queued": 0,
+              "active": 0,
+              "slots": 2,
+              "rssBytes": 88551424,
+              "cpuMicros": 1312000,
+              "totals": {
+                "claims": 0,
+                "recoveries": 0,
+                "completed": 0,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 0,
+                "processingMs": 0,
+                "queueMs": 0,
+                "terminalLatencyMs": 0
+              }
+            },
+            {
+              "queued": 0,
+              "active": 0,
+              "slots": 2,
+              "rssBytes": 86880256,
+              "cpuMicros": 1421000,
+              "totals": {
+                "claims": 0,
+                "recoveries": 0,
+                "completed": 0,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 0,
+                "processingMs": 0,
+                "queueMs": 0,
+                "terminalLatencyMs": 0
+              }
+            }
+          ],
+          "queued": 0,
+          "active": 0,
+          "slots": 8,
+          "rssBytes": 351223808,
+          "cpuMicros": 5559000
+        },
+        {
+          "offsetMs": 1067.124,
+          "workers": [
+            {
+              "queued": 37,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 89436160,
+              "cpuMicros": 1562000,
+              "totals": {
+                "claims": 4,
+                "recoveries": 0,
+                "completed": 2,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 2,
+                "processingMs": 758.9380000000001,
+                "queueMs": 722,
+                "terminalLatencyMs": 827
+              }
+            },
+            {
+              "queued": 37,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 90492928,
+              "cpuMicros": 1514000,
+              "totals": {
+                "claims": 4,
+                "recoveries": 0,
+                "completed": 2,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 2,
+                "processingMs": 1233.4125000000004,
+                "queueMs": 1267,
+                "terminalLatencyMs": 1264
+              }
+            },
+            {
+              "queued": 37,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 89346048,
+              "cpuMicros": 1453000,
+              "totals": {
+                "claims": 4,
+                "recoveries": 0,
+                "completed": 2,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 2,
+                "processingMs": 1414.3244999999997,
+                "queueMs": 1410,
+                "terminalLatencyMs": 1444
+              }
+            },
+            {
+              "queued": 37,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 89726976,
+              "cpuMicros": 1484000,
+              "totals": {
+                "claims": 2,
+                "recoveries": 0,
+                "completed": 0,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 0,
+                "processingMs": 0,
+                "queueMs": 424,
+                "terminalLatencyMs": 0
+              }
+            }
+          ],
+          "queued": 37,
+          "active": 8,
+          "slots": 8,
+          "rssBytes": 359002112,
+          "cpuMicros": 6013000
+        },
+        {
+          "offsetMs": 2089.5815000000002,
+          "workers": [
+            {
+              "queued": 26,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 89452544,
+              "cpuMicros": 1671000,
+              "totals": {
+                "claims": 7,
+                "recoveries": 0,
+                "completed": 5,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 5,
+                "processingMs": 3032.368100000001,
+                "queueMs": 4477,
+                "terminalLatencyMs": 4630
+              }
+            },
+            {
+              "queued": 26,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 90525696,
+              "cpuMicros": 1624000,
+              "totals": {
+                "claims": 6,
+                "recoveries": 0,
+                "completed": 4,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 4,
+                "processingMs": 2769.486999999999,
+                "queueMs": 4005,
+                "terminalLatencyMs": 4034
+              }
+            },
+            {
+              "queued": 26,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 89473024,
+              "cpuMicros": 1609000,
+              "totals": {
+                "claims": 6,
+                "recoveries": 0,
+                "completed": 4,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 4,
+                "processingMs": 3033.190699999999,
+                "queueMs": 4378,
+                "terminalLatencyMs": 4441
+              }
+            },
+            {
+              "queued": 26,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 90169344,
+              "cpuMicros": 1609000,
+              "totals": {
+                "claims": 6,
+                "recoveries": 0,
+                "completed": 4,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 4,
+                "processingMs": 3161.2224000000006,
+                "queueMs": 5914,
+                "terminalLatencyMs": 5593
+              }
+            }
+          ],
+          "queued": 26,
+          "active": 8,
+          "slots": 8,
+          "rssBytes": 359620608,
+          "cpuMicros": 6513000
+        },
+        {
+          "offsetMs": 3136.3244000000004,
+          "workers": [
+            {
+              "queued": 14,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 90296320,
+              "cpuMicros": 1827000,
+              "totals": {
+                "claims": 10,
+                "recoveries": 0,
+                "completed": 8,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 8,
+                "processingMs": 4992.804700000001,
+                "queueMs": 11294,
+                "terminalLatencyMs": 11525
+              }
+            },
+            {
+              "queued": 14,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 90841088,
+              "cpuMicros": 1671000,
+              "totals": {
+                "claims": 10,
+                "recoveries": 0,
+                "completed": 8,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 8,
+                "processingMs": 5434.565299999998,
+                "queueMs": 13406,
+                "terminalLatencyMs": 13488
+              }
+            },
+            {
+              "queued": 14,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 89415680,
+              "cpuMicros": 1764000,
+              "totals": {
+                "claims": 9,
+                "recoveries": 0,
+                "completed": 7,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 7,
+                "processingMs": 4975.756399999999,
+                "queueMs": 11178,
+                "terminalLatencyMs": 11314
+              }
+            },
+            {
+              "queued": 14,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 90750976,
+              "cpuMicros": 1734000,
+              "totals": {
+                "claims": 8,
+                "recoveries": 0,
+                "completed": 6,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 6,
+                "processingMs": 4637.9580000000005,
+                "queueMs": 10820,
+                "terminalLatencyMs": 10550
+              }
+            }
+          ],
+          "queued": 14,
+          "active": 8,
+          "slots": 8,
+          "rssBytes": 361304064,
+          "cpuMicros": 6996000
+        },
+        {
+          "offsetMs": 4173.0452,
+          "workers": [
+            {
+              "queued": 4,
+              "active": 1,
+              "slots": 2,
+              "rssBytes": 90894336,
+              "cpuMicros": 1905000,
+              "totals": {
+                "claims": 12,
+                "recoveries": 0,
+                "completed": 11,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 11,
+                "processingMs": 7582.6545,
+                "queueMs": 17708,
+                "terminalLatencyMs": 21824
+              }
+            },
+            {
+              "queued": 4,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 90398720,
+              "cpuMicros": 1843000,
+              "totals": {
+                "claims": 12,
+                "recoveries": 0,
+                "completed": 10,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 10,
+                "processingMs": 6912.9254999999985,
+                "queueMs": 20215,
+                "terminalLatencyMs": 20315
+              }
+            },
+            {
+              "queued": 4,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 89985024,
+              "cpuMicros": 1921000,
+              "totals": {
+                "claims": 12,
+                "recoveries": 0,
+                "completed": 10,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 10,
+                "processingMs": 7136.5518,
+                "queueMs": 21072,
+                "terminalLatencyMs": 21270
+              }
+            },
+            {
+              "queued": 4,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 91385856,
+              "cpuMicros": 1890000,
+              "totals": {
+                "claims": 11,
+                "recoveries": 0,
+                "completed": 9,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 9,
+                "processingMs": 6747.341700000001,
+                "queueMs": 20839,
+                "terminalLatencyMs": 20598
+              }
+            }
+          ],
+          "queued": 4,
+          "active": 7,
+          "slots": 8,
+          "rssBytes": 362663936,
+          "cpuMicros": 7559000
+        }
+      ],
+      "requestsPerSecond": 10.045444788587988,
+      "jobsPerSecond": 10.045444788587988,
+      "failureRate": 0,
+      "timeoutRate": 0,
+      "percentiles": {
+        "endToEndMs": {
+          "p50": 2979.4287,
+          "p90": 4746.7628,
+          "p95": 4959.4808,
+          "p99": 4961.045099999999
+        },
+        "executionMs": {
+          "p50": 713,
+          "p90": 810,
+          "p95": 911,
+          "p99": 913
+        },
+        "queueMs": {
+          "p50": 1963,
+          "p90": 3654,
+          "p95": 3911,
+          "p99": 4077
+        },
+        "startupMs": {
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "compilationMs": {
+          "p50": 432.16989999999987,
+          "p90": 496.8838000000005,
+          "p95": 520.3261000000002,
+          "p99": 531.4602000000004
+        },
+        "runtimeMs": {
+          "p50": 241.51150000000007,
+          "p90": 373.33550000000014,
+          "p95": 427.25369999999975,
+          "p99": 448.5823999999993
+        }
+      }
+    },
+    {
+      "language": "python",
+      "run": 2,
+      "concurrency": 50,
+      "warmup": {
+        "workload": "arithmetic",
+        "polls": 0,
+        "endToEndMs": 417.1795000000002,
+        "executionMs": 264,
+        "startupMs": 0,
+        "compilationMs": 200.57949999999983,
+        "runtimeMs": 58.96270000000004,
+        "queueMs": 34
+      },
+      "samples": [
+        {
+          "workload": "arithmetic",
+          "polls": 1,
+          "endToEndMs": 7237.1161999999995,
+          "executionMs": 1093,
+          "startupMs": 0,
+          "compilationMs": 672.2291000000005,
+          "runtimeMs": 410.09330000000045,
+          "queueMs": 4893
+        },
+        {
+          "workload": "array",
+          "polls": 1,
+          "endToEndMs": 7237.7948,
+          "executionMs": 1174,
+          "startupMs": 0,
+          "compilationMs": 732.939699999999,
+          "runtimeMs": 432.3633000000009,
+          "queueMs": 4896
+        },
+        {
+          "workload": "recursion",
+          "polls": 1,
+          "endToEndMs": 7237.888199999999,
+          "executionMs": 1405,
+          "startupMs": 0,
+          "compilationMs": 773.5401999999995,
+          "runtimeMs": 622.6841000000004,
+          "queueMs": 5005
+        },
+        {
+          "workload": "memory",
+          "polls": 1,
+          "endToEndMs": 7238.782999999999,
+          "executionMs": 1283,
+          "startupMs": 0,
+          "compilationMs": 803.3860000000004,
+          "runtimeMs": 469.53460000000086,
+          "queueMs": 5258
+        },
+        {
+          "workload": "compile",
+          "polls": 1,
+          "endToEndMs": 7246.6789,
+          "executionMs": 1177,
+          "startupMs": 0,
+          "compilationMs": 693.1798999999992,
+          "runtimeMs": 470.4925000000003,
+          "queueMs": 5453
+        },
+        {
+          "workload": "arithmetic",
+          "polls": 1,
+          "endToEndMs": 7238.8036,
+          "executionMs": 1189,
+          "startupMs": 0,
+          "compilationMs": 686.6255000000001,
+          "runtimeMs": 492.9256000000005,
+          "queueMs": 5575
+        },
+        {
+          "workload": "array",
+          "polls": 1,
+          "endToEndMs": 7248.001299999999,
+          "executionMs": 1244,
+          "startupMs": 0,
+          "compilationMs": 766.6050999999989,
+          "runtimeMs": 468.45580000000155,
+          "queueMs": 5799
+        },
+        {
+          "workload": "recursion",
+          "polls": 2,
+          "endToEndMs": 9322.3391,
+          "executionMs": 1391,
+          "startupMs": 0,
+          "compilationMs": 810.5131999999994,
+          "runtimeMs": 572.463600000001,
+          "queueMs": 5875
+        },
+        {
+          "workload": "memory",
+          "polls": 2,
+          "endToEndMs": 9315.235499999999,
+          "executionMs": 1200,
+          "startupMs": 0,
+          "compilationMs": 790.0632999999998,
+          "runtimeMs": 402.26450000000114,
+          "queueMs": 5982
+        },
+        {
+          "workload": "compile",
+          "polls": 2,
+          "endToEndMs": 9251.583599999998,
+          "executionMs": 1248,
+          "startupMs": 0,
+          "compilationMs": 853.9537,
+          "runtimeMs": 383.03260000000046,
+          "queueMs": 6049
+        },
+        {
+          "workload": "arithmetic",
+          "polls": 2,
+          "endToEndMs": 9309.556,
+          "executionMs": 1082,
+          "startupMs": 0,
+          "compilationMs": 802.251400000001,
+          "runtimeMs": 268.33820000000014,
+          "queueMs": 6391
+        },
+        {
+          "workload": "array",
+          "polls": 2,
+          "endToEndMs": 9316.155300000002,
+          "executionMs": 953,
+          "startupMs": 0,
+          "compilationMs": 701.9100999999991,
+          "runtimeMs": 242.1877999999997,
+          "queueMs": 6572
+        },
+        {
+          "workload": "recursion",
+          "polls": 2,
+          "endToEndMs": 9244.4353,
+          "executionMs": 1011,
+          "startupMs": 0,
+          "compilationMs": 691.7999,
+          "runtimeMs": 310.4768000000022,
+          "queueMs": 6618
+        },
+        {
+          "workload": "memory",
+          "polls": 2,
+          "endToEndMs": 9313.5248,
+          "executionMs": 891,
+          "startupMs": 0,
+          "compilationMs": 642.7401000000009,
+          "runtimeMs": 216.15029999999933,
+          "queueMs": 6759
+        },
+        {
+          "workload": "compile",
+          "polls": 2,
+          "endToEndMs": 9252.1204,
+          "executionMs": 693,
+          "startupMs": 0,
+          "compilationMs": 490.873599999999,
+          "runtimeMs": 191.9426999999996,
+          "queueMs": 7037
+        },
+        {
+          "workload": "arithmetic",
+          "polls": 2,
+          "endToEndMs": 9318.4764,
+          "executionMs": 592,
+          "startupMs": 0,
+          "compilationMs": 443.6292999999987,
+          "runtimeMs": 140.74920000000202,
+          "queueMs": 7172
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 761.9892,
+          "executionMs": 571,
+          "startupMs": 0,
+          "compilationMs": 296.229800000001,
+          "runtimeMs": 267.41249999999854,
+          "queueMs": 17
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 982.8935000000001,
+          "executionMs": 817,
+          "startupMs": 0,
+          "compilationMs": 287.21340000000055,
+          "runtimeMs": 523.6450999999997,
+          "queueMs": 30
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 984.1653000000006,
+          "executionMs": 735,
+          "startupMs": 0,
+          "compilationMs": 279.9327000000012,
+          "runtimeMs": 447.4584999999988,
+          "queueMs": 76
+        },
+        {
+          "workload": "compile",
+          "polls": 0,
+          "endToEndMs": 1205.3173000000006,
+          "executionMs": 991,
+          "startupMs": 0,
+          "compilationMs": 307.2463000000007,
+          "runtimeMs": 678.386199999999,
+          "queueMs": 140
+        },
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 1442.6824000000006,
+          "executionMs": 1058,
+          "startupMs": 0,
+          "compilationMs": 468.21130000000085,
+          "runtimeMs": 584.3379999999997,
+          "queueMs": 153
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 1431.1461000000008,
+          "executionMs": 1167,
+          "startupMs": 0,
+          "compilationMs": 744.9121999999988,
+          "runtimeMs": 413.8681000000015,
+          "queueMs": 198
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 1683.4258,
+          "executionMs": 1368,
+          "startupMs": 0,
+          "compilationMs": 698.2060000000001,
+          "runtimeMs": 655.191499999999,
+          "queueMs": 243
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 1436.9611000000004,
+          "executionMs": 1110,
+          "startupMs": 0,
+          "compilationMs": 572.1615000000002,
+          "runtimeMs": 530.4160000000011,
+          "queueMs": 245
+        },
+        {
+          "workload": "compile",
+          "polls": 0,
+          "endToEndMs": 1924.8523999999998,
+          "executionMs": 1287,
+          "startupMs": 0,
+          "compilationMs": 757.0223000000005,
+          "runtimeMs": 519.0814000000009,
+          "queueMs": 584
+        },
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 2354.3878999999997,
+          "executionMs": 1353,
+          "startupMs": 0,
+          "compilationMs": 766.4778999999999,
+          "runtimeMs": 576.1675000000014,
+          "queueMs": 834
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 2353.0236999999997,
+          "executionMs": 1321,
+          "startupMs": 0,
+          "compilationMs": 836.5946999999996,
+          "runtimeMs": 472.8892999999989,
+          "queueMs": 885
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 3126.6276000000007,
+          "executionMs": 1687,
+          "startupMs": 0,
+          "compilationMs": 924.3228999999992,
+          "runtimeMs": 753.8541000000005,
+          "queueMs": 1123
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 2784.6705,
+          "executionMs": 1389,
+          "startupMs": 0,
+          "compilationMs": 951.2798999999995,
+          "runtimeMs": 428.26870000000054,
+          "queueMs": 1251
+        },
+        {
+          "workload": "compile",
+          "polls": 0,
+          "endToEndMs": 2801.0784000000003,
+          "executionMs": 1266,
+          "startupMs": 0,
+          "compilationMs": 935.8359999999993,
+          "runtimeMs": 322.0779000000002,
+          "queueMs": 1364
+        },
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 2729.3088,
+          "executionMs": 1213,
+          "startupMs": 0,
+          "compilationMs": 868.208700000001,
+          "runtimeMs": 334.8276999999998,
+          "queueMs": 1415
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 3056.1314999999995,
+          "executionMs": 1156,
+          "startupMs": 0,
+          "compilationMs": 844.478799999999,
+          "runtimeMs": 301.51980000000003,
+          "queueMs": 1676
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 3705.4984999999997,
+          "executionMs": 1567,
+          "startupMs": 0,
+          "compilationMs": 898.036399999999,
+          "runtimeMs": 658.1867000000002,
+          "queueMs": 1915
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 3460.6341,
+          "executionMs": 1167,
+          "startupMs": 0,
+          "compilationMs": 740.3056000000015,
+          "runtimeMs": 412.85839999999916,
+          "queueMs": 2208
+        },
+        {
+          "workload": "compile",
+          "polls": 0,
+          "endToEndMs": 3687.1680000000006,
+          "executionMs": 1196,
+          "startupMs": 0,
+          "compilationMs": 631.1746999999996,
+          "runtimeMs": 527.6387000000013,
+          "queueMs": 2245
+        },
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 3929.7319000000007,
+          "executionMs": 1132,
+          "startupMs": 0,
+          "compilationMs": 766.0714000000007,
+          "runtimeMs": 354.6448999999993,
+          "queueMs": 2634
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 3957.859199999999,
+          "executionMs": 1149,
+          "startupMs": 0,
+          "compilationMs": 769.3343999999997,
+          "runtimeMs": 371.6334999999999,
+          "queueMs": 2636
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 4184.8136,
+          "executionMs": 1343,
+          "startupMs": 0,
+          "compilationMs": 740.4220000000005,
+          "runtimeMs": 587.5392999999985,
+          "queueMs": 2653
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 4215.3692,
+          "executionMs": 1203,
+          "startupMs": 0,
+          "compilationMs": 712.4295000000002,
+          "runtimeMs": 482.1687000000002,
+          "queueMs": 2831
+        },
+        {
+          "workload": "compile",
+          "polls": 0,
+          "endToEndMs": 4185.5957,
+          "executionMs": 1173,
+          "startupMs": 0,
+          "compilationMs": 777.3381000000008,
+          "runtimeMs": 387.3027999999995,
+          "queueMs": 2836
+        },
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 4748.4539,
+          "executionMs": 1251,
+          "startupMs": 0,
+          "compilationMs": 762.8821000000007,
+          "runtimeMs": 479.2442999999985,
+          "queueMs": 3369
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 4901.675699999999,
+          "executionMs": 1237,
+          "startupMs": 0,
+          "compilationMs": 702.6586000000007,
+          "runtimeMs": 524.4964,
+          "queueMs": 3435
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 5159.174499999999,
+          "executionMs": 1398,
+          "startupMs": 0,
+          "compilationMs": 787.4164000000001,
+          "runtimeMs": 596.5060000000012,
+          "queueMs": 3503
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 5142.934700000001,
+          "executionMs": 1260,
+          "startupMs": 0,
+          "compilationMs": 712.3793000000005,
+          "runtimeMs": 537.9866999999995,
+          "queueMs": 3758
+        },
+        {
+          "workload": "compile",
+          "polls": 0,
+          "endToEndMs": 5146.1474,
+          "executionMs": 1123,
+          "startupMs": 0,
+          "compilationMs": 746.6549000000014,
+          "runtimeMs": 365.3094999999994,
+          "queueMs": 3778
+        },
+        {
+          "workload": "arithmetic",
+          "polls": 1,
+          "endToEndMs": 7240.1617,
+          "executionMs": 1263,
+          "startupMs": 0,
+          "compilationMs": 842.0041999999994,
+          "runtimeMs": 410.5547000000006,
+          "queueMs": 4006
+        },
+        {
+          "workload": "array",
+          "polls": 1,
+          "endToEndMs": 7233.210099999999,
+          "executionMs": 1434,
+          "startupMs": 0,
+          "compilationMs": 950.5416999999998,
+          "runtimeMs": 473.7021999999997,
+          "queueMs": 4033
+        },
+        {
+          "workload": "recursion",
+          "polls": 1,
+          "endToEndMs": 7242.1104000000005,
+          "executionMs": 1518,
+          "startupMs": 0,
+          "compilationMs": 900.1405999999988,
+          "runtimeMs": 608.4871999999996,
+          "queueMs": 4040
+        },
+        {
+          "workload": "memory",
+          "polls": 1,
+          "endToEndMs": 7279.5518999999995,
+          "executionMs": 1205,
+          "startupMs": 0,
+          "compilationMs": 839.7415000000001,
+          "runtimeMs": 352.9868000000006,
+          "queueMs": 4611
+        },
+        {
+          "workload": "compile",
+          "polls": 1,
+          "endToEndMs": 7226.203200000001,
+          "executionMs": 1213,
+          "startupMs": 0,
+          "compilationMs": 831.0205999999998,
+          "runtimeMs": 372.84120000000075,
+          "queueMs": 4666
+        }
+      ],
+      "workerReadings": [
+        {
+          "offsetMs": 19.512000000000626,
+          "workers": [
+            {
+              "queued": 0,
+              "active": 0,
+              "slots": 2,
+              "rssBytes": 90968064,
+              "cpuMicros": 1999000,
+              "totals": {
+                "claims": 13,
+                "recoveries": 0,
+                "completed": 13,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 13,
+                "processingMs": 9002.0838,
+                "queueMs": 21513,
+                "terminalLatencyMs": 30511
+              }
+            },
+            {
+              "queued": 0,
+              "active": 0,
+              "slots": 2,
+              "rssBytes": 90869760,
+              "cpuMicros": 1952000,
+              "totals": {
+                "claims": 14,
+                "recoveries": 0,
+                "completed": 14,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 14,
+                "processingMs": 9108.598899999997,
+                "queueMs": 24326,
+                "terminalLatencyMs": 33430
+              }
+            },
+            {
+              "queued": 0,
+              "active": 0,
+              "slots": 2,
+              "rssBytes": 90017792,
+              "cpuMicros": 2031000,
+              "totals": {
+                "claims": 13,
+                "recoveries": 0,
+                "completed": 13,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 13,
+                "processingMs": 9025.3348,
+                "queueMs": 25019,
+                "terminalLatencyMs": 34041
+              }
+            },
+            {
+              "queued": 0,
+              "active": 0,
+              "slots": 2,
+              "rssBytes": 91123712,
+              "cpuMicros": 2015000,
+              "totals": {
+                "claims": 12,
+                "recoveries": 0,
+                "completed": 12,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 12,
+                "processingMs": 8667.3253,
+                "queueMs": 24750,
+                "terminalLatencyMs": 33414
+              }
+            }
+          ],
+          "queued": 0,
+          "active": 0,
+          "slots": 8,
+          "rssBytes": 362979328,
+          "cpuMicros": 7997000
+        },
+        {
+          "offsetMs": 1033.9934000000003,
+          "workers": [
+            {
+              "queued": 39,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 90976256,
+              "cpuMicros": 2077000,
+              "totals": {
+                "claims": 15,
+                "recoveries": 0,
+                "completed": 13,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 13,
+                "processingMs": 9002.0838,
+                "queueMs": 21909,
+                "terminalLatencyMs": 30511
+              }
+            },
+            {
+              "queued": 39,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 90943488,
+              "cpuMicros": 2109000,
+              "totals": {
+                "claims": 17,
+                "recoveries": 0,
+                "completed": 15,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 15,
+                "processingMs": 9684.315099999996,
+                "queueMs": 25067,
+                "terminalLatencyMs": 34021
+              }
+            },
+            {
+              "queued": 39,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 90189824,
+              "cpuMicros": 2077000,
+              "totals": {
+                "claims": 16,
+                "recoveries": 0,
+                "completed": 14,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 14,
+                "processingMs": 9845.5229,
+                "queueMs": 26132,
+                "terminalLatencyMs": 34891
+              }
+            },
+            {
+              "queued": 39,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 91213824,
+              "cpuMicros": 2124000,
+              "totals": {
+                "claims": 15,
+                "recoveries": 0,
+                "completed": 13,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 13,
+                "processingMs": 9405.2503,
+                "queueMs": 25905,
+                "terminalLatencyMs": 34228
+              }
+            }
+          ],
+          "queued": 39,
+          "active": 8,
+          "slots": 8,
+          "rssBytes": 363323392,
+          "cpuMicros": 8387000
+        },
+        {
+          "offsetMs": 2057.0803000000005,
+          "workers": [
+            {
+              "queued": 33,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 90669056,
+              "cpuMicros": 2171000,
+              "totals": {
+                "claims": 17,
+                "recoveries": 0,
+                "completed": 15,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 15,
+                "processingMs": 11445.2029,
+                "queueMs": 24836,
+                "terminalLatencyMs": 33349
+              }
+            },
+            {
+              "queued": 33,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 90603520,
+              "cpuMicros": 2186000,
+              "totals": {
+                "claims": 19,
+                "recoveries": 0,
+                "completed": 17,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 17,
+                "processingMs": 11969.649599999995,
+                "queueMs": 28105,
+                "terminalLatencyMs": 37029
+              }
+            },
+            {
+              "queued": 33,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 90152960,
+              "cpuMicros": 2140000,
+              "totals": {
+                "claims": 17,
+                "recoveries": 0,
+                "completed": 15,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 15,
+                "processingMs": 11014.9553,
+                "queueMs": 27547,
+                "terminalLatencyMs": 36258
+              }
+            },
+            {
+              "queued": 33,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 91164672,
+              "cpuMicros": 2140000,
+              "totals": {
+                "claims": 16,
+                "recoveries": 0,
+                "completed": 14,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 14,
+                "processingMs": 10518.528,
+                "queueMs": 27269,
+                "terminalLatencyMs": 35586
+              }
+            }
+          ],
+          "queued": 33,
+          "active": 8,
+          "slots": 8,
+          "rssBytes": 362590208,
+          "cpuMicros": 8637000
+        },
+        {
+          "offsetMs": 3132.921700000001,
+          "workers": [
+            {
+              "queued": 26,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 91095040,
+              "cpuMicros": 2234000,
+              "totals": {
+                "claims": 19,
+                "recoveries": 0,
+                "completed": 17,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 17,
+                "processingMs": 13999.284300000001,
+                "queueMs": 30325,
+                "terminalLatencyMs": 38830
+              }
+            },
+            {
+              "queued": 26,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 90763264,
+              "cpuMicros": 2249000,
+              "totals": {
+                "claims": 20,
+                "recoveries": 0,
+                "completed": 18,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 18,
+                "processingMs": 13661.580199999995,
+                "queueMs": 30936,
+                "terminalLatencyMs": 39843
+              }
+            },
+            {
+              "queued": 26,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 90267648,
+              "cpuMicros": 2249000,
+              "totals": {
+                "claims": 19,
+                "recoveries": 0,
+                "completed": 17,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 17,
+                "processingMs": 13557.9767,
+                "queueMs": 32426,
+                "terminalLatencyMs": 41101
+              }
+            },
+            {
+              "queued": 26,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 91242496,
+              "cpuMicros": 2312000,
+              "totals": {
+                "claims": 18,
+                "recoveries": 0,
+                "completed": 16,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 16,
+                "processingMs": 13145.6553,
+                "queueMs": 32113,
+                "terminalLatencyMs": 40410
+              }
+            }
+          ],
+          "queued": 26,
+          "active": 8,
+          "slots": 8,
+          "rssBytes": 363368448,
+          "cpuMicros": 9044000
+        },
+        {
+          "offsetMs": 4199.7798,
+          "workers": [
+            {
+              "queued": 18,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 91103232,
+              "cpuMicros": 2343000,
+              "totals": {
+                "claims": 21,
+                "recoveries": 0,
+                "completed": 19,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 19,
+                "processingMs": 16524.0112,
+                "queueMs": 38364,
+                "terminalLatencyMs": 46844
+              }
+            },
+            {
+              "queued": 18,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 90816512,
+              "cpuMicros": 2389000,
+              "totals": {
+                "claims": 22,
+                "recoveries": 0,
+                "completed": 20,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 20,
+                "processingMs": 16440.206799999993,
+                "queueMs": 38479,
+                "terminalLatencyMs": 47366
+              }
+            },
+            {
+              "queued": 18,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 90271744,
+              "cpuMicros": 2359000,
+              "totals": {
+                "claims": 21,
+                "recoveries": 0,
+                "completed": 19,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 19,
+                "processingMs": 15894.6466,
+                "queueMs": 39619,
+                "terminalLatencyMs": 48317
+              }
+            },
+            {
+              "queued": 18,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 91394048,
+              "cpuMicros": 2390000,
+              "totals": {
+                "claims": 20,
+                "recoveries": 0,
+                "completed": 18,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 18,
+                "processingMs": 15470.355800000003,
+                "queueMs": 39260,
+                "terminalLatencyMs": 47578
+              }
+            }
+          ],
+          "queued": 18,
+          "active": 8,
+          "slots": 8,
+          "rssBytes": 363585536,
+          "cpuMicros": 9481000
+        },
+        {
+          "offsetMs": 5213.010700000001,
+          "workers": [
+            {
+              "queued": 13,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 77275136,
+              "cpuMicros": 2452000,
+              "totals": {
+                "claims": 21,
+                "recoveries": 0,
+                "completed": 19,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 19,
+                "processingMs": 16524.0112,
+                "queueMs": 38364,
+                "terminalLatencyMs": 46844
+              }
+            },
+            {
+              "queued": 13,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 90578944,
+              "cpuMicros": 2499000,
+              "totals": {
+                "claims": 23,
+                "recoveries": 0,
+                "completed": 21,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 21,
+                "processingMs": 17842.31339999999,
+                "queueMs": 43372,
+                "terminalLatencyMs": 52271
+              }
+            },
+            {
+              "queued": 13,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 77033472,
+              "cpuMicros": 2515000,
+              "totals": {
+                "claims": 23,
+                "recoveries": 0,
+                "completed": 21,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 21,
+                "processingMs": 18401.9571,
+                "queueMs": 49290,
+                "terminalLatencyMs": 58017
+              }
+            },
+            {
+              "queued": 13,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 91443200,
+              "cpuMicros": 2546000,
+              "totals": {
+                "claims": 22,
+                "recoveries": 0,
+                "completed": 20,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 20,
+                "processingMs": 17852.9105,
+                "queueMs": 48767,
+                "terminalLatencyMs": 57107
+              }
+            }
+          ],
+          "queued": 13,
+          "active": 8,
+          "slots": 8,
+          "rssBytes": 336330752,
+          "cpuMicros": 10012000
+        },
+        {
+          "offsetMs": 6253.0615,
+          "workers": [
+            {
+              "queued": 6,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 76759040,
+              "cpuMicros": 2562000,
+              "totals": {
+                "claims": 23,
+                "recoveries": 0,
+                "completed": 21,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 21,
+                "processingMs": 19231.5426,
+                "queueMs": 49075,
+                "terminalLatencyMs": 57590
+              }
+            },
+            {
+              "queued": 6,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 77025280,
+              "cpuMicros": 2686000,
+              "totals": {
+                "claims": 25,
+                "recoveries": 0,
+                "completed": 23,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 23,
+                "processingMs": 20462.538399999994,
+                "queueMs": 54929,
+                "terminalLatencyMs": 63823
+              }
+            },
+            {
+              "queued": 6,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 76472320,
+              "cpuMicros": 2624000,
+              "totals": {
+                "claims": 24,
+                "recoveries": 0,
+                "completed": 22,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 22,
+                "processingMs": 19620.2194,
+                "queueMs": 55165,
+                "terminalLatencyMs": 63901
+              }
+            },
+            {
+              "queued": 6,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 91553792,
+              "cpuMicros": 2671000,
+              "totals": {
+                "claims": 24,
+                "recoveries": 0,
+                "completed": 22,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 22,
+                "processingMs": 20240.728799999997,
+                "queueMs": 60615,
+                "terminalLatencyMs": 69001
+              }
+            }
+          ],
+          "queued": 6,
+          "active": 8,
+          "slots": 8,
+          "rssBytes": 321810432,
+          "cpuMicros": 10543000
+        },
+        {
+          "offsetMs": 7289.3411,
+          "workers": [
+            {
+              "queued": 1,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 77688832,
+              "cpuMicros": 2687000,
+              "totals": {
+                "claims": 25,
+                "recoveries": 0,
+                "completed": 23,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 23,
+                "processingMs": 21701.3641,
+                "queueMs": 62265,
+                "terminalLatencyMs": 70770
+              }
+            },
+            {
+              "queued": 1,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 76644352,
+              "cpuMicros": 2812000,
+              "totals": {
+                "claims": 26,
+                "recoveries": 0,
+                "completed": 24,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 24,
+                "processingMs": 21659.144999999997,
+                "queueMs": 61688,
+                "terminalLatencyMs": 70594
+              }
+            },
+            {
+              "queued": 1,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 77139968,
+              "cpuMicros": 2671000,
+              "totals": {
+                "claims": 25,
+                "recoveries": 0,
+                "completed": 23,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 23,
+                "processingMs": 21029.655700000003,
+                "queueMs": 61556,
+                "terminalLatencyMs": 70315
+              }
+            },
+            {
+              "queued": 1,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 76693504,
+              "cpuMicros": 2905000,
+              "totals": {
+                "claims": 25,
+                "recoveries": 0,
+                "completed": 23,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 23,
+                "processingMs": 21492.124899999995,
+                "queueMs": 67652,
+                "terminalLatencyMs": 76051
+              }
+            }
+          ],
+          "queued": 1,
+          "active": 8,
+          "slots": 8,
+          "rssBytes": 308166656,
+          "cpuMicros": 11075000
+        },
+        {
+          "offsetMs": 8304.156500000001,
+          "workers": [
+            {
+              "queued": 0,
+              "active": 0,
+              "slots": 2,
+              "rssBytes": 77766656,
+              "cpuMicros": 2796000,
+              "totals": {
+                "claims": 25,
+                "recoveries": 0,
+                "completed": 25,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 25,
+                "processingMs": 23671.209199999998,
+                "queueMs": 62265,
+                "terminalLatencyMs": 85930
+              }
+            },
+            {
+              "queued": 0,
+              "active": 0,
+              "slots": 2,
+              "rssBytes": 77828096,
+              "cpuMicros": 2984000,
+              "totals": {
+                "claims": 27,
+                "recoveries": 0,
+                "completed": 27,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 27,
+                "processingMs": 24352.7732,
+                "queueMs": 68860,
+                "terminalLatencyMs": 93199
+              }
+            },
+            {
+              "queued": 0,
+              "active": 0,
+              "slots": 2,
+              "rssBytes": 77279232,
+              "cpuMicros": 2718000,
+              "totals": {
+                "claims": 25,
+                "recoveries": 0,
+                "completed": 25,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 25,
+                "processingMs": 23508.903600000005,
+                "queueMs": 61556,
+                "terminalLatencyMs": 85060
+              }
+            },
+            {
+              "queued": 0,
+              "active": 0,
+              "slots": 2,
+              "rssBytes": 77926400,
+              "cpuMicros": 2968000,
+              "totals": {
+                "claims": 25,
+                "recoveries": 0,
+                "completed": 25,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 25,
+                "processingMs": 23440.018599999996,
+                "queueMs": 67652,
+                "terminalLatencyMs": 91085
+              }
+            }
+          ],
+          "queued": 0,
+          "active": 0,
+          "slots": 8,
+          "rssBytes": 310800384,
+          "cpuMicros": 11466000
+        },
+        {
+          "offsetMs": 9319.315700000001,
+          "workers": [
+            {
+              "queued": 0,
+              "active": 0,
+              "slots": 2,
+              "rssBytes": 77778944,
+              "cpuMicros": 2905000,
+              "totals": {
+                "claims": 25,
+                "recoveries": 0,
+                "completed": 25,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 25,
+                "processingMs": 23671.209199999998,
+                "queueMs": 62265,
+                "terminalLatencyMs": 85930
+              }
+            },
+            {
+              "queued": 0,
+              "active": 0,
+              "slots": 2,
+              "rssBytes": 77963264,
+              "cpuMicros": 3077000,
+              "totals": {
+                "claims": 27,
+                "recoveries": 0,
+                "completed": 27,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 27,
+                "processingMs": 24352.7732,
+                "queueMs": 68860,
+                "terminalLatencyMs": 93199
+              }
+            },
+            {
+              "queued": 0,
+              "active": 0,
+              "slots": 2,
+              "rssBytes": 77373440,
+              "cpuMicros": 2780000,
+              "totals": {
+                "claims": 25,
+                "recoveries": 0,
+                "completed": 25,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 25,
+                "processingMs": 23508.903600000005,
+                "queueMs": 61556,
+                "terminalLatencyMs": 85060
+              }
+            },
+            {
+              "queued": 0,
+              "active": 0,
+              "slots": 2,
+              "rssBytes": 78147584,
+              "cpuMicros": 3077000,
+              "totals": {
+                "claims": 25,
+                "recoveries": 0,
+                "completed": 25,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 25,
+                "processingMs": 23440.018599999996,
+                "queueMs": 67652,
+                "terminalLatencyMs": 91085
+              }
+            }
+          ],
+          "queued": 0,
+          "active": 0,
+          "slots": 8,
+          "rssBytes": 311263232,
+          "cpuMicros": 11839000
+        }
+      ],
+      "requestsPerSecond": 5.360053040512064,
+      "jobsPerSecond": 5.360053040512064,
+      "failureRate": 0,
+      "timeoutRate": 0,
+      "percentiles": {
+        "endToEndMs": {
+          "p50": 4748.4539,
+          "p90": 9309.556,
+          "p95": 9316.155300000002,
+          "p99": 9322.3391
+        },
+        "executionMs": {
+          "p50": 1200,
+          "p90": 1398,
+          "p95": 1518,
+          "p99": 1687
+        },
+        "queueMs": {
+          "p50": 3369,
+          "p90": 6391,
+          "p95": 6759,
+          "p99": 7172
+        },
+        "startupMs": {
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "compilationMs": {
+          "p50": 757.0223000000005,
+          "p90": 898.036399999999,
+          "p95": 935.8359999999993,
+          "p99": 951.2798999999995
+        },
+        "runtimeMs": {
+          "p50": 447.4584999999988,
+          "p90": 608.4871999999996,
+          "p95": 658.1867000000002,
+          "p99": 753.8541000000005
+        }
+      }
+    },
+    {
+      "language": "python",
+      "run": 3,
+      "concurrency": 50,
+      "warmup": {
+        "workload": "arithmetic",
+        "polls": 0,
+        "endToEndMs": 625.5529999999999,
+        "executionMs": 417,
+        "startupMs": 0,
+        "compilationMs": 268.5659999999989,
+        "runtimeMs": 140.4877000000015,
+        "queueMs": 12
+      },
+      "samples": [
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 1114.811600000001,
+          "executionMs": 971,
+          "startupMs": 0,
+          "compilationMs": 606.0145000000011,
+          "runtimeMs": 357.8176999999996,
+          "queueMs": 18
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 1116.2538000000004,
+          "executionMs": 959,
+          "startupMs": 0,
+          "compilationMs": 673.640800000001,
+          "runtimeMs": 276.02300000000105,
+          "queueMs": 48
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 1390.6795999999995,
+          "executionMs": 1140,
+          "startupMs": 0,
+          "compilationMs": 649.5713999999971,
+          "runtimeMs": 479.4936000000016,
+          "queueMs": 47
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 1392.0656999999992,
+          "executionMs": 1100,
+          "startupMs": 0,
+          "compilationMs": 711.1211000000003,
+          "runtimeMs": 380.58669999999984,
+          "queueMs": 59
+        },
+        {
+          "workload": "compile",
+          "polls": 0,
+          "endToEndMs": 1168.9291000000012,
+          "executionMs": 906,
+          "startupMs": 0,
+          "compilationMs": 649.239999999998,
+          "runtimeMs": 248.6190999999999,
+          "queueMs": 74
+        },
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 1392.4607000000015,
+          "executionMs": 1148,
+          "startupMs": 0,
+          "compilationMs": 766.4608000000007,
+          "runtimeMs": 349.21659999999974,
+          "queueMs": 85
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 1563.4027999999998,
+          "executionMs": 1333,
+          "startupMs": 0,
+          "compilationMs": 961.4949000000015,
+          "runtimeMs": 362.35419999999795,
+          "queueMs": 145
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 2027.1365999999998,
+          "executionMs": 1529,
+          "startupMs": 0,
+          "compilationMs": 938.892200000002,
+          "runtimeMs": 581.9372000000003,
+          "queueMs": 261
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 2243.726199999999,
+          "executionMs": 1072,
+          "startupMs": 0,
+          "compilationMs": 748.8204000000005,
+          "runtimeMs": 314.8104999999996,
+          "queueMs": 975
+        },
+        {
+          "workload": "compile",
+          "polls": 0,
+          "endToEndMs": 2245.4506999999994,
+          "executionMs": 1080,
+          "startupMs": 0,
+          "compilationMs": 719.9866000000002,
+          "runtimeMs": 346.4431000000004,
+          "queueMs": 987
+        },
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 2247.307300000002,
+          "executionMs": 1099,
+          "startupMs": 0,
+          "compilationMs": 741.8918999999987,
+          "runtimeMs": 347.58970000000045,
+          "queueMs": 990
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 2466.3467999999993,
+          "executionMs": 1061,
+          "startupMs": 0,
+          "compilationMs": 700.7240999999995,
+          "runtimeMs": 352.45260000000053,
+          "queueMs": 1147
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 2531.1121999999996,
+          "executionMs": 1247,
+          "startupMs": 0,
+          "compilationMs": 691.6018000000004,
+          "runtimeMs": 546.6172000000006,
+          "queueMs": 1184
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 2528.184799999999,
+          "executionMs": 1152,
+          "startupMs": 0,
+          "compilationMs": 777.0096000000012,
+          "runtimeMs": 362.505000000001,
+          "queueMs": 1218
+        },
+        {
+          "workload": "compile",
+          "polls": 0,
+          "endToEndMs": 2748.0245000000014,
+          "executionMs": 1042,
+          "startupMs": 0,
+          "compilationMs": 685.5472000000009,
+          "runtimeMs": 347.1902999999984,
+          "queueMs": 1462
+        },
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 2967.8883000000005,
+          "executionMs": 1015,
+          "startupMs": 0,
+          "compilationMs": 611.762999999999,
+          "runtimeMs": 394.45650000000023,
+          "queueMs": 1801
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 3189.3766000000014,
+          "executionMs": 1054,
+          "startupMs": 0,
+          "compilationMs": 595.2826999999997,
+          "runtimeMs": 441.9310000000005,
+          "queueMs": 2030
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 3411.3768,
+          "executionMs": 1230,
+          "startupMs": 0,
+          "compilationMs": 576.7338000000018,
+          "runtimeMs": 643.5598999999966,
+          "queueMs": 1967
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 3414.8473999999987,
+          "executionMs": 1198,
+          "startupMs": 0,
+          "compilationMs": 600.8682000000008,
+          "runtimeMs": 586.4580999999998,
+          "queueMs": 1982
+        },
+        {
+          "workload": "compile",
+          "polls": 0,
+          "endToEndMs": 3629.7078999999994,
+          "executionMs": 1164,
+          "startupMs": 0,
+          "compilationMs": 666.8738000000012,
+          "runtimeMs": 488.2569000000003,
+          "queueMs": 2064
+        },
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 3627.3469999999998,
+          "executionMs": 1019,
+          "startupMs": 0,
+          "compilationMs": 628.5549000000028,
+          "runtimeMs": 382.14979999999923,
+          "queueMs": 2195
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 3834.5624000000007,
+          "executionMs": 1168,
+          "startupMs": 0,
+          "compilationMs": 692.8559000000023,
+          "runtimeMs": 465.9827000000005,
+          "queueMs": 2243
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 4299.183100000002,
+          "executionMs": 1313,
+          "startupMs": 0,
+          "compilationMs": 743.1742999999988,
+          "runtimeMs": 557.2479999999996,
+          "queueMs": 2651
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 3836.064699999999,
+          "executionMs": 1199,
+          "startupMs": 0,
+          "compilationMs": 742.4661000000015,
+          "runtimeMs": 448.0653999999995,
+          "queueMs": 2326
+        },
+        {
+          "workload": "compile",
+          "polls": 0,
+          "endToEndMs": 4499.020299999998,
+          "executionMs": 1182,
+          "startupMs": 0,
+          "compilationMs": 755.8909999999996,
+          "runtimeMs": 415.8554000000004,
+          "queueMs": 2905
+        },
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 4494.6309,
+          "executionMs": 1048,
+          "startupMs": 0,
+          "compilationMs": 695.4897999999994,
+          "runtimeMs": 344.42519999999786,
+          "queueMs": 3100
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 4927.730000000001,
+          "executionMs": 1312,
+          "startupMs": 0,
+          "compilationMs": 758.1663000000008,
+          "runtimeMs": 544.7792000000009,
+          "queueMs": 3169
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 4925.082200000001,
+          "executionMs": 1444,
+          "startupMs": 0,
+          "compilationMs": 668.3538999999982,
+          "runtimeMs": 767.5762000000032,
+          "queueMs": 3125
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 4929.251199999999,
+          "executionMs": 1247,
+          "startupMs": 0,
+          "compilationMs": 680.5664000000033,
+          "runtimeMs": 558.3773999999976,
+          "queueMs": 3214
+        },
+        {
+          "workload": "compile",
+          "polls": 0,
+          "endToEndMs": 4930.9164,
+          "executionMs": 1184,
+          "startupMs": 0,
+          "compilationMs": 620.3073000000004,
+          "runtimeMs": 554.6830999999984,
+          "queueMs": 3411
+        },
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 5157.559100000002,
+          "executionMs": 1261,
+          "startupMs": 0,
+          "compilationMs": 689.5812000000005,
+          "runtimeMs": 560.6533999999992,
+          "queueMs": 3507
+        },
+        {
+          "workload": "array",
+          "polls": 1,
+          "endToEndMs": 7590.937300000001,
+          "executionMs": 1564,
+          "startupMs": 0,
+          "compilationMs": 895.3647999999994,
+          "runtimeMs": 661.0481,
+          "queueMs": 3948
+        },
+        {
+          "workload": "recursion",
+          "polls": 1,
+          "endToEndMs": 7632.503699999999,
+          "executionMs": 1760,
+          "startupMs": 0,
+          "compilationMs": 1008.7082999999984,
+          "runtimeMs": 741.5277999999998,
+          "queueMs": 4094
+        },
+        {
+          "workload": "memory",
+          "polls": 1,
+          "endToEndMs": 7606.971999999998,
+          "executionMs": 1456,
+          "startupMs": 0,
+          "compilationMs": 1050.748599999999,
+          "runtimeMs": 396.6811000000016,
+          "queueMs": 4158
+        },
+        {
+          "workload": "compile",
+          "polls": 1,
+          "endToEndMs": 7548.388199999999,
+          "executionMs": 1178,
+          "startupMs": 0,
+          "compilationMs": 789.4919000000009,
+          "runtimeMs": 380.47819999999774,
+          "queueMs": 4473
+        },
+        {
+          "workload": "arithmetic",
+          "polls": 1,
+          "endToEndMs": 7563.866699999999,
+          "executionMs": 1289,
+          "startupMs": 0,
+          "compilationMs": 934.6913999999997,
+          "runtimeMs": 345.5766000000003,
+          "queueMs": 4507
+        },
+        {
+          "workload": "array",
+          "polls": 1,
+          "endToEndMs": 7581.24,
+          "executionMs": 1226,
+          "startupMs": 0,
+          "compilationMs": 852.6198000000004,
+          "runtimeMs": 364.64060000000245,
+          "queueMs": 4527
+        },
+        {
+          "workload": "recursion",
+          "polls": 1,
+          "endToEndMs": 7594.1170999999995,
+          "executionMs": 1400,
+          "startupMs": 0,
+          "compilationMs": 835.3729999999996,
+          "runtimeMs": 553.577400000002,
+          "queueMs": 4538
+        },
+        {
+          "workload": "memory",
+          "polls": 1,
+          "endToEndMs": 7653.3071,
+          "executionMs": 1526,
+          "startupMs": 0,
+          "compilationMs": 974.0515999999989,
+          "runtimeMs": 542.8918999999987,
+          "queueMs": 4734
+        },
+        {
+          "workload": "compile",
+          "polls": 1,
+          "endToEndMs": 7564.516,
+          "executionMs": 1248,
+          "startupMs": 0,
+          "compilationMs": 736.1242999999995,
+          "runtimeMs": 502.70470000000205,
+          "queueMs": 5451
+        },
+        {
+          "workload": "arithmetic",
+          "polls": 1,
+          "endToEndMs": 7613.110300000002,
+          "executionMs": 1168,
+          "startupMs": 0,
+          "compilationMs": 627.2252000000008,
+          "runtimeMs": 529.5069999999978,
+          "queueMs": 5590
+        },
+        {
+          "workload": "array",
+          "polls": 1,
+          "endToEndMs": 7597.0473,
+          "executionMs": 1266,
+          "startupMs": 0,
+          "compilationMs": 756.7609999999986,
+          "runtimeMs": 493.85310000000027,
+          "queueMs": 5554
+        },
+        {
+          "workload": "recursion",
+          "polls": 1,
+          "endToEndMs": 7565.510700000001,
+          "executionMs": 1348,
+          "startupMs": 0,
+          "compilationMs": 739.9717999999993,
+          "runtimeMs": 599.4916000000012,
+          "queueMs": 5752
+        },
+        {
+          "workload": "memory",
+          "polls": 1,
+          "endToEndMs": 7572.580099999999,
+          "executionMs": 1201,
+          "startupMs": 0,
+          "compilationMs": 796.2172000000028,
+          "runtimeMs": 395.9398000000001,
+          "queueMs": 5739
+        },
+        {
+          "workload": "compile",
+          "polls": 1,
+          "endToEndMs": 7582.6232,
+          "executionMs": 1180,
+          "startupMs": 0,
+          "compilationMs": 813.6337999999996,
+          "runtimeMs": 358.5044000000016,
+          "queueMs": 5782
+        },
+        {
+          "workload": "arithmetic",
+          "polls": 2,
+          "endToEndMs": 9590.097500000002,
+          "executionMs": 1425,
+          "startupMs": 0,
+          "compilationMs": 830.0687999999973,
+          "runtimeMs": 405.6143000000011,
+          "queueMs": 5918
+        },
+        {
+          "workload": "array",
+          "polls": 2,
+          "endToEndMs": 9579.9862,
+          "executionMs": 1229,
+          "startupMs": 0,
+          "compilationMs": 787.8741000000009,
+          "runtimeMs": 432.9426999999996,
+          "queueMs": 6268
+        },
+        {
+          "workload": "recursion",
+          "polls": 2,
+          "endToEndMs": 9620.8124,
+          "executionMs": 1220,
+          "startupMs": 0,
+          "compilationMs": 775.8130999999994,
+          "runtimeMs": 435.5158999999985,
+          "queueMs": 6685
+        },
+        {
+          "workload": "memory",
+          "polls": 2,
+          "endToEndMs": 9601.572499999998,
+          "executionMs": 968,
+          "startupMs": 0,
+          "compilationMs": 638.1486000000004,
+          "runtimeMs": 320.226200000001,
+          "queueMs": 6751
+        },
+        {
+          "workload": "compile",
+          "polls": 2,
+          "endToEndMs": 9592.464300000001,
+          "executionMs": 922,
+          "startupMs": 0,
+          "compilationMs": 652.4503000000004,
+          "runtimeMs": 257.05609999999797,
+          "queueMs": 6804
+        }
+      ],
+      "workerReadings": [
+        {
+          "offsetMs": 29.449400000001333,
+          "workers": [
+            {
+              "queued": 0,
+              "active": 0,
+              "slots": 2,
+              "rssBytes": 77787136,
+              "cpuMicros": 2968000,
+              "totals": {
+                "claims": 26,
+                "recoveries": 0,
+                "completed": 26,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 26,
+                "processingMs": 24092.006699999998,
+                "queueMs": 62277,
+                "terminalLatencyMs": 86362
+              }
+            },
+            {
+              "queued": 0,
+              "active": 0,
+              "slots": 2,
+              "rssBytes": 77803520,
+              "cpuMicros": 3108000,
+              "totals": {
+                "claims": 27,
+                "recoveries": 0,
+                "completed": 27,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 27,
+                "processingMs": 24352.7732,
+                "queueMs": 68860,
+                "terminalLatencyMs": 93199
+              }
+            },
+            {
+              "queued": 0,
+              "active": 0,
+              "slots": 2,
+              "rssBytes": 77402112,
+              "cpuMicros": 2827000,
+              "totals": {
+                "claims": 25,
+                "recoveries": 0,
+                "completed": 25,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 25,
+                "processingMs": 23508.903600000005,
+                "queueMs": 61556,
+                "terminalLatencyMs": 85060
+              }
+            },
+            {
+              "queued": 0,
+              "active": 0,
+              "slots": 2,
+              "rssBytes": 77905920,
+              "cpuMicros": 3093000,
+              "totals": {
+                "claims": 25,
+                "recoveries": 0,
+                "completed": 25,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 25,
+                "processingMs": 23440.018599999996,
+                "queueMs": 67652,
+                "terminalLatencyMs": 91085
+              }
+            }
+          ],
+          "queued": 0,
+          "active": 0,
+          "slots": 8,
+          "rssBytes": 310898688,
+          "cpuMicros": 11996000
+        },
+        {
+          "offsetMs": 1100.9925000000003,
+          "workers": [
+            {
+              "queued": 39,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 77893632,
+              "cpuMicros": 3093000,
+              "totals": {
+                "claims": 29,
+                "recoveries": 0,
+                "completed": 27,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 27,
+                "processingMs": 25002.402899999997,
+                "queueMs": 63385,
+                "terminalLatencyMs": 87346
+              }
+            },
+            {
+              "queued": 39,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 77897728,
+              "cpuMicros": 3187000,
+              "totals": {
+                "claims": 30,
+                "recoveries": 0,
+                "completed": 28,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 28,
+                "processingMs": 25315.305399999997,
+                "queueMs": 70043,
+                "terminalLatencyMs": 94210
+              }
+            },
+            {
+              "queued": 39,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 77533184,
+              "cpuMicros": 2905000,
+              "totals": {
+                "claims": 28,
+                "recoveries": 0,
+                "completed": 26,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 26,
+                "processingMs": 24483.757200000004,
+                "queueMs": 62608,
+                "terminalLatencyMs": 86053
+              }
+            },
+            {
+              "queued": 39,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 77918208,
+              "cpuMicros": 3140000,
+              "totals": {
+                "claims": 27,
+                "recoveries": 0,
+                "completed": 25,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 25,
+                "processingMs": 23440.018599999996,
+                "queueMs": 67998,
+                "terminalLatencyMs": 91085
+              }
+            }
+          ],
+          "queued": 39,
+          "active": 8,
+          "slots": 8,
+          "rssBytes": 311242752,
+          "cpuMicros": 12325000
+        },
+        {
+          "offsetMs": 2117.9840000000004,
+          "workers": [
+            {
+              "queued": 33,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 77950976,
+              "cpuMicros": 3155000,
+              "totals": {
+                "claims": 30,
+                "recoveries": 0,
+                "completed": 28,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 28,
+                "processingMs": 26146.101599999998,
+                "queueMs": 64569,
+                "terminalLatencyMs": 88536
+              }
+            },
+            {
+              "queued": 33,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 77996032,
+              "cpuMicros": 3249000,
+              "totals": {
+                "claims": 31,
+                "recoveries": 0,
+                "completed": 29,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 29,
+                "processingMs": 26652.552699999997,
+                "queueMs": 71505,
+                "terminalLatencyMs": 95692
+              }
+            },
+            {
+              "queued": 33,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 77549568,
+              "cpuMicros": 2984000,
+              "totals": {
+                "claims": 30,
+                "recoveries": 0,
+                "completed": 28,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 28,
+                "processingMs": 26664.095000000005,
+                "queueMs": 65785,
+                "terminalLatencyMs": 89266
+              }
+            },
+            {
+              "queued": 33,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 77955072,
+              "cpuMicros": 3249000,
+              "totals": {
+                "claims": 29,
+                "recoveries": 0,
+                "completed": 27,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 27,
+                "processingMs": 26124.512099999993,
+                "queueMs": 71017,
+                "terminalLatencyMs": 94115
+              }
+            }
+          ],
+          "queued": 33,
+          "active": 8,
+          "slots": 8,
+          "rssBytes": 311451648,
+          "cpuMicros": 12637000
+        },
+        {
+          "offsetMs": 3203.922200000001,
+          "workers": [
+            {
+              "queued": 25,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 77979648,
+              "cpuMicros": 3249000,
+              "totals": {
+                "claims": 32,
+                "recoveries": 0,
+                "completed": 30,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 30,
+                "processingMs": 28480.4694,
+                "queueMs": 68779,
+                "terminalLatencyMs": 93040
+              }
+            },
+            {
+              "queued": 25,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 78008320,
+              "cpuMicros": 3343000,
+              "totals": {
+                "claims": 33,
+                "recoveries": 0,
+                "completed": 31,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 31,
+                "processingMs": 28801.327299999997,
+                "queueMs": 75813,
+                "terminalLatencyMs": 100293
+              }
+            },
+            {
+              "queued": 25,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 77750272,
+              "cpuMicros": 3093000,
+              "totals": {
+                "claims": 32,
+                "recoveries": 0,
+                "completed": 30,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 30,
+                "processingMs": 28786.913300000004,
+                "queueMs": 70754,
+                "terminalLatencyMs": 94565
+              }
+            },
+            {
+              "queued": 25,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 77955072,
+              "cpuMicros": 3359000,
+              "totals": {
+                "claims": 31,
+                "recoveries": 0,
+                "completed": 29,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 29,
+                "processingMs": 28299.353699999992,
+                "queueMs": 75863,
+                "terminalLatencyMs": 99309
+              }
+            }
+          ],
+          "queued": 25,
+          "active": 8,
+          "slots": 8,
+          "rssBytes": 311693312,
+          "cpuMicros": 13044000
+        },
+        {
+          "offsetMs": 4237.537500000002,
+          "workers": [
+            {
+              "queued": 19,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 78352384,
+              "cpuMicros": 3374000,
+              "totals": {
+                "claims": 34,
+                "recoveries": 0,
+                "completed": 32,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 32,
+                "processingMs": 30886.487800000003,
+                "queueMs": 75290,
+                "terminalLatencyMs": 99656
+              }
+            },
+            {
+              "queued": 19,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 78041088,
+              "cpuMicros": 3453000,
+              "totals": {
+                "claims": 35,
+                "recoveries": 0,
+                "completed": 33,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 33,
+                "processingMs": 31206.139399999996,
+                "queueMs": 82445,
+                "terminalLatencyMs": 107005
+              }
+            },
+            {
+              "queued": 19,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 77758464,
+              "cpuMicros": 3171000,
+              "totals": {
+                "claims": 33,
+                "recoveries": 0,
+                "completed": 31,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 31,
+                "processingMs": 29954.745100000004,
+                "queueMs": 73923,
+                "terminalLatencyMs": 97796
+              }
+            },
+            {
+              "queued": 19,
+              "active": 1,
+              "slots": 2,
+              "rssBytes": 78118912,
+              "cpuMicros": 3437000,
+              "totals": {
+                "claims": 32,
+                "recoveries": 0,
+                "completed": 31,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 31,
+                "processingMs": 30640.89079999999,
+                "queueMs": 79077,
+                "terminalLatencyMs": 106496
+              }
+            }
+          ],
+          "queued": 19,
+          "active": 7,
+          "slots": 8,
+          "rssBytes": 312270848,
+          "cpuMicros": 13435000
+        },
+        {
+          "offsetMs": 5327.061600000001,
+          "workers": [
+            {
+              "queued": 11,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 78184448,
+              "cpuMicros": 3468000,
+              "totals": {
+                "claims": 36,
+                "recoveries": 0,
+                "completed": 34,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 34,
+                "processingMs": 33126.4874,
+                "queueMs": 83986,
+                "terminalLatencyMs": 108406
+              }
+            },
+            {
+              "queued": 11,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 78209024,
+              "cpuMicros": 3531000,
+              "totals": {
+                "claims": 37,
+                "recoveries": 0,
+                "completed": 35,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 35,
+                "processingMs": 33919.725699999995,
+                "queueMs": 91706,
+                "terminalLatencyMs": 116350
+              }
+            },
+            {
+              "queued": 11,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 78172160,
+              "cpuMicros": 3233000,
+              "totals": {
+                "claims": 35,
+                "recoveries": 0,
+                "completed": 33,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 33,
+                "processingMs": 32456.874800000005,
+                "queueMs": 82490,
+                "terminalLatencyMs": 106373
+              }
+            },
+            {
+              "queued": 11,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 78245888,
+              "cpuMicros": 3561000,
+              "totals": {
+                "claims": 34,
+                "recoveries": 0,
+                "completed": 32,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 32,
+                "processingMs": 31892.734799999987,
+                "queueMs": 87532,
+                "terminalLatencyMs": 110961
+              }
+            }
+          ],
+          "queued": 11,
+          "active": 8,
+          "slots": 8,
+          "rssBytes": 312811520,
+          "cpuMicros": 13793000
+        },
+        {
+          "offsetMs": 6354.3976,
+          "workers": [
+            {
+              "queued": 4,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 79036416,
+              "cpuMicros": 3608000,
+              "totals": {
+                "claims": 38,
+                "recoveries": 0,
+                "completed": 36,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 36,
+                "processingMs": 35989.6134,
+                "queueMs": 95458,
+                "terminalLatencyMs": 119966
+              }
+            },
+            {
+              "queued": 4,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 78299136,
+              "cpuMicros": 3592000,
+              "totals": {
+                "claims": 38,
+                "recoveries": 0,
+                "completed": 36,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 36,
+                "processingMs": 35150.03539999999,
+                "queueMs": 97458,
+                "terminalLatencyMs": 122107
+              }
+            },
+            {
+              "queued": 4,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 78176256,
+              "cpuMicros": 3359000,
+              "totals": {
+                "claims": 37,
+                "recoveries": 0,
+                "completed": 35,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 35,
+                "processingMs": 35402.240099999995,
+                "queueMs": 93862,
+                "terminalLatencyMs": 117885
+              }
+            },
+            {
+              "queued": 4,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 78360576,
+              "cpuMicros": 3624000,
+              "totals": {
+                "claims": 36,
+                "recoveries": 0,
+                "completed": 34,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 34,
+                "processingMs": 34754.06929999999,
+                "queueMs": 98722,
+                "terminalLatencyMs": 122277
+              }
+            }
+          ],
+          "queued": 4,
+          "active": 8,
+          "slots": 8,
+          "rssBytes": 313872384,
+          "cpuMicros": 14183000
+        },
+        {
+          "offsetMs": 7468.212900000002,
+          "workers": [
+            {
+              "queued": 0,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 79212544,
+              "cpuMicros": 3687000,
+              "totals": {
+                "claims": 39,
+                "recoveries": 0,
+                "completed": 37,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 37,
+                "processingMs": 37259.781,
+                "queueMs": 102262,
+                "terminalLatencyMs": 126790
+              }
+            },
+            {
+              "queued": 0,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 78303232,
+              "cpuMicros": 3655000,
+              "totals": {
+                "claims": 39,
+                "recoveries": 0,
+                "completed": 37,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 37,
+                "processingMs": 36679.86189999999,
+                "queueMs": 103726,
+                "terminalLatencyMs": 128371
+              }
+            },
+            {
+              "queued": 0,
+              "active": 1,
+              "slots": 2,
+              "rssBytes": 78176256,
+              "cpuMicros": 3499000,
+              "totals": {
+                "claims": 38,
+                "recoveries": 0,
+                "completed": 37,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 37,
+                "processingMs": 37758.490300000005,
+                "queueMs": 100613,
+                "terminalLatencyMs": 131612
+              }
+            },
+            {
+              "queued": 0,
+              "active": 1,
+              "slots": 2,
+              "rssBytes": 78376960,
+              "cpuMicros": 3733000,
+              "totals": {
+                "claims": 37,
+                "recoveries": 0,
+                "completed": 36,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 36,
+                "processingMs": 37211.02149999999,
+                "queueMs": 105407,
+                "terminalLatencyMs": 135923
+              }
+            }
+          ],
+          "queued": 0,
+          "active": 6,
+          "slots": 8,
+          "rssBytes": 314068992,
+          "cpuMicros": 14574000
+        },
+        {
+          "offsetMs": 8485.2265,
+          "workers": [
+            {
+              "queued": 0,
+              "active": 0,
+              "slots": 2,
+              "rssBytes": 79286272,
+              "cpuMicros": 3733000,
+              "totals": {
+                "claims": 39,
+                "recoveries": 0,
+                "completed": 39,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 39,
+                "processingMs": 39631.0126,
+                "queueMs": 102262,
+                "terminalLatencyMs": 141882
+              }
+            },
+            {
+              "queued": 0,
+              "active": 0,
+              "slots": 2,
+              "rssBytes": 78381056,
+              "cpuMicros": 3686000,
+              "totals": {
+                "claims": 39,
+                "recoveries": 0,
+                "completed": 39,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 39,
+                "processingMs": 39265.01539999999,
+                "queueMs": 103726,
+                "terminalLatencyMs": 142976
+              }
+            },
+            {
+              "queued": 0,
+              "active": 0,
+              "slots": 2,
+              "rssBytes": 78245888,
+              "cpuMicros": 3530000,
+              "totals": {
+                "claims": 38,
+                "recoveries": 0,
+                "completed": 38,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 38,
+                "processingMs": 38729.937300000005,
+                "queueMs": 100613,
+                "terminalLatencyMs": 139334
+              }
+            },
+            {
+              "queued": 0,
+              "active": 0,
+              "slots": 2,
+              "rssBytes": 78389248,
+              "cpuMicros": 3796000,
+              "totals": {
+                "claims": 37,
+                "recoveries": 0,
+                "completed": 37,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 37,
+                "processingMs": 38434.68359999999,
+                "queueMs": 105407,
+                "terminalLatencyMs": 143831
+              }
+            }
+          ],
+          "queued": 0,
+          "active": 0,
+          "slots": 8,
+          "rssBytes": 314302464,
+          "cpuMicros": 14745000
+        },
+        {
+          "offsetMs": 9511.4731,
+          "workers": [
+            {
+              "queued": 0,
+              "active": 0,
+              "slots": 2,
+              "rssBytes": 79204352,
+              "cpuMicros": 3843000,
+              "totals": {
+                "claims": 39,
+                "recoveries": 0,
+                "completed": 39,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 39,
+                "processingMs": 39631.0126,
+                "queueMs": 102262,
+                "terminalLatencyMs": 141882
+              }
+            },
+            {
+              "queued": 0,
+              "active": 0,
+              "slots": 2,
+              "rssBytes": 78381056,
+              "cpuMicros": 3733000,
+              "totals": {
+                "claims": 39,
+                "recoveries": 0,
+                "completed": 39,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 39,
+                "processingMs": 39265.01539999999,
+                "queueMs": 103726,
+                "terminalLatencyMs": 142976
+              }
+            },
+            {
+              "queued": 0,
+              "active": 0,
+              "slots": 2,
+              "rssBytes": 77938688,
+              "cpuMicros": 3624000,
+              "totals": {
+                "claims": 38,
+                "recoveries": 0,
+                "completed": 38,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 38,
+                "processingMs": 38729.937300000005,
+                "queueMs": 100613,
+                "terminalLatencyMs": 139334
+              }
+            },
+            {
+              "queued": 0,
+              "active": 0,
+              "slots": 2,
+              "rssBytes": 78397440,
+              "cpuMicros": 3858000,
+              "totals": {
+                "claims": 37,
+                "recoveries": 0,
+                "completed": 37,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 37,
+                "processingMs": 38434.68359999999,
+                "queueMs": 105407,
+                "terminalLatencyMs": 143831
+              }
+            }
+          ],
+          "queued": 0,
+          "active": 0,
+          "slots": 8,
+          "rssBytes": 313921536,
+          "cpuMicros": 15058000
+        }
+      ],
+      "requestsPerSecond": 5.185606171900169,
+      "jobsPerSecond": 5.185606171900169,
+      "failureRate": 0,
+      "timeoutRate": 0,
+      "percentiles": {
+        "endToEndMs": {
+          "p50": 4494.6309,
+          "p90": 7653.3071,
+          "p95": 9592.464300000001,
+          "p99": 9620.8124
+        },
+        "executionMs": {
+          "p50": 1184,
+          "p90": 1444,
+          "p95": 1529,
+          "p99": 1760
+        },
+        "queueMs": {
+          "p50": 2905,
+          "p90": 5782,
+          "p95": 6685,
+          "p99": 6804
+        },
+        "startupMs": {
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "compilationMs": {
+          "p50": 736.1242999999995,
+          "p90": 934.6913999999997,
+          "p95": 974.0515999999989,
+          "p99": 1050.748599999999
+        },
+        "runtimeMs": {
+          "p50": 415.8554000000004,
+          "p90": 586.4580999999998,
+          "p95": 661.0481,
+          "p99": 767.5762000000032
+        }
+      }
+    }
+  ]
+}

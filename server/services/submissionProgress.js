@@ -4,7 +4,7 @@ import Submission from '../models/Submission.js';
 
 export async function getSubmissionProgress(userId, previousProgress) {
   const byProblem = await Submission.aggregate([
-    { $match: { userId: new mongoose.Types.ObjectId(userId) } },
+    { $match: { userId: new mongoose.Types.ObjectId(userId), verdict: { $exists: true } } },
     {
       $group: {
         _id: '$problemId',

@@ -14,6 +14,9 @@ export class BaseExecutor {
   }
 
   async executeCommand(command, args, { cwd, input, compiling = false }) {
+    if (this.config.transport) {
+      return this.config.transport(command, args, { cwd, input, compiling });
+    }
     const timeout = compiling ? this.config.compilationTimeout : this.config.timeout;
     const failureKind = compiling ? 'compile' : 'runtime';
     const env = Object.fromEntries(

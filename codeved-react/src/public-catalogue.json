@@ -1,0 +1,180 @@
+{
+  "capturedOn": "2026-12-13",
+  "problems": [
+    {
+      "difficulty": "Easy",
+      "topics": [],
+      "_id": "6885a8902db612917b33ff8e",
+      "statement": "Print the factorial of a number N.",
+      "name": "Factorial"
+    },
+    {
+      "difficulty": "Medium",
+      "topics": [],
+      "_id": "6885a8902db612917b33ff94",
+      "statement": "Compute the GCD of two numbers.",
+      "name": "GCD of Two Numbers"
+    },
+    {
+      "difficulty": "Easy",
+      "topics": [],
+      "_id": "6885a8902db612917b33ff97",
+      "statement": "Count the number of digits in a given number.",
+      "name": "Count Digits"
+    },
+    {
+      "difficulty": "Easy",
+      "topics": [],
+      "_id": "6885a8902db612917b33ff8b",
+      "statement": "Read two integers and print their sum.",
+      "name": "Sum of Two Numbers"
+    },
+    {
+      "difficulty": "Medium",
+      "topics": [],
+      "_id": "6885a8902db612917b33ff91",
+      "statement": "Check if the given string is a palindrome.",
+      "name": "Palindrome Checker"
+    },
+    {
+      "difficulty": "Medium",
+      "topics": [],
+      "_id": "6885a8902db612917b33ffac",
+      "statement": "You are given the employee hierarchy of an High Frequency Trading company. Every employee except for",
+      "name": "Most Profitable Team"
+    },
+    {
+      "difficulty": "Medium",
+      "topics": [],
+      "_id": "6885a8902db612917b33ffb2",
+      "statement": "Given N towns and M bidirectional roads, each road takes exactly 1 day to travel. Determine the maxi",
+      "name": "Towns and Hospitals"
+    },
+    {
+      "difficulty": "Medium",
+      "topics": [],
+      "_id": "6885a8902db612917b33ffb5",
+      "statement": "You and your brother decided to buy ice cream to relax on a summer evening. After buying, you realis",
+      "name": "Ice Cream Melt"
+    },
+    {
+      "difficulty": "Easy",
+      "topics": [],
+      "_id": "6885a8902db612917b33ffa1",
+      "statement": "You are given two integers n and k. Output 1 if the kth bit (0-indexed) is set in the number n else ",
+      "name": "Kth Bit Set"
+    },
+    {
+      "difficulty": "Hard",
+      "topics": [],
+      "_id": "6885a8902db612917b33ffae",
+      "statement": "There are N temples and M saints. The temples are located on the number line at points x1, x2, …, xn",
+      "name": "Saints and Temples"
+    },
+    {
+      "difficulty": "Hard",
+      "topics": [],
+      "_id": "6885a8902db612917b33ffa8",
+      "statement": "You are given a rectangular grid of size with N rows & M columns, each cell containing a circular da",
+      "name": "Disco Jumps"
+    },
+    {
+      "difficulty": "Medium",
+      "topics": [],
+      "_id": "6885a8902db612917b33ffa4",
+      "statement": "Given a binary search tree (BST), find the lowest common ancestor (LCA) node of two given nodes in t",
+      "name": "Lowest Common Ancestor of a Binary Search Tree"
+    },
+    {
+      "difficulty": "Medium",
+      "topics": [],
+      "_id": "6885a8902db612917b33ffaa",
+      "statement": "You are given N cities connected by M bidirectional roads. There was a great earthquake, and all of ",
+      "name": "Repairing Roads"
+    },
+    {
+      "difficulty": "Medium",
+      "topics": [],
+      "_id": "6885a8902db612917b33ffb0",
+      "statement": "Given a n×m matrix M of integers. From the current cell, you are allowed to move to any neighbouring",
+      "name": "Longest Beautiful Path"
+    },
+    {
+      "difficulty": "Medium",
+      "topics": [],
+      "_id": "6885a8902db612917b33ffb8",
+      "statement": "You are writing a huge program and are using lots of programming libraries in it. Some libraries dep",
+      "name": "Library Dependencies"
+    },
+    {
+      "difficulty": "Medium",
+      "topics": [],
+      "_id": "6885a8902db612917b33ffcc",
+      "statement": "Given an integer array nums, find the subarray with the largest sum, and return its sum.\n\nConstraint",
+      "name": "Maximum Subarray"
+    },
+    {
+      "difficulty": "Hard",
+      "topics": [],
+      "_id": "6885a8902db612917b33ffc6",
+      "statement": "Given two strings word1 and word2, return the minimum number of operations required to convert word1",
+      "name": "Edit Distance"
+    },
+    {
+      "difficulty": "Medium",
+      "topics": [],
+      "_id": "6885a8902db612917b33ffc1",
+      "statement": "You are given an integer array height of length n. There are n vertical lines drawn such that the tw",
+      "name": "Container With Most Water"
+    },
+    {
+      "difficulty": "Medium",
+      "topics": [],
+      "_id": "6885a8902db612917b33ffd0",
+      "statement": "You are given an integer array coins representing coins of different denominations and an integer am",
+      "name": "Coin Change"
+    },
+    {
+      "difficulty": "Medium",
+      "topics": [],
+      "_id": "6885a8902db612917b33ffca",
+      "statement": "Given the root of a binary tree, imagine yourself standing on the right side of it, return the value",
+      "name": "Binary Tree Right Side View"
+    },
+    {
+      "difficulty": "Hard",
+      "topics": [],
+      "_id": "6885a8902db612917b33ffce",
+      "statement": "A transformation sequence from word beginWord to word endWord using a dictionary wordList is a seque",
+      "name": "Word Ladder"
+    },
+    {
+      "difficulty": "Medium",
+      "topics": [],
+      "_id": "6885a8902db612917b33ffc8",
+      "statement": "Given an array nums of distinct integers, return all the possible permutations. You can return the a",
+      "name": "Permutations"
+    },
+    {
+      "difficulty": "Medium",
+      "topics": [],
+      "_id": "6885a8902db612917b33ffc3",
+      "statement": "Given an m x n 2D binary grid which represents a map of '1's (land) and '0's (water), return the num",
+      "name": "Number of Islands"
+    },
+    {
+      "difficulty": "Medium",
+      "topics": [],
+      "_id": "6885a8902db612917b33ffd2",
+      "statement": "Given an array of integers, find the Next Greater Element (NGE) for every element. The Next greater ",
+      "name": "Next Greater Element"
+    },
+    {
+      "difficulty": "Medium",
+      "topics": [],
+      "_id": "6885a8902db612917b33ffd4",
+      "statement": "Given an array of intervals where intervals[i] = [starti, endi], merge all overlapping intervals, an",
+      "name": "Merge Intervals"
+    }
+  ]
+}

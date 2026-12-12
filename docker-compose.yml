@@ -20,10 +20,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: 8000
-      EXECUTION_TIMEOUT: ${EXECUTION_TIMEOUT:-10000}
-      COMPILATION_TIMEOUT: ${COMPILATION_TIMEOUT:-10000}
-      MAX_OUTPUT_SIZE: ${MAX_OUTPUT_SIZE:-1048576}
-      MEMORY_LIMIT: ${MEMORY_LIMIT:-268435456}
+      CODEVED_QUEUE_API: http://server:5000
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
       ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost,http://127.0.0.1,http://localhost:5173}
     healthcheck:
@@ -31,6 +28,9 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+    depends_on:
+      server:
+        condition: service_healthy
 
   server:
     build:
@@ -49,16 +49,48 @@ services:
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       OPENAI_MODEL: ${OPENAI_MODEL:-gpt-3.5-turbo}
       AI_MAX_TOKENS: ${AI_MAX_TOKENS:-500}
-      EXECUTION_TIMEOUT: ${EXECUTION_TIMEOUT:-10000}
-      COMPILATION_TIMEOUT: ${COMPILATION_TIMEOUT:-10000}
-      MAX_OUTPUT_SIZE: ${MAX_OUTPUT_SIZE:-1048576}
-      MEMORY_LIMIT: ${MEMORY_LIMIT:-268435456}
+      CODEVED_RUN_RATE_LIMIT: ${CODEVED_RUN_RATE_LIMIT:-60}
+      CODEVED_RUN_POLL_LIMIT: ${CODEVED_RUN_POLL_LIMIT:-600}
       ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost,http://127.0.0.1,http://localhost:5173}
     depends_on:
       mongodb:
         condition: service_healthy
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5000/health').then(r => process.exit(r.ok ? 0 : 1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  sandbox:
+    profiles: [sandbox-build]
+    image: codeved-sandbox:local
+    build:
+      context: ./backend
+      dockerfile: Sandbox.Dockerfile
+
+  worker:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+      target: worker
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 115s
+    environment:
+      NODE_ENV: production
+      MONGO_URI: ${MONGO_WORKER_URI:-mongodb://${MONGO_USERNAME:-admin}:${MONGO_PASSWORD:-changeme}@mongodb:27017/${MONGO_DB:-algou}?authSource=admin}
+      CODEVED_WORKER_CONCURRENCY: ${CODEVED_WORKER_CONCURRENCY:-2}
+      EXECUTION_TIMEOUT: ${EXECUTION_TIMEOUT:-10000}
+      COMPILATION_TIMEOUT: ${COMPILATION_TIMEOUT:-10000}
+      MAX_OUTPUT_SIZE: ${MAX_OUTPUT_SIZE:-1048576}
+      MEMORY_LIMIT: ${MEMORY_LIMIT:-268435456}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on:
+      server:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8090').then(r => process.exit(r.ok ? 0 : 1))"]
       interval: 5s
       timeout: 3s
       retries: 10
@@ -75,6 +107,8 @@ services:
       server:
         condition: service_healthy
       backend:
+        condition: service_healthy
+      worker:
         condition: service_healthy
 
 volumes:

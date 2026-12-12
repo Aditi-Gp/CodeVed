@@ -3,7 +3,7 @@ name: CodeVed CI
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, testing]
 
 permissions:
   contents: read
@@ -37,24 +37,55 @@ jobs:
           npm ci --prefix backend
           npm ci --prefix server
       - name: Run judge regression tests
-        run: node --test tests/judge.test.mjs
+        run: node --test tests/judge.test.mjs tests/queue.test.mjs tests/render-startup.test.mjs
         env:
           CODEVED_TEST_MONGO_URI: mongodb://127.0.0.1:27017
 
   compose-smoke:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    env:
+      COMPOSE_PROJECT_NAME: codeved-ci
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Install frontend and browser dependencies
+        run: |
+          npm ci --prefix codeved-react
+          npm run build --prefix codeved-react
+          node codeved-react/node_modules/@playwright/test/cli.js install --with-deps chromium
+      - name: Check server and test syntax
+        run: |
+          git ls-files -z -- 'backend/*.js' 'server/*.js' 'tests/*.mjs' 'benchmarks/*.mjs' ':!:server/node_modules/**' | xargs -0 -n1 node --check
+          node codeved-react/node_modules/eslint/bin/eslint.js --config codeved-react/eslint.config.js backend server tests benchmarks codeved-react/src codeved-react/e2e
+      - name: Verify Compose configuration
+        run: docker compose config --quiet
+      - name: Build runner image and verify sandbox controls
+        run: |
+          docker compose build sandbox
+          node --test tests/sandbox.test.mjs
       - name: Start a clean stack and seed problems
         run: |
           docker compose up --build --wait
           docker compose exec -T server node seed.js
       - name: Sign in, submit, and read persisted verdict
         run: node tests/smoke.mjs
+      - name: Verify worker dashboard and database outage recovery
+        run: |
+          docker compose exec -T worker node --input-type=module -e 'import assert from "node:assert/strict"; const metrics = await (await fetch("http://127.0.0.1:8090/metrics")).json(); assert.ok(metrics.totals.completed >= 3); assert.match(await (await fetch("http://127.0.0.1:8090/dashboard")).text(), /CodeVed worker metrics/);'
+          node tests/compose-outage.mjs
+      - name: Run browser end-to-end tests
+        run: node codeved-react/node_modules/@playwright/test/cli.js test --config=codeved-react/playwright.config.js
+      - name: Upload Playwright diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-diagnostics
+          path: |
+            codeved-react/playwright-report/
+            codeved-react/test-results/
       - name: Print service logs on failure
         if: failure()
         run: docker compose logs --no-color

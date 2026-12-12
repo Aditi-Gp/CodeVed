@@ -23,6 +23,7 @@ export const refreshSession = async () => {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ refreshToken }),
+    signal: AbortSignal.timeout(10000),
   });
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(payload.error || "Session refresh failed");
@@ -31,14 +32,15 @@ export const refreshSession = async () => {
 };
 
 async function request(baseUrl, endpoint, options = {}, retry = true) {
-  const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
-  const token = getToken();
+  const { publicRequest, ...fetchOptions } = options;
+  const headers = { ...(options.body && { "Content-Type": "application/json" }), ...(options.headers || {}) };
+  const token = baseUrl === API_SERVER_URL && !publicRequest ? getToken() : null;
   if (token) headers.Authorization = `Bearer ${token}`;
 
-  const response = await fetch(`${baseUrl}${endpoint}`, { ...options, headers });
+  const response = await fetch(`${baseUrl}${endpoint}`, { ...fetchOptions, headers });
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) {
-    if (response.status === 401 && retry && baseUrl === API_SERVER_URL && endpoint !== "/api/auth/refresh") {
+    if (response.status === 401 && retry && token && !["/api/auth/login", "/api/auth/register"].includes(endpoint)) {
       try {
         await refreshSession();
         return request(baseUrl, endpoint, options, false);
@@ -56,7 +58,7 @@ async function request(baseUrl, endpoint, options = {}, retry = true) {
 }
 
 export const apiRequest = (endpoint, options) => request(API_SERVER_URL, endpoint, options);
-export const executionRequest = (endpoint, options) => request(EXECUTION_BACKEND_URL, endpoint, options);
+export const executionRequest = (endpoint, options) => request(EXECUTION_BACKEND_URL, endpoint, { ...options, publicRequest: true });
 
 export const login = (credentials) => apiRequest("/api/auth/login", {
   method: "POST",
@@ -68,24 +70,64 @@ export const register = (details) => apiRequest("/api/auth/register", {
   body: JSON.stringify(details),
 });
 
-export const getProblems = () => apiRequest("/api/problems", { signal: AbortSignal.timeout(15000) });
-export const getProblem = (id) => apiRequest(`/api/problems/${encodeURIComponent(id)}`);
+export async function getProblems(signal) {
+  const transient = [408, 500, 502, 503, 504];
+  for (let attempt = 0; ; attempt++) {
+    const timeout = AbortSignal.timeout(7000);
+    try {
+      const data = await apiRequest("/api/problems", {
+        publicRequest: true,
+        signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+      });
+      if (!Array.isArray(data)) throw new Error("The catalogue returned an unexpected response");
+      return data;
+    } catch (error) {
+      if (signal?.aborted || attempt > 0 ||
+          !(transient.includes(error.status) || error.name === "TimeoutError" || error instanceof TypeError)) throw error;
+    }
+  }
+}
+export const getProblem = (id) => apiRequest(`/api/problems/${encodeURIComponent(id)}`, { signal: AbortSignal.timeout(10000) });
 export const getDashboard = () => apiRequest("/api/users/me/dashboard");
 export const verifyToken = () => apiRequest("/api/auth/verify");
 export const getProgress = (userId) => apiRequest(`/api/auth/${encodeURIComponent(userId)}/progress`);
 export const getSupportedLanguages = () => executionRequest("/languages");
 export const getExecutionHealth = () => executionRequest("/");
 
-export const runCode = (language, code, input = "") => executionRequest("/run", {
-  method: "POST",
-  body: JSON.stringify({ language, code, input }),
-  signal: AbortSignal.timeout(30000),
-});
+async function pollResult(result, isPending, read) {
+  const deadline = Date.now() + 195000;
+  while (isPending(result)) {
+    if (Date.now() >= deadline) throw new Error("Result is still pending. Check the dashboard for submitted solutions.");
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    result = await read(AbortSignal.timeout(10000));
+  }
+  return result;
+}
 
-export const submitCode = (problemId, language, code) => apiRequest(`/api/submit/${encodeURIComponent(problemId)}`, {
-  method: "POST",
-  body: JSON.stringify({ language, code }),
-});
+export async function runCode(language, code, input = "") {
+  const result = await executionRequest("/run", {
+    method: "POST", body: JSON.stringify({ language, code, input }), signal: AbortSignal.timeout(30000),
+  });
+  return pollResult(result, data => Boolean(data.runToken), signal => executionRequest("/run", {
+    headers: { "X-Run-Token": result.runToken }, signal,
+  }));
+}
+
+export async function submitCode(problemId, language, code) {
+  const endpoint = `/api/submit/${encodeURIComponent(problemId)}`;
+  const idempotencyKey = crypto.randomUUID();
+  const submit = () => apiRequest(endpoint, {
+    method: "POST", body: JSON.stringify({ language, code }), signal: AbortSignal.timeout(15000),
+    headers: { "Idempotency-Key": idempotencyKey },
+  });
+  const result = await submit().catch(error => {
+    if (error.name === "TimeoutError" || error instanceof TypeError) return submit();
+    throw error;
+  });
+  return pollResult(result, data => Boolean(data.state), signal => apiRequest(
+    `/api/submit/${encodeURIComponent(result.submissionId)}/result`, { signal },
+  ));
+}
 
 export const explainCode = (language, code) => apiRequest("/api/explain", {
   method: "POST",

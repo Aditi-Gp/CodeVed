@@ -3,24 +3,62 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 import { getProblems } from "./api.js";
 import Footer from "./Footer.jsx";
+import publicCatalogue from "./public-catalogue.json";
+
+const cacheKey = "codeved.catalogue.v1";
+const isPublicSite = ["www.codeved.org", "codeved.org"].includes(window.location.hostname);
+
+function loadSavedCatalogue() {
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(cacheKey));
+    if (Array.isArray(saved?.problems) && saved.problems.length && Date.now() - saved.timestamp < 86400000) {
+      return saved.problems;
+    }
+  } catch {
+    // The release snapshot remains usable when browser storage is unavailable.
+  }
+  return isPublicSite ? publicCatalogue.problems : [];
+}
+
+function rememberCatalogue(problems) {
+  try {
+    if (problems.length) window.localStorage.setItem(cacheKey, JSON.stringify({ problems, timestamp: Date.now() }));
+    else window.localStorage.removeItem(cacheKey);
+  } catch {
+    // A storage failure does not prevent rendering the live catalogue.
+  }
+}
 
 function ProblemListApp() {
-  const [view, setView] = useState("loading");
-  const [problems, setProblems] = useState([]);
+  const [fallback] = useState(loadSavedCatalogue);
+  const [view, setView] = useState({ status: fallback.length ? "refreshing" : "loading" });
+  const [problems, setProblems] = useState(fallback);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const [query, setQuery] = useState("");
 
-  const loadProblems = async () => {
-    setView("loading");
-    try {
-      const response = await getProblems();
-      setProblems(Array.isArray(response) ? response : []);
-      setView(Array.isArray(response) && response.length ? "data" : "empty");
-    } catch {
-      setView("error");
-    }
-  };
+  useEffect(() => {
+    const controller = new AbortController();
+    const saved = loadSavedCatalogue();
+    setView({ status: saved.length ? "refreshing" : "loading" });
+    getProblems(controller.signal).then(response => {
+      if (controller.signal.aborted) return;
+      rememberCatalogue(response);
+      setProblems(response);
+      setView({ status: response.length ? "data" : "empty" });
+    }).catch(error => {
+      if (controller.signal.aborted) return;
+      const message = error.status === 429 ? "Too many catalogue requests. Wait a moment and try again."
+        : error.name === "TimeoutError" ? "The catalogue took too long to respond. Try again."
+          : "The problem catalogue is temporarily unavailable. Try again.";
+      if (saved.length) setProblems(saved);
+      setView({ status: saved.length ? "saved" : "error", message });
+    });
+    return () => controller.abort();
+  }, [attempt]);
 
-  useEffect(() => { loadProblems(); }, []);
+  const filtered = problems.filter(problem => `${problem.name ?? ""} ${problem.difficulty ?? ""} ${(problem.topics ?? []).join(" ")}`
+    .toLowerCase().includes(query.trim().toLowerCase()));
 
   return (
     <div className="relative z-[2] flex min-h-screen flex-col">
@@ -47,12 +85,23 @@ function ProblemListApp() {
       <main className="mx-auto w-full max-w-[1264px] flex-1 px-8 pb-[100px] pt-[60px]">
         <div className="mb-[60px]">
           <h1 className="mb-3 font-serif text-[clamp(42px,5vw,64px)] font-medium leading-none tracking-[-.04em]">The Curriculum</h1>
-          <p className="max-w-[600px] font-mono text-base text-[var(--muted)]">Browse the problem set. No sorting, no noise. Just pick a challenge and start thinking.</p>
+          <p className="max-w-[600px] font-mono text-base text-[var(--muted)]">Find a problem by name, difficulty, or topic.</p>
         </div>
-        {view === "loading" && <StatusState><div className="mb-4 h-10 w-10 animate-spin rounded-full border-4 border-[var(--line)] border-t-[var(--orange)]" /><div className="font-mono text-sm font-semibold uppercase tracking-[.05em] text-[var(--muted)]">Loading problems...</div></StatusState>}
-        {view === "error" && <StatusState className="border-[var(--red)] shadow-[8px_8px_0_rgba(217,79,43,.15)]"><div className="mb-4 text-[32px]">🔌</div><div className="mb-6 font-sans text-base font-semibold text-[var(--red)]">API Error: Failed to load problems. Please try again.</div><button onClick={loadProblems} className="border border-[var(--ink)] bg-[var(--white)] px-3.5 py-2 font-sans text-xs font-semibold shadow-[3px_3px_0_var(--acid)] hover:translate-x-0.5 hover:translate-y-0.5">↻ Retry</button></StatusState>}
-        {view === "empty" && <StatusState><div className="mb-4 text-[32px] opacity-50">📭</div><div className="font-mono text-base text-[var(--muted)]">No problems found.</div></StatusState>}
-        {view === "data" && <div className="grid grid-cols-[repeat(auto-fill,minmax(340px,1fr))] gap-8 max-[800px]:grid-cols-1">{problems.map((problem) => <ProblemCard key={problem.id} problem={problem} />)}</div>}
+        {view.status === "loading" && <StatusState><p role="status">Loading problems…</p></StatusState>}
+        {view.status === "error" && <StatusState><p role="alert" className="mb-6">{view.message}</p><button onClick={() => setAttempt(value => value + 1)} className="border border-[var(--ink)] px-4 py-2 font-semibold shadow-[3px_3px_0_var(--acid)]">Retry</button></StatusState>}
+        {view.status === "empty" && <StatusState><p role="status">No problems are available.</p></StatusState>}
+        {view.status === "refreshing" && <p role="status" className="mb-4 font-mono text-sm">Showing a saved catalogue while checking for updates…</p>}
+        {view.status === "saved" && <div className="mb-4 flex flex-wrap items-center gap-4">
+          <p role="status" className="font-mono text-sm">Showing a saved catalogue. The live catalogue is unavailable.</p>
+          <button onClick={() => setAttempt(value => value + 1)} className="border border-[var(--ink)] px-3 py-1 font-semibold">Retry</button>
+        </div>}
+        {["data", "refreshing", "saved"].includes(view.status) && <>
+          <label className="mb-8 block max-w-md font-mono text-sm font-semibold">Search problems
+            <input type="search" className="mt-2 block w-full border border-[var(--ink)] bg-[var(--white)] p-3" value={query} onChange={event => setQuery(event.target.value)} />
+          </label>
+          {filtered.length ? <div className="grid grid-cols-[repeat(auto-fill,minmax(340px,1fr))] gap-8 max-[800px]:grid-cols-1">{filtered.map(problem => <ProblemCard key={problem._id || problem.id} problem={problem} />)}</div>
+            : <StatusState><p role="status">No problems match your search.</p></StatusState>}
+        </>}
       </main>
 
       <Footer />
