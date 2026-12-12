@@ -1,0 +1,992 @@
+{
+  "date": "2026-12-12T18:59:48.562Z",
+  "environment": {
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "node": "v24.15.0",
+    "logicalCpus": 8,
+    "cpu": "Intel(R) Core(TM) i5-1035G1 CPU @ 1.00GHz",
+    "totalMemoryBytes": 16935964672,
+    "workerConcurrency": "2",
+    "workerCount": 2,
+    "mode": "native Windows, fresh stack per configuration and block"
+  },
+  "levels": [
+    50
+  ],
+  "runs": 1,
+  "minimum": 50,
+  "languages": [
+    "python"
+  ],
+  "selected": [
+    "arithmetic",
+    "array",
+    "recursion",
+    "memory",
+    "compile"
+  ],
+  "persistence": {
+    "expected": 51,
+    "persisted": 51,
+    "finished": 51,
+    "distinctTokens": 51,
+    "excessRecords": 0
+  },
+  "batches": [
+    {
+      "language": "python",
+      "run": 1,
+      "concurrency": 50,
+      "warmup": {
+        "workload": "arithmetic",
+        "polls": 0,
+        "endToEndMs": 640.6656,
+        "executionMs": 352,
+        "startupMs": 0,
+        "compilationMs": 242.64559999999983,
+        "runtimeMs": 98.44620000000032,
+        "queueMs": 51
+      },
+      "samples": [
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 995.1006000000001,
+          "executionMs": 741,
+          "startupMs": 0,
+          "compilationMs": 497.6985999999997,
+          "runtimeMs": 222.11200000000008,
+          "queueMs": 29
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 1240.3601999999998,
+          "executionMs": 682,
+          "startupMs": 0,
+          "compilationMs": 459.28110000000015,
+          "runtimeMs": 214.58609999999953,
+          "queueMs": 41
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 1244.4295000000002,
+          "executionMs": 752,
+          "startupMs": 0,
+          "compilationMs": 428.91470000000027,
+          "runtimeMs": 315.85979999999927,
+          "queueMs": 105
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 1241.2104,
+          "executionMs": 638,
+          "startupMs": 0,
+          "compilationMs": 436.6337000000003,
+          "runtimeMs": 191.8750999999993,
+          "queueMs": 64
+        },
+        {
+          "workload": "compile",
+          "polls": 0,
+          "endToEndMs": 1686.4840000000002,
+          "executionMs": 539,
+          "startupMs": 0,
+          "compilationMs": 397.22780000000057,
+          "runtimeMs": 132.53849999999966,
+          "queueMs": 553
+        },
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 1682.1929999999998,
+          "executionMs": 451,
+          "startupMs": 0,
+          "compilationMs": 305.40189999999984,
+          "runtimeMs": 137.5091999999995,
+          "queueMs": 668
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 1672.2422,
+          "executionMs": 485,
+          "startupMs": 0,
+          "compilationMs": 322.7413999999999,
+          "runtimeMs": 152.95870000000014,
+          "queueMs": 678
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 1912.3093000000001,
+          "executionMs": 651,
+          "startupMs": 0,
+          "compilationMs": 379.3816999999999,
+          "runtimeMs": 261.4467000000004,
+          "queueMs": 822
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 2139.0218,
+          "executionMs": 557,
+          "startupMs": 0,
+          "compilationMs": 397.0542000000005,
+          "runtimeMs": 153.11319999999978,
+          "queueMs": 1108
+        },
+        {
+          "workload": "compile",
+          "polls": 0,
+          "endToEndMs": 2134.8900999999996,
+          "executionMs": 514,
+          "startupMs": 0,
+          "compilationMs": 333.3820999999998,
+          "runtimeMs": 171.33619999999974,
+          "queueMs": 1062
+        },
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 2132.5079,
+          "executionMs": 506,
+          "startupMs": 0,
+          "compilationMs": 344.7434000000003,
+          "runtimeMs": 152.89840000000004,
+          "queueMs": 1153
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 2570.4750000000004,
+          "executionMs": 504,
+          "startupMs": 0,
+          "compilationMs": 339.7644,
+          "runtimeMs": 154.34950000000026,
+          "queueMs": 1462
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 2819.1575000000003,
+          "executionMs": 686,
+          "startupMs": 0,
+          "compilationMs": 359.9297000000006,
+          "runtimeMs": 317.71399999999994,
+          "queueMs": 1565
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 2824.5065000000004,
+          "executionMs": 538,
+          "startupMs": 0,
+          "compilationMs": 372.14380000000074,
+          "runtimeMs": 157.84760000000006,
+          "queueMs": 1639
+        },
+        {
+          "workload": "compile",
+          "polls": 0,
+          "endToEndMs": 2828.7046,
+          "executionMs": 535,
+          "startupMs": 0,
+          "compilationMs": 371.54739999999947,
+          "runtimeMs": 155.15110000000004,
+          "queueMs": 1639
+        },
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 3275.8999,
+          "executionMs": 678,
+          "startupMs": 0,
+          "compilationMs": 458.78659999999945,
+          "runtimeMs": 186.32700000000023,
+          "queueMs": 1943
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 3348.8445,
+          "executionMs": 641,
+          "startupMs": 0,
+          "compilationMs": 440.0639000000001,
+          "runtimeMs": 191.5025000000005,
+          "queueMs": 2180
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 3575.1762,
+          "executionMs": 788,
+          "startupMs": 0,
+          "compilationMs": 408.09900000000016,
+          "runtimeMs": 370.45570000000043,
+          "queueMs": 2180
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 3521.0613,
+          "executionMs": 640,
+          "startupMs": 0,
+          "compilationMs": 433.3236999999999,
+          "runtimeMs": 197.50990000000002,
+          "queueMs": 2227
+        },
+        {
+          "workload": "compile",
+          "polls": 0,
+          "endToEndMs": 3728.947,
+          "executionMs": 583,
+          "startupMs": 0,
+          "compilationMs": 425.0132999999996,
+          "runtimeMs": 146.71730000000025,
+          "queueMs": 2617
+        },
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 4035.1929,
+          "executionMs": 541,
+          "startupMs": 0,
+          "compilationMs": 383.8879999999999,
+          "runtimeMs": 147.16359999999986,
+          "queueMs": 2818
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 4036.789,
+          "executionMs": 621,
+          "startupMs": 0,
+          "compilationMs": 385.89429999999993,
+          "runtimeMs": 223.4317000000001,
+          "queueMs": 2871
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 4381.6944,
+          "executionMs": 884,
+          "startupMs": 0,
+          "compilationMs": 373.5742999999993,
+          "runtimeMs": 500.90890000000036,
+          "queueMs": 2961
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 4546.9709,
+          "executionMs": 786,
+          "startupMs": 0,
+          "compilationMs": 497.70690000000013,
+          "runtimeMs": 277.6759000000002,
+          "queueMs": 3198
+        },
+        {
+          "workload": "compile",
+          "polls": 0,
+          "endToEndMs": 4773.287499999999,
+          "executionMs": 762,
+          "startupMs": 0,
+          "compilationMs": 570.5121999999992,
+          "runtimeMs": 181.8045000000002,
+          "queueMs": 3357
+        },
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 4774.886100000001,
+          "executionMs": 728,
+          "startupMs": 0,
+          "compilationMs": 551.2098999999998,
+          "runtimeMs": 167.0105999999996,
+          "queueMs": 3513
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 4986.4147,
+          "executionMs": 562,
+          "startupMs": 0,
+          "compilationMs": 428.1448999999993,
+          "runtimeMs": 126.1216000000004,
+          "queueMs": 3845
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 5299.2253,
+          "executionMs": 631,
+          "startupMs": 0,
+          "compilationMs": 350.3205999999991,
+          "runtimeMs": 272.22390000000087,
+          "queueMs": 3984
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 5299.6982,
+          "executionMs": 467,
+          "startupMs": 0,
+          "compilationMs": 299.6248999999989,
+          "runtimeMs": 158.36189999999988,
+          "queueMs": 4116
+        },
+        {
+          "workload": "compile",
+          "polls": 0,
+          "endToEndMs": 5301.283,
+          "executionMs": 469,
+          "startupMs": 0,
+          "compilationMs": 318.3752000000004,
+          "runtimeMs": 141.15259999999944,
+          "queueMs": 4222
+        },
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 5729.6170999999995,
+          "executionMs": 510,
+          "startupMs": 0,
+          "compilationMs": 352.7615000000005,
+          "runtimeMs": 148.23079999999936,
+          "queueMs": 4569
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 5496.1643,
+          "executionMs": 490,
+          "startupMs": 0,
+          "compilationMs": 338.84289999999964,
+          "runtimeMs": 144.95400000000154,
+          "queueMs": 4391
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 5931.3611,
+          "executionMs": 583,
+          "startupMs": 0,
+          "compilationMs": 347.016599999999,
+          "runtimeMs": 228.6863000000012,
+          "queueMs": 4684
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 5730.3876,
+          "executionMs": 479,
+          "startupMs": 0,
+          "compilationMs": 333.196899999999,
+          "runtimeMs": 138.8197,
+          "queueMs": 4587
+        },
+        {
+          "workload": "compile",
+          "polls": 1,
+          "endToEndMs": 7739.0982,
+          "executionMs": 422,
+          "startupMs": 0,
+          "compilationMs": 320.65440000000126,
+          "runtimeMs": 94.6908999999996,
+          "queueMs": 4874
+        },
+        {
+          "workload": "arithmetic",
+          "polls": 1,
+          "endToEndMs": 7742.198600000001,
+          "executionMs": 394,
+          "startupMs": 0,
+          "compilationMs": 271.2716999999993,
+          "runtimeMs": 115.07110000000102,
+          "queueMs": 5058
+        },
+        {
+          "workload": "array",
+          "polls": 1,
+          "endToEndMs": 7955.0405,
+          "executionMs": 389,
+          "startupMs": 0,
+          "compilationMs": 260.90949999999975,
+          "runtimeMs": 121.19510000000082,
+          "queueMs": 5057
+        },
+        {
+          "workload": "recursion",
+          "polls": 1,
+          "endToEndMs": 7951.009499999999,
+          "executionMs": 536,
+          "startupMs": 0,
+          "compilationMs": 282.34929999999986,
+          "runtimeMs": 245.45720000000074,
+          "queueMs": 5246
+        },
+        {
+          "workload": "memory",
+          "polls": 1,
+          "endToEndMs": 7739.561199999999,
+          "executionMs": 414,
+          "startupMs": 0,
+          "compilationMs": 304.60269999999946,
+          "runtimeMs": 102.00410000000011,
+          "queueMs": 5278
+        },
+        {
+          "workload": "compile",
+          "polls": 1,
+          "endToEndMs": 7740.113,
+          "executionMs": 433,
+          "startupMs": 0,
+          "compilationMs": 300.66070000000036,
+          "runtimeMs": 124.6935999999987,
+          "queueMs": 5443
+        },
+        {
+          "workload": "arithmetic",
+          "polls": 1,
+          "endToEndMs": 7739.1341999999995,
+          "executionMs": 441,
+          "startupMs": 0,
+          "compilationMs": 304.59479999999894,
+          "runtimeMs": 129.9418000000005,
+          "queueMs": 5443
+        },
+        {
+          "workload": "array",
+          "polls": 1,
+          "endToEndMs": 7956.1859,
+          "executionMs": 389,
+          "startupMs": 0,
+          "compilationMs": 287.51640000000043,
+          "runtimeMs": 94.91380000000026,
+          "queueMs": 5688
+        },
+        {
+          "workload": "recursion",
+          "polls": 1,
+          "endToEndMs": 7738.792399999999,
+          "executionMs": 503,
+          "startupMs": 0,
+          "compilationMs": 265.84189999999944,
+          "runtimeMs": 230.34929999999986,
+          "queueMs": 5774
+        },
+        {
+          "workload": "memory",
+          "polls": 1,
+          "endToEndMs": 7944.5929,
+          "executionMs": 368,
+          "startupMs": 0,
+          "compilationMs": 240.60319999999956,
+          "runtimeMs": 121.382599999999,
+          "queueMs": 5863
+        },
+        {
+          "workload": "compile",
+          "polls": 1,
+          "endToEndMs": 7956.6136,
+          "executionMs": 402,
+          "startupMs": 0,
+          "compilationMs": 283.122800000001,
+          "runtimeMs": 110.73009999999886,
+          "queueMs": 6069
+        },
+        {
+          "workload": "arithmetic",
+          "polls": 1,
+          "endToEndMs": 7947.8033000000005,
+          "executionMs": 365,
+          "startupMs": 0,
+          "compilationMs": 243.03849999999875,
+          "runtimeMs": 115.76980000000003,
+          "queueMs": 5868
+        },
+        {
+          "workload": "array",
+          "polls": 1,
+          "endToEndMs": 7955.1096,
+          "executionMs": 417,
+          "startupMs": 0,
+          "compilationMs": 263.8019999999997,
+          "runtimeMs": 140.7538000000004,
+          "queueMs": 6228
+        },
+        {
+          "workload": "recursion",
+          "polls": 1,
+          "endToEndMs": 7949.736599999999,
+          "executionMs": 494,
+          "startupMs": 0,
+          "compilationMs": 262.27189999999973,
+          "runtimeMs": 225.38919999999962,
+          "queueMs": 6231
+        },
+        {
+          "workload": "memory",
+          "polls": 1,
+          "endToEndMs": 7952.0975,
+          "executionMs": 393,
+          "startupMs": 0,
+          "compilationMs": 288.2318000000014,
+          "runtimeMs": 98.40300000000025,
+          "queueMs": 6468
+        },
+        {
+          "workload": "compile",
+          "polls": 1,
+          "endToEndMs": 7951.007799999999,
+          "executionMs": 424,
+          "startupMs": 0,
+          "compilationMs": 282.9832000000006,
+          "runtimeMs": 135.0046999999995,
+          "queueMs": 6260
+        }
+      ],
+      "workerReadings": [
+        {
+          "offsetMs": 121.33050000000003,
+          "workers": [
+            {
+              "queued": 0,
+              "active": 0,
+              "slots": 2,
+              "rssBytes": 90406912,
+              "cpuMicros": 1936000,
+              "totals": {
+                "claims": 1,
+                "recoveries": 0,
+                "completed": 1,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 1,
+                "processingMs": 355.9848000000002,
+                "queueMs": 51,
+                "terminalLatencyMs": 406
+              }
+            },
+            {
+              "queued": 0,
+              "active": 0,
+              "slots": 2,
+              "rssBytes": 88567808,
+              "cpuMicros": 1764000,
+              "totals": {
+                "claims": 0,
+                "recoveries": 0,
+                "completed": 0,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 0,
+                "processingMs": 0,
+                "queueMs": 0,
+                "terminalLatencyMs": 0
+              }
+            }
+          ],
+          "queued": 0,
+          "hostCpuIdleMs": 2098097185,
+          "hostCpuTotalMs": 2321583892,
+          "hostUsedBytes": 12986621952,
+          "active": 0,
+          "slots": 4,
+          "rssBytes": 178974720,
+          "cpuMicros": 3700000
+        },
+        {
+          "offsetMs": 1143.0037,
+          "workers": [
+            {
+              "queued": 43,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 89833472,
+              "cpuMicros": 2093000,
+              "totals": {
+                "claims": 4,
+                "recoveries": 0,
+                "completed": 2,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 2,
+                "processingMs": 1041.5462000000007,
+                "queueMs": 875,
+                "terminalLatencyMs": 1133
+              }
+            },
+            {
+              "queued": 43,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 89477120,
+              "cpuMicros": 1953000,
+              "totals": {
+                "claims": 4,
+                "recoveries": 0,
+                "completed": 2,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 2,
+                "processingMs": 1390.3655000000008,
+                "queueMs": 1314,
+                "terminalLatencyMs": 1482
+              }
+            }
+          ],
+          "queued": 43,
+          "hostCpuIdleMs": 2098097607,
+          "hostCpuTotalMs": 2321592988,
+          "hostUsedBytes": 13036675072,
+          "active": 4,
+          "slots": 4,
+          "rssBytes": 179310592,
+          "cpuMicros": 4046000
+        },
+        {
+          "offsetMs": 2151.612,
+          "workers": [
+            {
+              "queued": 35,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 90460160,
+              "cpuMicros": 2264000,
+              "totals": {
+                "claims": 8,
+                "recoveries": 0,
+                "completed": 6,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 6,
+                "processingMs": 3452.4190000000017,
+                "queueMs": 5951,
+                "terminalLatencyMs": 6300
+              }
+            },
+            {
+              "queued": 35,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 89538560,
+              "cpuMicros": 2139000,
+              "totals": {
+                "claims": 8,
+                "recoveries": 0,
+                "completed": 6,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 6,
+                "processingMs": 3469.297300000001,
+                "queueMs": 6688,
+                "terminalLatencyMs": 6951
+              }
+            }
+          ],
+          "queued": 35,
+          "hostCpuIdleMs": 2098098013,
+          "hostCpuTotalMs": 2321601222,
+          "hostUsedBytes": 13055905792,
+          "active": 4,
+          "slots": 4,
+          "rssBytes": 179998720,
+          "cpuMicros": 4403000
+        },
+        {
+          "offsetMs": 3218.3752,
+          "workers": [
+            {
+              "queued": 30,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 90320896,
+              "cpuMicros": 2421000,
+              "totals": {
+                "claims": 11,
+                "recoveries": 0,
+                "completed": 9,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 9,
+                "processingMs": 5184.113600000002,
+                "queueMs": 12691,
+                "terminalLatencyMs": 13075
+              }
+            },
+            {
+              "queued": 30,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 90091520,
+              "cpuMicros": 2249000,
+              "totals": {
+                "claims": 10,
+                "recoveries": 0,
+                "completed": 8,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 8,
+                "processingMs": 4699.226100000001,
+                "queueMs": 11095,
+                "terminalLatencyMs": 11385
+              }
+            }
+          ],
+          "queued": 30,
+          "hostCpuIdleMs": 2098098137,
+          "hostCpuTotalMs": 2321609611,
+          "hostUsedBytes": 13061505024,
+          "active": 4,
+          "slots": 4,
+          "rssBytes": 180412416,
+          "cpuMicros": 4670000
+        },
+        {
+          "offsetMs": 4253.4048,
+          "workers": [
+            {
+              "queued": 24,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 90386432,
+              "cpuMicros": 2546000,
+              "totals": {
+                "claims": 13,
+                "recoveries": 0,
+                "completed": 11,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 11,
+                "processingMs": 6565.639200000002,
+                "queueMs": 18850,
+                "terminalLatencyMs": 19253
+              }
+            },
+            {
+              "queued": 24,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 91156480,
+              "cpuMicros": 2515000,
+              "totals": {
+                "claims": 14,
+                "recoveries": 0,
+                "completed": 12,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 12,
+                "processingMs": 7162.558900000001,
+                "queueMs": 23654,
+                "terminalLatencyMs": 23944
+              }
+            }
+          ],
+          "queued": 24,
+          "hostCpuIdleMs": 2098098153,
+          "hostCpuTotalMs": 2321618127,
+          "hostUsedBytes": 13057167360,
+          "active": 4,
+          "slots": 4,
+          "rssBytes": 181542912,
+          "cpuMicros": 5061000
+        },
+        {
+          "offsetMs": 5318.6057,
+          "workers": [
+            {
+              "queued": 16,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 90574848,
+              "cpuMicros": 2703000,
+              "totals": {
+                "claims": 17,
+                "recoveries": 0,
+                "completed": 15,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 15,
+                "processingMs": 9444.229700000002,
+                "queueMs": 35657,
+                "terminalLatencyMs": 36119
+              }
+            },
+            {
+              "queued": 16,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 91181056,
+              "cpuMicros": 2749000,
+              "totals": {
+                "claims": 18,
+                "recoveries": 0,
+                "completed": 16,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 16,
+                "processingMs": 9602.9229,
+                "queueMs": 41245,
+                "terminalLatencyMs": 41592
+              }
+            }
+          ],
+          "queued": 16,
+          "hostCpuIdleMs": 2098098308,
+          "hostCpuTotalMs": 2321626626,
+          "hostUsedBytes": 13083082752,
+          "active": 4,
+          "slots": 4,
+          "rssBytes": 181755904,
+          "cpuMicros": 5452000
+        },
+        {
+          "offsetMs": 6355.6486,
+          "workers": [
+            {
+              "queued": 8,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 90886144,
+              "cpuMicros": 2984000,
+              "totals": {
+                "claims": 22,
+                "recoveries": 0,
+                "completed": 20,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 20,
+                "processingMs": 11661.844700000003,
+                "queueMs": 61998,
+                "terminalLatencyMs": 62523
+              }
+            },
+            {
+              "queued": 8,
+              "active": 2,
+              "slots": 2,
+              "rssBytes": 91099136,
+              "cpuMicros": 2874000,
+              "totals": {
+                "claims": 21,
+                "recoveries": 0,
+                "completed": 19,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 19,
+                "processingMs": 11094.5494,
+                "queueMs": 56991,
+                "terminalLatencyMs": 57392
+              }
+            }
+          ],
+          "queued": 8,
+          "hostCpuIdleMs": 2098099466,
+          "hostCpuTotalMs": 2321635144,
+          "hostUsedBytes": 13069275136,
+          "active": 4,
+          "slots": 4,
+          "rssBytes": 181985280,
+          "cpuMicros": 5858000
+        },
+        {
+          "offsetMs": 7364.627,
+          "workers": [
+            {
+              "queued": 0,
+              "active": 1,
+              "slots": 2,
+              "rssBytes": 91205632,
+              "cpuMicros": 3328000,
+              "totals": {
+                "claims": 26,
+                "recoveries": 0,
+                "completed": 25,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 25,
+                "processingMs": 13690.649000000005,
+                "queueMs": 86626,
+                "terminalLatencyMs": 93841
+              }
+            },
+            {
+              "queued": 0,
+              "active": 0,
+              "slots": 2,
+              "rssBytes": 91213824,
+              "cpuMicros": 3046000,
+              "totals": {
+                "claims": 25,
+                "recoveries": 0,
+                "completed": 25,
+                "failed": 0,
+                "infrastructureAttempts": 0,
+                "processedAttempts": 25,
+                "processingMs": 13877.4935,
+                "queueMs": 81124,
+                "terminalLatencyMs": 94996
+              }
+            }
+          ],
+          "queued": 0,
+          "hostCpuIdleMs": 2098100637,
+          "hostCpuTotalMs": 2321643297,
+          "hostUsedBytes": 13079846912,
+          "active": 1,
+          "slots": 4,
+          "rssBytes": 182419456,
+          "cpuMicros": 6374000
+        }
+      ],
+      "requestsPerSecond": 6.266162312452509,
+      "jobsPerSecond": 6.266162312452509,
+      "failureRate": 0,
+      "timeoutRate": 0,
+      "percentiles": {
+        "endToEndMs": {
+          "p50": 4773.287499999999,
+          "p90": 7951.009499999999,
+          "p95": 7955.1096,
+          "p99": 7956.6136
+        },
+        "executionMs": {
+          "p50": 514,
+          "p90": 741,
+          "p95": 786,
+          "p99": 884
+        },
+        "queueMs": {
+          "p50": 3357,
+          "p90": 5868,
+          "p95": 6231,
+          "p99": 6468
+        },
+        "startupMs": {
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "compilationMs": {
+          "p50": 344.7434000000003,
+          "p90": 458.78659999999945,
+          "p95": 497.70690000000013,
+          "p99": 570.5121999999992
+        },
+        "runtimeMs": {
+          "p50": 153.11319999999978,
+          "p90": 272.22390000000087,
+          "p95": 317.71399999999994,
+          "p99": 500.90890000000036
+        }
+      }
+    }
+  ]
+}

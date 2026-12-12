@@ -1,6 +1,6 @@
 # Engineering evidence
 
-This report covers the independent CodeVed engineering changes made after baseline commit `f66e415`. The evidence supplied does not establish when specific internship work happened. Attribute the changes below to the follow-up project work and use separately dated evidence for internship claims.
+The queue, Docker runner, lease recovery, idempotency, worker observability, CI expansion, and catalogue resilience work in this report were completed as independent improvements after the AlgoUniversity internship. The reviewed code baseline is `f66e415`. Internship-specific feature and performance claims require their own dated evidence.
 
 ## Implementation and evidence
 
@@ -29,9 +29,10 @@ This report covers the independent CodeVed engineering changes made after baseli
 | Docker and containers | `docker compose build sandbox` and `node --test tests/sandbox.test.mjs` | Passed on GitHub's Ubuntu runner, along with a clean Docker Compose build and smoke test. |
 | GitHub Actions | [Testing branch run](https://github.com/Aditi-Gp/CodeVed/actions/runs/49010739646) | Both the judge regression and Compose jobs passed remotely. |
 | Worker scaling | [Three 50-client configurations](../benchmarks/README.md#worker-scaling-at-50-clients) | 450 measured Python jobs passed on the same host. One, two and four workers achieved 5.33, 6.73 and 6.26 jobs/s. Each configuration persisted exactly its expected number of result records. |
-| Timed worker recovery | [Raw experimental results](../benchmarks/native-recovery-2026-12-13.json) | 8 of 8 interrupted native jobs recovered after natural lease expiry. Median was 35.52 s and p95 was 35.55 s, with zero duplicate persisted verdicts or missing jobs. |
+| Timed worker recovery | [Three trials and raw data](../benchmarks/README.md#worker-termination-and-recovery) | 24 of 24 interrupted native jobs recovered after natural lease expiry. Pooled median was 35.80 s and p95 was 41.55 s, with zero duplicate persisted verdicts or missing jobs. |
+| Scaling variability | [Independent blocks and host profile](../benchmarks/README.md#independent-scaling-repeats-and-four-worker-profile) | 300 further jobs completed across six fresh stacks. Four workers finished the batches faster than two while individual compile and runtime stages slowed. |
 
-The changes have not been deployed to production. Authenticated production journeys, the Render root cause, and post-deployment comparison remain open. A successful local catalogue retry is evidence of client recovery behavior. It cannot identify why the origin request aborted or establish the service plan.
+The Vercel frontend release is deployed and the saved-catalogue behavior passed a browser-only outage simulation on the public domain. A public compiler run returned the expected result through the existing execution endpoint. The isolated backend worker rollout, authenticated journeys on the updated backend, and the cause of the Render stalls remain open. [Deployment verification](DEPLOYMENT_VALIDATION.md)
 
 ## Claims
 
@@ -47,7 +48,7 @@ The changes have not been deployed to production. Authenticated production journ
 | Submission persistence | Verified | Tested persisted verdicts, user progress, duplicate-request behavior, failed writes and native worker recovery with disposable MongoDB. |
 | AWS deployment | Partially verified | The repository contains AWS Fargate and ECR deployment artifacts. Current AWS deployment and production usage remain unverified. |
 
-An interview-safe summary is “Built a C++, Python and Java online judge with a MongoDB-backed job queue, fenced worker recovery and idempotent submissions. In a same-host Python benchmark at 50 concurrent clients, doubling the worker processes increased throughput by 26.2% and reduced p95 queue wait by 20.2%. Recovered all eight jobs from a controlled worker termination with a median persisted-verdict time of 35.52 seconds and zero duplicate verdicts.”
+An interview-safe summary is “Built a C++, Python and Java online judge with a MongoDB-backed job queue, fenced worker recovery and idempotent submissions. In an initial same-host Python benchmark at 50 concurrent clients, doubling the worker processes increased throughput by 26.2% and reduced p95 queue wait by 20.2%. Recovered 24 of 24 jobs across three controlled worker-termination trials with a median persisted-verdict time of 35.80 seconds and zero duplicate verdicts.”
 
 ## Changed files
 

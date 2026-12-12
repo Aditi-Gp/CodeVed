@@ -1,0 +1,364 @@
+{
+  "checkedAt": "2026-12-12T19:02:49.969Z",
+  "site": "https://www.codeved.org",
+  "simulateCatalogueOutage": false,
+  "observations": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "route": "/",
+      "events": [
+        {
+          "type": "document",
+          "url": "https://www.codeved.org/",
+          "status": 200,
+          "responseStartMs": 866.808
+        }
+      ],
+      "status": 200,
+      "title": "CodeVed, Get fluent, not just ranked"
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "route": "/problemlist",
+      "events": [
+        {
+          "type": "document",
+          "url": "https://www.codeved.org/problemlist",
+          "status": 200,
+          "responseStartMs": 254.111
+        },
+        {
+          "type": "request-failed",
+          "url": "https://fonts.gstatic.com/s/dmmono/v16/aFTR7PB1QTsUX8KYvumzEYOtbQ.woff2",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "type": "request-failed",
+          "url": "https://fonts.gstatic.com/s/fraunces/v40/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "type": "fetch",
+          "url": "https://codeved-server.onrender.com/api/problems",
+          "status": 200,
+          "responseStartMs": 744.53
+        },
+        {
+          "type": "document",
+          "url": "https://www.codeved.org/problemdetails",
+          "status": 200,
+          "responseStartMs": 258.664
+        },
+        {
+          "type": "fetch",
+          "url": "https://codeved-server.onrender.com/api/problems/6885a8902db612917b33ff8e",
+          "status": 200,
+          "responseStartMs": 1110.82
+        }
+      ],
+      "status": 200,
+      "title": "Problems — CodeVed",
+      "problemCount": 25,
+      "catalogueErrorVisible": false,
+      "savedCatalogueVisible": false,
+      "editorVisible": true,
+      "languageValue": "python"
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "route": "/compiler",
+      "events": [
+        {
+          "type": "document",
+          "url": "https://www.codeved.org/compiler",
+          "status": 200,
+          "responseStartMs": 267.776
+        }
+      ],
+      "status": 200,
+      "title": "Compiler — CodeVed"
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "route": "/login&register",
+      "events": [
+        {
+          "type": "document",
+          "url": "https://www.codeved.org/login&register",
+          "status": 200,
+          "responseStartMs": 251.703
+        }
+      ],
+      "status": 200,
+      "title": "Authenticate — CodeVed"
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "route": "/dashboard",
+      "events": [
+        {
+          "type": "document",
+          "url": "https://www.codeved.org/dashboard",
+          "status": 200,
+          "responseStartMs": 251.142
+        }
+      ],
+      "status": 200,
+      "title": "Dashboard — CodeVed",
+      "signedOutState": true
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "/",
+      "events": [
+        {
+          "type": "document",
+          "url": "https://www.codeved.org/",
+          "status": 200,
+          "responseStartMs": 163.569
+        }
+      ],
+      "status": 200,
+      "title": "CodeVed, Get fluent, not just ranked"
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "/problemlist",
+      "events": [
+        {
+          "type": "document",
+          "url": "https://www.codeved.org/problemlist",
+          "status": 200,
+          "responseStartMs": 75.784
+        },
+        {
+          "type": "request-failed",
+          "url": "https://fonts.gstatic.com/s/fraunces/v40/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "type": "fetch",
+          "url": "https://codeved-server.onrender.com/api/problems",
+          "status": 200,
+          "responseStartMs": 662.892
+        },
+        {
+          "type": "document",
+          "url": "https://www.codeved.org/problemdetails",
+          "status": 200,
+          "responseStartMs": 35.863
+        },
+        {
+          "type": "fetch",
+          "url": "https://codeved-server.onrender.com/api/problems/6885a8902db612917b33ff8e",
+          "status": 200,
+          "responseStartMs": 547.421
+        }
+      ],
+      "status": 200,
+      "title": "Problems — CodeVed",
+      "problemCount": 25,
+      "catalogueErrorVisible": false,
+      "savedCatalogueVisible": false,
+      "editorVisible": true,
+      "languageValue": "python"
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "/compiler",
+      "events": [
+        {
+          "type": "document",
+          "url": "https://www.codeved.org/compiler",
+          "status": 200,
+          "responseStartMs": 33.52
+        }
+      ],
+      "status": 200,
+      "title": "Compiler — CodeVed"
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "/login&register",
+      "events": [
+        {
+          "type": "document",
+          "url": "https://www.codeved.org/login&register",
+          "status": 200,
+          "responseStartMs": 66.766
+        }
+      ],
+      "status": 200,
+      "title": "Authenticate — CodeVed"
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "/dashboard",
+      "events": [
+        {
+          "type": "document",
+          "url": "https://www.codeved.org/dashboard",
+          "status": 200,
+          "responseStartMs": 34.341
+        }
+      ],
+      "status": 200,
+      "title": "Dashboard — CodeVed",
+      "signedOutState": true
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "/",
+      "events": [
+        {
+          "type": "document",
+          "url": "https://www.codeved.org/",
+          "status": 200,
+          "responseStartMs": 133.587
+        }
+      ],
+      "status": 200,
+      "title": "CodeVed, Get fluent, not just ranked"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "/problemlist",
+      "events": [
+        {
+          "type": "document",
+          "url": "https://www.codeved.org/problemlist",
+          "status": 200,
+          "responseStartMs": 49.001
+        },
+        {
+          "type": "request-failed",
+          "url": "https://fonts.gstatic.com/s/fraunces/v40/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "type": "request-failed",
+          "url": "https://fonts.gstatic.com/s/kalam/v18/YA9dr0Wd4kDdMthROCc.woff2",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "type": "request-failed",
+          "url": "https://fonts.gstatic.com/s/dmmono/v16/aFTU7PB1QTsUX8KYthqQBA.woff2",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "type": "fetch",
+          "url": "https://codeved-server.onrender.com/api/problems",
+          "status": 200,
+          "responseStartMs": 656.238
+        },
+        {
+          "type": "document",
+          "url": "https://www.codeved.org/problemdetails",
+          "status": 200,
+          "responseStartMs": 40.64
+        },
+        {
+          "type": "fetch",
+          "url": "https://codeved-server.onrender.com/api/problems/6885a8902db612917b33ff8e",
+          "status": 200,
+          "responseStartMs": 550.096
+        }
+      ],
+      "status": 200,
+      "title": "Problems — CodeVed",
+      "problemCount": 25,
+      "catalogueErrorVisible": false,
+      "savedCatalogueVisible": false,
+      "editorVisible": true,
+      "languageValue": "python"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "/compiler",
+      "events": [
+        {
+          "type": "document",
+          "url": "https://www.codeved.org/compiler",
+          "status": 200,
+          "responseStartMs": 52.172
+        }
+      ],
+      "status": 200,
+      "title": "Compiler — CodeVed"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "/login&register",
+      "events": [
+        {
+          "type": "document",
+          "url": "https://www.codeved.org/login&register",
+          "status": 200,
+          "responseStartMs": 91.148
+        }
+      ],
+      "status": 200,
+      "title": "Authenticate — CodeVed"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "/dashboard",
+      "events": [
+        {
+          "type": "document",
+          "url": "https://www.codeved.org/dashboard",
+          "status": 200,
+          "responseStartMs": 71.3
+        }
+      ],
+      "status": 200,
+      "title": "Dashboard — CodeVed",
+      "signedOutState": true
+    }
+  ]
+}

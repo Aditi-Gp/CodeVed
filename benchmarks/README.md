@@ -91,6 +91,25 @@ Four two-slot workers claimed eight judged Python jobs with a five-second fixtur
 
 **8 of 8** interrupted jobs recovered. Median recovery was **35.52 s**, p95 was **35.55 s**, and MongoDB showed **zero duplicate persisted verdicts, zero missing records, and zero unrecovered jobs** at the experiment deadline. Each submission completed on its second attempt. This experiment used the native test runner. It does not measure a host or database failure. [Raw recovery results](native-recovery-2026-12-13.json)
 
+Two fresh trials increased the total to **24 of 24 recovered**, with a pooled median of **35.80 s** and p95 of **41.55 s**. The per-trial medians were 35.52 s, 35.80 s, and 41.51 s. Every submission finished on its second attempt, and the three trials produced zero duplicate verdicts, missing records, or unrecovered jobs. The 30-second lease accounts for most of the wait. The remainder includes claim polling, process startup, the five-second Python fixture, and verdict persistence. [Second trial](native-recovery-2-2026-12-13.json) · [Third trial](native-recovery-3-2026-12-13.json)
+
 ```sh
 CODEVED_TEST_MONGO_URI=mongodb://127.0.0.1:27017 node benchmarks/recovery.mjs
 ```
+
+## Independent scaling repeats and four-worker profile
+
+Two additional blocks ran 50 measured Python jobs per configuration, with one warm-up per configuration and a newly started service stack and database for every wave. Worker order was 4, 2, 1 in the first block and 1, 4, 2 in the second. Incomplete data from a Windows launcher exit was excluded. The affected configuration was restarted with fresh loopback ports. All 300 measured jobs finished, and the database audit found 51 successful records including warm-up in each of the six runs.
+
+| Worker processes | First block jobs/s | Second block jobs/s | First block queue p95 | Second block queue p95 |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 3.10 | 3.64 | 13.87 s | 10.69 s |
+| 2 | 6.27 | 4.20 | 6.23 s | 8.79 s |
+| 4 | 6.41 | 4.91 | 5.40 s | 6.61 s |
+
+In both repeats, four workers finished the batch faster than two. The initial four-worker throughput regression did not reproduce. At four workers, compile p95 rose from **498 to 785 ms** in the first block and from **647 to 1,013 ms** in the second. Run p95 rose from **318 to 610 ms** and from **437 to 733 ms**. The worker pool used about **344–346 MiB** of peak combined RSS, compared with **174 MiB** at two workers. Whole-host CPU averaged **98.8% and 90.1%** over the four-worker sampling windows, versus **94.2% and 89.8%** at two. This is consistent with CPU contention on the shared Windows host. The samples do not isolate child-process CPU, paging, or background load as the cause. Four workers reduced queue wait enough to offset slower individual stages in these repeats.
+
+Reproduce using the scaling command above with `CODEVED_BENCH_RUNS=1`, a fresh invocation of the local stack for each row, and the stated worker orders. The raw readings include host CPU counters and memory and aggregate Node worker RSS.
+
+- Block 1 raw results for [one worker](repeat-b1-1w-2026-12-13.json), [two workers](repeat-b1-2w-2026-12-13.json), and [four workers](repeat-b1-4w-2026-12-13.json)
+- Block 2 raw results for [one worker](repeat-b2-1w-2026-12-13.json), [two workers](repeat-b2-2w-2026-12-13.json), and [four workers](repeat-b2-4w-2026-12-13.json)

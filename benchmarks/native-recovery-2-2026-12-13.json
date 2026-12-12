@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-12T19:01:57.769Z",
+  "environment": {
+    "platform": "win32",
+    "node": "v24.15.0",
+    "cpu": "Intel(R) Core(TM) i5-1035G1 CPU @ 1.00GHz"
+  },
+  "workerCount": 4,
+  "slotsPerWorker": 2,
+  "interrupted": 8,
+  "recovered": 8,
+  "medianRecoveryMs": 35795,
+  "p95RecoveryMs": 35887,
+  "duplicateVerdicts": 0,
+  "missingRecords": 0,
+  "unrecoveredAtDeadline": 0,
+  "samples": [
+    {
+      "submissionId": "6b1d99ff8a34547e57e96020",
+      "attempts": 2,
+      "verdict": "Accepted",
+      "state": "finished",
+      "reclaimedExpiredLease": true,
+      "resultRecords": 1,
+      "recoveryMs": 35671
+    },
+    {
+      "submissionId": "6b1d99ff8a34547e57e96021",
+      "attempts": 2,
+      "verdict": "Accepted",
+      "state": "finished",
+      "reclaimedExpiredLease": true,
+      "resultRecords": 1,
+      "recoveryMs": 35780
+    },
+    {
+      "submissionId": "6b1d99ff8a34547e57e96022",
+      "attempts": 2,
+      "verdict": "Accepted",
+      "state": "finished",
+      "reclaimedExpiredLease": true,
+      "resultRecords": 1,
+      "recoveryMs": 35705
+    },
+    {
+      "submissionId": "6b1d99ff8a34547e57e96023",
+      "attempts": 2,
+      "verdict": "Accepted",
+      "state": "finished",
+      "reclaimedExpiredLease": true,
+      "resultRecords": 1,
+      "recoveryMs": 35754
+    },
+    {
+      "submissionId": "6b1d99ff8a34547e57e96024",
+      "attempts": 2,
+      "verdict": "Accepted",
+      "state": "finished",
+      "reclaimedExpiredLease": true,
+      "resultRecords": 1,
+      "recoveryMs": 35810
+    },
+    {
+      "submissionId": "6b1d99ff8a34547e57e96025",
+      "attempts": 2,
+      "verdict": "Accepted",
+      "state": "finished",
+      "reclaimedExpiredLease": true,
+      "resultRecords": 1,
+      "recoveryMs": 35844
+    },
+    {
+      "submissionId": "6b1d99ff8a34547e57e96026",
+      "attempts": 2,
+      "verdict": "Accepted",
+      "state": "finished",
+      "reclaimedExpiredLease": true,
+      "resultRecords": 1,
+      "recoveryMs": 35872
+    },
+    {
+      "submissionId": "6b1d99ff8a34547e57e96027",
+      "attempts": 2,
+      "verdict": "Accepted",
+      "state": "finished",
+      "reclaimedExpiredLease": true,
+      "resultRecords": 1,
+      "recoveryMs": 35887
+    }
+  ]
+}

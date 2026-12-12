@@ -1,0 +1,399 @@
+{
+  "checkedAt": "2026-12-12T19:03:20.110Z",
+  "site": "https://www.codeved.org",
+  "simulateCatalogueOutage": true,
+  "observations": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "route": "/",
+      "events": [
+        {
+          "type": "document",
+          "url": "https://www.codeved.org/",
+          "status": 200,
+          "responseStartMs": 205.308
+        }
+      ],
+      "status": 200,
+      "title": "CodeVed, Get fluent, not just ranked"
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "route": "/problemlist",
+      "events": [
+        {
+          "type": "document",
+          "url": "https://www.codeved.org/problemlist",
+          "status": 200,
+          "responseStartMs": 117.531
+        },
+        {
+          "type": "request-failed",
+          "url": "https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K4.woff2",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "type": "fetch",
+          "url": "https://codeved-server.onrender.com/api/problems",
+          "status": 503,
+          "responseStartMs": 37.143
+        },
+        {
+          "type": "console-error",
+          "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+        },
+        {
+          "type": "fetch",
+          "url": "https://codeved-server.onrender.com/api/problems",
+          "status": 503,
+          "responseStartMs": 65.672
+        },
+        {
+          "type": "console-error",
+          "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+        }
+      ],
+      "status": 200,
+      "title": "Problems — CodeVed",
+      "problemCount": 25,
+      "catalogueErrorVisible": false,
+      "savedCatalogueVisible": true
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "route": "/compiler",
+      "events": [
+        {
+          "type": "document",
+          "url": "https://www.codeved.org/compiler",
+          "status": 200,
+          "responseStartMs": 83.807
+        }
+      ],
+      "status": 200,
+      "title": "Compiler — CodeVed"
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "route": "/login&register",
+      "events": [
+        {
+          "type": "document",
+          "url": "https://www.codeved.org/login&register",
+          "status": 200,
+          "responseStartMs": 68.366
+        }
+      ],
+      "status": 200,
+      "title": "Authenticate — CodeVed"
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "route": "/dashboard",
+      "events": [
+        {
+          "type": "document",
+          "url": "https://www.codeved.org/dashboard",
+          "status": 200,
+          "responseStartMs": 58.387
+        }
+      ],
+      "status": 200,
+      "title": "Dashboard — CodeVed",
+      "signedOutState": true
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "/",
+      "events": [
+        {
+          "type": "document",
+          "url": "https://www.codeved.org/",
+          "status": 200,
+          "responseStartMs": 329.459
+        }
+      ],
+      "status": 200,
+      "title": "CodeVed, Get fluent, not just ranked"
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "/problemlist",
+      "events": [
+        {
+          "type": "document",
+          "url": "https://www.codeved.org/problemlist",
+          "status": 200,
+          "responseStartMs": 67.162
+        },
+        {
+          "type": "request-failed",
+          "url": "https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K4.woff2",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "type": "fetch",
+          "url": "https://codeved-server.onrender.com/api/problems",
+          "status": 503,
+          "responseStartMs": 10.113
+        },
+        {
+          "type": "console-error",
+          "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+        },
+        {
+          "type": "fetch",
+          "url": "https://codeved-server.onrender.com/api/problems",
+          "status": 503,
+          "responseStartMs": 7.053
+        },
+        {
+          "type": "console-error",
+          "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+        }
+      ],
+      "status": 200,
+      "title": "Problems — CodeVed",
+      "problemCount": 25,
+      "catalogueErrorVisible": false,
+      "savedCatalogueVisible": true
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "/compiler",
+      "events": [
+        {
+          "type": "document",
+          "url": "https://www.codeved.org/compiler",
+          "status": 200,
+          "responseStartMs": 62.89
+        },
+        {
+          "type": "request-failed",
+          "url": "https://fonts.gstatic.com/s/fraunces/v40/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "type": "request-failed",
+          "url": "https://fonts.gstatic.com/s/dmmono/v16/aFTU7PB1QTsUX8KYthqQBA.woff2",
+          "error": "net::ERR_ABORTED"
+        }
+      ],
+      "status": 200,
+      "title": "Compiler — CodeVed"
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "/login&register",
+      "events": [
+        {
+          "type": "document",
+          "url": "https://www.codeved.org/login&register",
+          "status": 200,
+          "responseStartMs": 114.942
+        },
+        {
+          "type": "request-failed",
+          "url": "https://fonts.gstatic.com/s/dmmono/v16/aFTR7PB1QTsUX8KYvumzEYOtbQ.woff2",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "type": "request-failed",
+          "url": "https://fonts.gstatic.com/s/fraunces/v40/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2",
+          "error": "net::ERR_ABORTED"
+        }
+      ],
+      "status": 200,
+      "title": "Authenticate — CodeVed"
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "/dashboard",
+      "events": [
+        {
+          "type": "document",
+          "url": "https://www.codeved.org/dashboard",
+          "status": 200,
+          "responseStartMs": 137.844
+        },
+        {
+          "type": "request-failed",
+          "url": "https://fonts.gstatic.com/s/fraunces/v40/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "type": "request-failed",
+          "url": "https://fonts.gstatic.com/s/kalam/v18/YA9dr0Wd4kDdMthROCc.woff2",
+          "error": "net::ERR_ABORTED"
+        }
+      ],
+      "status": 200,
+      "title": "Dashboard — CodeVed",
+      "signedOutState": true
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "/",
+      "events": [
+        {
+          "type": "document",
+          "url": "https://www.codeved.org/",
+          "status": 200,
+          "responseStartMs": 4598.866
+        }
+      ],
+      "status": 200,
+      "title": "CodeVed, Get fluent, not just ranked"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "/problemlist",
+      "events": [
+        {
+          "type": "document",
+          "url": "https://www.codeved.org/problemlist",
+          "status": 200,
+          "responseStartMs": 43.243
+        },
+        {
+          "type": "request-failed",
+          "url": "https://fonts.gstatic.com/s/dmmono/v16/aFTR7PB1QTsUX8KYvumzEYOtbQ.woff2",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "type": "request-failed",
+          "url": "https://fonts.gstatic.com/s/fraunces/v40/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "type": "request-failed",
+          "url": "https://fonts.gstatic.com/s/kalam/v18/YA9dr0Wd4kDdMthROCc.woff2",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "type": "fetch",
+          "url": "https://codeved-server.onrender.com/api/problems",
+          "status": 503,
+          "responseStartMs": 9.477
+        },
+        {
+          "type": "console-error",
+          "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+        },
+        {
+          "type": "fetch",
+          "url": "https://codeved-server.onrender.com/api/problems",
+          "status": 503,
+          "responseStartMs": 2.235
+        },
+        {
+          "type": "console-error",
+          "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+        }
+      ],
+      "status": 200,
+      "title": "Problems — CodeVed",
+      "problemCount": 25,
+      "catalogueErrorVisible": false,
+      "savedCatalogueVisible": true
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "/compiler",
+      "events": [
+        {
+          "type": "document",
+          "url": "https://www.codeved.org/compiler",
+          "status": 200,
+          "responseStartMs": 56.127
+        }
+      ],
+      "status": 200,
+      "title": "Compiler — CodeVed"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "/login&register",
+      "events": [
+        {
+          "type": "document",
+          "url": "https://www.codeved.org/login&register",
+          "status": 200,
+          "responseStartMs": 79.024
+        },
+        {
+          "type": "request-failed",
+          "url": "https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K4.woff2",
+          "error": "net::ERR_ABORTED"
+        }
+      ],
+      "status": 200,
+      "title": "Authenticate — CodeVed"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "route": "/dashboard",
+      "events": [
+        {
+          "type": "document",
+          "url": "https://www.codeved.org/dashboard",
+          "status": 200,
+          "responseStartMs": 72.633
+        },
+        {
+          "type": "request-failed",
+          "url": "https://fonts.gstatic.com/s/kalam/v18/YA9dr0Wd4kDdMthROCc.woff2",
+          "error": "net::ERR_ABORTED"
+        }
+      ],
+      "status": 200,
+      "title": "Dashboard — CodeVed",
+      "signedOutState": true
+    }
+  ]
+}

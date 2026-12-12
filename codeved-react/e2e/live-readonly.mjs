@@ -2,6 +2,7 @@ import { chromium } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
 
 const site = 'https://www.codeved.org';
+const simulateCatalogueOutage = process.env.CODEVED_SIMULATE_CATALOGUE_OUTAGE === '1';
 const browser = await chromium.launch();
 const observations = [];
 const safeUrl = value => {
@@ -11,6 +12,11 @@ const safeUrl = value => {
 try {
   for (const viewport of [{ width: 1440, height: 900 }, { width: 768, height: 1024 }, { width: 390, height: 844 }]) {
     const context = await browser.newContext({ viewport });
+    if (simulateCatalogueOutage) {
+      await context.route('**/api/problems', route => route.fulfill({
+        status: 503, headers: { 'Access-Control-Allow-Origin': site }, json: { error: 'Browser-only outage fixture' },
+      }));
+    }
     const page = await context.newPage();
     let events;
     page.on('pageerror', error => events?.push({ type: 'page-error', name: error.name }));
@@ -65,6 +71,8 @@ try {
 } finally {
   await browser.close();
 }
-const report = JSON.stringify({ checkedAt: new Date().toISOString(), site, observations }, null, 2);
+const report = JSON.stringify({ checkedAt: new Date().toISOString(), site, simulateCatalogueOutage, observations }, null, 2);
 if (process.argv[2]) await writeFile(process.argv[2], report + '\n');
 console.log(report);
+if (simulateCatalogueOutage && observations.some(row => row.route === '/problemlist'
+  && (!row.savedCatalogueVisible || !row.problemCount))) process.exitCode = 1;
