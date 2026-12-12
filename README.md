@@ -3,6 +3,7 @@
 CodeVed is a React coding platform for C++, Python and Java. Run programs with custom input, or sign in to submit solutions against stored problem cases and review your results. [Live site](https://www.codeved.org/)
 
 Express records jobs and results in MongoDB. A dedicated Node.js worker claims jobs with renewable leases and runs each attempt in a new, resource-limited Linux container. The judge compiles once per attempt, evaluates the cases, and persists the verdict before returning a final response. A submission key makes retries idempotent. React and Vite serve the UI through Nginx in Compose.
+<img width="950" height="413" alt="image" src="https://github.com/user-attachments/assets/e4d918c0-5fe6-4a05-86ac-edc839e09ef0" />
 
 ![CodeVed editor showing a Python solution and passing public examples](docs/codeved-ui.png)
 
