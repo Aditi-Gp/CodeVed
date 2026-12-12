@@ -19,7 +19,7 @@ const secretInput = '58 87';
 const secretOutput = '145';
 const validCode = 'a,b=map(int,input().split())\nprint(a+b)';
 const privateWrongCode = 'a,b=map(int,input().split())\nprint(5 if a==2 else 0)';
-let workspace, api, runner, token, userId, problemId;
+let workspace, api, runner, token, refreshToken, userId, problemId;
 
 async function startService(directory, script, env = {}) {
   const service = spawn(process.execPath, [script], {
@@ -28,6 +28,8 @@ async function startService(directory, script, env = {}) {
       ...process.env,
       PORT: '0',
       NODE_ENV: 'test',
+      CODEVED_INLINE_TEST: '1',
+      CODEVED_TRUSTED_LOCAL: '1',
       EXECUTION_TIMEOUT: '1500',
       COMPILATION_TIMEOUT: '15000',
       MAX_OUTPUT_SIZE: '4096',
@@ -111,7 +113,7 @@ before(async () => {
   assert.equal(registration.status, 200);
   const login = await request(api, '/api/auth/login', { method: 'POST', body: credentials });
   assert.equal(login.status, 200);
-  ({ token, user: { id: userId } } = login.body);
+  ({ token, refreshToken, user: { id: userId } } = login.body);
   assert.ok(token);
 });
 
@@ -142,6 +144,11 @@ test('starts without AI credentials, publishes only public examples, and require
     method: 'POST', body: { code: validCode, language: 'python' },
   });
   assert.equal(denied.status, 401);
+  const wrongTokenType = await request(api, '/api/auth/verify', { auth: refreshToken });
+  assert.equal(wrongTokenType.status, 401);
+  const refreshed = await request(api, '/api/auth/refresh', { method: 'POST', body: { refreshToken } });
+  assert.equal(refreshed.status, 200);
+  assert.equal((await request(api, '/api/auth/verify', { auth: refreshed.body.token })).status, 200);
   for (const service of [api, runner]) {
     const explanation = await request(service, '/api/explain', {
       method: 'POST', body: { code: validCode, language: 'python' },

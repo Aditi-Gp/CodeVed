@@ -59,10 +59,18 @@ export default function ProblemDetails() {
     setResults([]);
 
     try {
-      const res = await api.post(`/api/submit/${id}`, { 
+      let res = await api.post(`/api/submit/${id}`, {
         code, 
         language 
+      }, {
+        headers: { 'Idempotency-Key': crypto.randomUUID() },
       });
+      const deadline = Date.now() + 195000;
+      while (res.status === 202 && res.data.submissionId) {
+        if (Date.now() >= deadline) throw new Error('Submission is still pending. Check the dashboard for results.');
+        await new Promise(resolve => setTimeout(resolve, 1500));
+        res = await api.get(`/api/submit/${encodeURIComponent(res.data.submissionId)}/result`);
+      }
       
       if (res.data.verdict) {
         setVerdict(res.data.verdict);

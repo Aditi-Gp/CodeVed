@@ -20,7 +20,7 @@ setInterval(() => {
       rateLimitStore.delete(key);
     }
   }
-}, 60000); // Clean every minute
+}, 60000).unref();
 
 /**
  * Create rate limiter middleware
@@ -70,7 +70,7 @@ export const createRateLimiter = (options = {}) => {
         path: req.path,
         method: req.method,
         ip: req.ip,
-      });
+});
 
       return res.status(429).json({
         success: false,
@@ -87,6 +87,14 @@ export const createRateLimiter = (options = {}) => {
  * Pre-configured rate limiters for common use cases
  */
 export const rateLimiters = {
+  compiler: createRateLimiter({
+    maxRequests: Number(process.env.CODEVED_RUN_RATE_LIMIT) || 60,
+    keyGenerator: req => `compiler:${req.ip}`,
+  }),
+  poll: createRateLimiter({
+    maxRequests: Number(process.env.CODEVED_RUN_POLL_LIMIT) || 600,
+    keyGenerator: req => `execution-poll:${req.userId || req.ip}`,
+  }),
   // Strict rate limiter for auth endpoints (prevent brute force)
   auth: createRateLimiter({
     windowMs: 15 * 60 * 1000, // 15 minutes

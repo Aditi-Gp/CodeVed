@@ -92,10 +92,7 @@ install:
 
 # Lint code
 lint:
-	@echo "Linting code..."
-	@cd backend && npm run lint || true
-	@cd server && npm run lint || true
-	@cd frontend && npm run lint || true
+	node codeved-react/node_modules/eslint/bin/eslint.js --config codeved-react/eslint.config.js backend server tests benchmarks codeved-react/src codeved-react/e2e
 
 
 

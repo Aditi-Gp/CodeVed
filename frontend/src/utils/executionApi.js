@@ -27,7 +27,13 @@ executionApi.interceptors.request.use(
 
 // Response interceptor - handle errors
 executionApi.interceptors.response.use(
-  (response) => {
+  async (response) => {
+    const deadline = Date.now() + 195000;
+    while (response.status === 202 && response.data.runToken) {
+      if (Date.now() >= deadline) throw new Error('Execution is still pending');
+      await new Promise(resolve => setTimeout(resolve, 1500));
+      response = await executionApi.get('/run', { headers: { 'X-Run-Token': response.data.runToken } });
+    }
     return response;
   },
   (error) => {

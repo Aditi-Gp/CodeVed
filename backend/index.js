@@ -35,7 +35,7 @@ const PORT = Number(process.env.PORT ?? 8000);
 const statuses = { compile: 400, runtime: 422, timeout: 408, infrastructure: 503 };
 const allowedOrigins = process.env.ALLOWED_ORIGINS 
   ? process.env.ALLOWED_ORIGINS.split(',')
-  : ['http://codeved-frontend-bucket.s3-website.eu-north-1.amazonaws.com', 'http://localhost:5173', 'https://www.codeved.org', 'https://codeved.org/'];
+  : ['http://codeved-frontend-bucket.s3-website.eu-north-1.amazonaws.com', 'http://localhost:5173', 'https://www.codeved.org', 'https://codeved.org'];
 
 app.use(cors({
   origin: (origin, callback) => {
@@ -51,10 +51,10 @@ app.use(cors({
   },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Run-Token'],
 }));
 app.use(express.urlencoded({ extended: true }));
-app.use(express.json({ limit: '10mb' })); // Limit request size
+app.use(express.json({ limit: '512kb' }));
 
 
 //route1
@@ -84,7 +84,27 @@ app.get("/languages", (req, res) => {
 });
 
 
+const inlineTest = process.env.NODE_ENV === 'test' && process.env.CODEVED_INLINE_TEST === '1';
+
+async function forwardRun(req, res) {
+  try {
+    const base = process.env.CODEVED_QUEUE_API || 'http://127.0.0.1:5000';
+    const response = await fetch(new URL('/api/submit/run/custom', base), {
+      method: req.method,
+      headers: { 'Content-Type': 'application/json', 'X-Run-Token': req.get('X-Run-Token') || '' },
+      body: req.method === 'POST' ? JSON.stringify(req.body ?? {}) : undefined,
+      signal: AbortSignal.timeout(10000),
+    });
+    const data = await response.json().catch(() => ({ error: 'Execution result unavailable' }));
+    return res.status(response.status).set('Cache-Control', 'no-store').json(data);
+  } catch {
+    return res.status(503).json({ success: false, kind: 'infrastructure', error: 'Execution service unavailable', requestId: req.id });
+  }
+}
+
+app.get('/run', forwardRun);
 app.post("/run", async (req, res) => {
+  if (!inlineTest) return forwardRun(req, res);
   const requestId = req.id;
   const { language = 'cpp', code, input = '' } = req.body;
   
@@ -169,7 +189,7 @@ app.use((err, req, res, next) => {
 });
 
 // Start server
-const listener = app.listen(PORT, () => {
+const listener = app.listen(PORT, process.env.BIND_HOST, () => {
   logger.info(`Server started on port ${listener.address().port}`, {
     port: listener.address().port,
     environment: process.env.NODE_ENV || 'development',

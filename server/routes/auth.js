@@ -13,7 +13,7 @@ import { logger } from '../../backend/utils/logger.js';
 const router = express.Router();
 
 // JWT configuration
-const JWT_SECRET = process.env.JWT_SECRET || 'fallback-secret-change-in-production';
+const JWT_SECRET = process.env.JWT_SECRET;
 const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || '24h'; // 24 hours default
 const JWT_REFRESH_EXPIRES_IN = process.env.JWT_REFRESH_EXPIRES_IN || '7d'; // 7 days for refresh token
 
@@ -86,7 +86,7 @@ router.post('/register', rateLimiters.auth, async (req, res) => {
     await user.save();
 
     // Generate JWT tokens
-    const token = jwt.sign({ id: user._id }, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN });
+    const token = jwt.sign({ id: user._id, type: 'access' }, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN });
     const refreshToken = jwt.sign({ id: user._id, type: 'refresh' }, JWT_SECRET, { 
       expiresIn: JWT_REFRESH_EXPIRES_IN 
     });
@@ -156,7 +156,7 @@ router.post('/login', rateLimiters.auth, async (req, res) => {
     }
 
     // Generate JWT tokens
-    const token = jwt.sign({ id: user._id }, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN });
+    const token = jwt.sign({ id: user._id, type: 'access' }, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN });
     const refreshToken = jwt.sign({ id: user._id, type: 'refresh' }, JWT_SECRET, { 
       expiresIn: JWT_REFRESH_EXPIRES_IN 
     });
@@ -202,7 +202,7 @@ router.post('/refresh', async (req, res) => {
   }
 
   try {
-    const decoded = jwt.verify(refreshToken, JWT_SECRET);
+    const decoded = jwt.verify(refreshToken, JWT_SECRET, { algorithms: ['HS256'] });
     
     if (decoded.type !== 'refresh') {
       logger.warn('Invalid refresh token type', { requestId });
@@ -221,7 +221,7 @@ router.post('/refresh', async (req, res) => {
     }
 
     // Generate new access token
-    const token = jwt.sign({ id: user._id }, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN });
+    const token = jwt.sign({ id: user._id, type: 'access' }, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN });
 
     logger.info('Token refreshed', { requestId, userId: user._id });
 

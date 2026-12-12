@@ -1,0 +1,801 @@
+{
+  "date": "2026-12-12T18:21:52.339Z",
+  "environment": {
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "node": "v24.15.0",
+    "logicalCpus": 8,
+    "cpu": "Intel(R) Core(TM) i5-1035G1 CPU @ 1.00GHz",
+    "totalMemoryBytes": 16935964672,
+    "mode": "Baseline f66e415 Windows native inline execution"
+  },
+  "levels": [
+    5
+  ],
+  "runs": 3,
+  "minimum": 5,
+  "selected": [
+    "arithmetic",
+    "array",
+    "recursion",
+    "memory",
+    "compile"
+  ],
+  "batches": [
+    {
+      "language": "cpp",
+      "run": 1,
+      "concurrency": 5,
+      "warmup": {
+        "workload": "arithmetic",
+        "polls": 0,
+        "endToEndMs": 848.0600999999999,
+        "executionMs": 777,
+        "compilationMs": 701.1117999999999,
+        "runtimeMs": 68.57709999999997
+      },
+      "samples": [
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 1116.1803,
+          "executionMs": 1106,
+          "compilationMs": 985.9288999999999,
+          "runtimeMs": 112.92990000000009
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 1297.335,
+          "executionMs": 1287,
+          "compilationMs": 1166.5200999999997,
+          "runtimeMs": 104.10440000000017
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 1289.966,
+          "executionMs": 1280,
+          "compilationMs": 1094.7620000000002,
+          "runtimeMs": 157.06989999999996
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 1333.9035,
+          "executionMs": 1323,
+          "compilationMs": 1192.3784,
+          "runtimeMs": 89.79620000000023
+        },
+        {
+          "workload": "compile",
+          "polls": 0,
+          "endToEndMs": 2306.6768,
+          "executionMs": 2296,
+          "compilationMs": 2177.7256,
+          "runtimeMs": 63.92939999999999
+        }
+      ],
+      "workerReadings": [],
+      "requestsPerSecond": 2.1650812065668474,
+      "jobsPerSecond": 2.1650812065668474,
+      "failureRate": 0,
+      "timeoutRate": 0,
+      "percentiles": {
+        "endToEndMs": {
+          "p50": 1297.335,
+          "p90": 2306.6768,
+          "p95": 2306.6768,
+          "p99": 2306.6768
+        },
+        "executionMs": {
+          "p50": 1287,
+          "p90": 2296,
+          "p95": 2296,
+          "p99": 2296
+        },
+        "compilationMs": {
+          "p50": 1166.5200999999997,
+          "p90": 2177.7256,
+          "p95": 2177.7256,
+          "p99": 2177.7256
+        },
+        "runtimeMs": {
+          "p50": 104.10440000000017,
+          "p90": 157.06989999999996,
+          "p95": 157.06989999999996,
+          "p99": 157.06989999999996
+        }
+      }
+    },
+    {
+      "language": "cpp",
+      "run": 2,
+      "concurrency": 5,
+      "warmup": {
+        "workload": "arithmetic",
+        "polls": 0,
+        "endToEndMs": 712.1680999999999,
+        "executionMs": 709,
+        "compilationMs": 633.6493,
+        "runtimeMs": 70.57629999999972
+      },
+      "samples": [
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 1148.2441,
+          "executionMs": 1143,
+          "compilationMs": 1024.1893,
+          "runtimeMs": 110.93459999999959
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 1352.1480000000006,
+          "executionMs": 1347,
+          "compilationMs": 1223.9114,
+          "runtimeMs": 95.33710000000065
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 1344.4178000000002,
+          "executionMs": 1338,
+          "compilationMs": 1175.6606000000002,
+          "runtimeMs": 145.64260000000013
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 1379.0154000000002,
+          "executionMs": 1374,
+          "compilationMs": 1257.0235999999995,
+          "runtimeMs": 78.17860000000019
+        },
+        {
+          "workload": "compile",
+          "polls": 0,
+          "endToEndMs": 2297.0658000000003,
+          "executionMs": 2291,
+          "compilationMs": 2171.075,
+          "runtimeMs": 67.11610000000019
+        }
+      ],
+      "workerReadings": [],
+      "requestsPerSecond": 2.1750942142058887,
+      "jobsPerSecond": 2.1750942142058887,
+      "failureRate": 0,
+      "timeoutRate": 0,
+      "percentiles": {
+        "endToEndMs": {
+          "p50": 1352.1480000000006,
+          "p90": 2297.0658000000003,
+          "p95": 2297.0658000000003,
+          "p99": 2297.0658000000003
+        },
+        "executionMs": {
+          "p50": 1347,
+          "p90": 2291,
+          "p95": 2291,
+          "p99": 2291
+        },
+        "compilationMs": {
+          "p50": 1223.9114,
+          "p90": 2171.075,
+          "p95": 2171.075,
+          "p99": 2171.075
+        },
+        "runtimeMs": {
+          "p50": 95.33710000000065,
+          "p90": 145.64260000000013,
+          "p95": 145.64260000000013,
+          "p99": 145.64260000000013
+        }
+      }
+    },
+    {
+      "language": "cpp",
+      "run": 3,
+      "concurrency": 5,
+      "warmup": {
+        "workload": "arithmetic",
+        "polls": 0,
+        "endToEndMs": 715.7047000000002,
+        "executionMs": 713,
+        "compilationMs": 644.4567000000006,
+        "runtimeMs": 65.21829999999864
+      },
+      "samples": [
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 1288.1145999999999,
+          "executionMs": 1284,
+          "compilationMs": 1072.9842000000008,
+          "runtimeMs": 194.61609999999928
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 1293.4636,
+          "executionMs": 1289,
+          "compilationMs": 1172.4920999999995,
+          "runtimeMs": 90.4416999999994
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 1288.2767999999996,
+          "executionMs": 1283,
+          "compilationMs": 1136.2315999999992,
+          "runtimeMs": 141.77900000000045
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 1326.2870999999996,
+          "executionMs": 1321,
+          "compilationMs": 1203.3456999999999,
+          "runtimeMs": 79.89160000000084
+        },
+        {
+          "workload": "compile",
+          "polls": 0,
+          "endToEndMs": 2397.094899999999,
+          "executionMs": 2391,
+          "compilationMs": 2264.5060999999987,
+          "runtimeMs": 74.3132000000005
+        }
+      ],
+      "workerReadings": [],
+      "requestsPerSecond": 2.085023679405424,
+      "jobsPerSecond": 2.085023679405424,
+      "failureRate": 0,
+      "timeoutRate": 0,
+      "percentiles": {
+        "endToEndMs": {
+          "p50": 1293.4636,
+          "p90": 2397.094899999999,
+          "p95": 2397.094899999999,
+          "p99": 2397.094899999999
+        },
+        "executionMs": {
+          "p50": 1289,
+          "p90": 2391,
+          "p95": 2391,
+          "p99": 2391
+        },
+        "compilationMs": {
+          "p50": 1172.4920999999995,
+          "p90": 2264.5060999999987,
+          "p95": 2264.5060999999987,
+          "p99": 2264.5060999999987
+        },
+        "runtimeMs": {
+          "p50": 90.4416999999994,
+          "p90": 194.61609999999928,
+          "p95": 194.61609999999928,
+          "p99": 194.61609999999928
+        }
+      }
+    },
+    {
+      "language": "python",
+      "run": 1,
+      "concurrency": 5,
+      "warmup": {
+        "workload": "arithmetic",
+        "polls": 0,
+        "endToEndMs": 224.3078999999998,
+        "executionMs": 221,
+        "compilationMs": 156.7518,
+        "runtimeMs": 60.33249999999862
+      },
+      "samples": [
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 380.6743999999999,
+          "executionMs": 377,
+          "compilationMs": 224.52649999999994,
+          "runtimeMs": 144.72350000000006
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 442.6314000000002,
+          "executionMs": 439,
+          "compilationMs": 260.0733999999993,
+          "runtimeMs": 149.3050000000003
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 537.8996999999999,
+          "executionMs": 534,
+          "compilationMs": 285.2432000000008,
+          "runtimeMs": 232.32090000000062
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 482.4537999999993,
+          "executionMs": 478,
+          "compilationMs": 278.09939999999915,
+          "runtimeMs": 161.28499999999985
+        },
+        {
+          "workload": "compile",
+          "polls": 0,
+          "endToEndMs": 465.6376,
+          "executionMs": 460,
+          "compilationMs": 279.84590000000026,
+          "runtimeMs": 129.07250000000022
+        }
+      ],
+      "workerReadings": [],
+      "requestsPerSecond": 9.284368317575902,
+      "jobsPerSecond": 9.284368317575902,
+      "failureRate": 0,
+      "timeoutRate": 0,
+      "percentiles": {
+        "endToEndMs": {
+          "p50": 465.6376,
+          "p90": 537.8996999999999,
+          "p95": 537.8996999999999,
+          "p99": 537.8996999999999
+        },
+        "executionMs": {
+          "p50": 460,
+          "p90": 534,
+          "p95": 534,
+          "p99": 534
+        },
+        "compilationMs": {
+          "p50": 278.09939999999915,
+          "p90": 285.2432000000008,
+          "p95": 285.2432000000008,
+          "p99": 285.2432000000008
+        },
+        "runtimeMs": {
+          "p50": 149.3050000000003,
+          "p90": 232.32090000000062,
+          "p95": 232.32090000000062,
+          "p99": 232.32090000000062
+        }
+      }
+    },
+    {
+      "language": "python",
+      "run": 2,
+      "concurrency": 5,
+      "warmup": {
+        "workload": "arithmetic",
+        "polls": 0,
+        "endToEndMs": 250.48919999999998,
+        "executionMs": 247,
+        "compilationMs": 170.52250000000095,
+        "runtimeMs": 71.48409999999967
+      },
+      "samples": [
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 406.41380000000026,
+          "executionMs": 403,
+          "compilationMs": 245.28850000000057,
+          "runtimeMs": 148.89470000000074
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 405.34919999999875,
+          "executionMs": 401,
+          "compilationMs": 260.47079999999914,
+          "runtimeMs": 114.3798999999999
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 487.1921999999995,
+          "executionMs": 483,
+          "compilationMs": 255.38370000000032,
+          "runtimeMs": 212.85850000000028
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 438.8130000000001,
+          "executionMs": 433,
+          "compilationMs": 277.02790000000095,
+          "runtimeMs": 118.16059999999925
+        },
+        {
+          "workload": "compile",
+          "polls": 0,
+          "endToEndMs": 444.0511000000006,
+          "executionMs": 438,
+          "compilationMs": 279.96920000000136,
+          "runtimeMs": 106.35930000000008
+        }
+      ],
+      "workerReadings": [],
+      "requestsPerSecond": 10.247115334562178,
+      "jobsPerSecond": 10.247115334562178,
+      "failureRate": 0,
+      "timeoutRate": 0,
+      "percentiles": {
+        "endToEndMs": {
+          "p50": 438.8130000000001,
+          "p90": 487.1921999999995,
+          "p95": 487.1921999999995,
+          "p99": 487.1921999999995
+        },
+        "executionMs": {
+          "p50": 433,
+          "p90": 483,
+          "p95": 483,
+          "p99": 483
+        },
+        "compilationMs": {
+          "p50": 260.47079999999914,
+          "p90": 279.96920000000136,
+          "p95": 279.96920000000136,
+          "p99": 279.96920000000136
+        },
+        "runtimeMs": {
+          "p50": 118.16059999999925,
+          "p90": 212.85850000000028,
+          "p95": 212.85850000000028,
+          "p99": 212.85850000000028
+        }
+      }
+    },
+    {
+      "language": "python",
+      "run": 3,
+      "concurrency": 5,
+      "warmup": {
+        "workload": "arithmetic",
+        "polls": 0,
+        "endToEndMs": 205.58889999999883,
+        "executionMs": 203,
+        "compilationMs": 137.23580000000038,
+        "runtimeMs": 61.30069999999978
+      },
+      "samples": [
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 337.53669999999875,
+          "executionMs": 334,
+          "compilationMs": 215.52560000000085,
+          "runtimeMs": 109.41120000000046
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 355.3222000000005,
+          "executionMs": 351,
+          "compilationMs": 222.01350000000093,
+          "runtimeMs": 112.54449999999997
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 435.5532000000003,
+          "executionMs": 431,
+          "compilationMs": 231.09590000000026,
+          "runtimeMs": 174.39159999999902
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 381.40259999999944,
+          "executionMs": 376,
+          "compilationMs": 235.64350000000013,
+          "runtimeMs": 102.97570000000087
+        },
+        {
+          "workload": "compile",
+          "polls": 0,
+          "endToEndMs": 397.0136000000002,
+          "executionMs": 391,
+          "compilationMs": 239.90620000000126,
+          "runtimeMs": 101.57549999999901
+        }
+      ],
+      "workerReadings": [],
+      "requestsPerSecond": 11.463972174646706,
+      "jobsPerSecond": 11.463972174646706,
+      "failureRate": 0,
+      "timeoutRate": 0,
+      "percentiles": {
+        "endToEndMs": {
+          "p50": 381.40259999999944,
+          "p90": 435.5532000000003,
+          "p95": 435.5532000000003,
+          "p99": 435.5532000000003
+        },
+        "executionMs": {
+          "p50": 376,
+          "p90": 431,
+          "p95": 431,
+          "p99": 431
+        },
+        "compilationMs": {
+          "p50": 231.09590000000026,
+          "p90": 239.90620000000126,
+          "p95": 239.90620000000126,
+          "p99": 239.90620000000126
+        },
+        "runtimeMs": {
+          "p50": 109.41120000000046,
+          "p90": 174.39159999999902,
+          "p95": 174.39159999999902,
+          "p99": 174.39159999999902
+        }
+      }
+    },
+    {
+      "language": "java",
+      "run": 1,
+      "concurrency": 5,
+      "warmup": {
+        "workload": "arithmetic",
+        "polls": 0,
+        "endToEndMs": 865.4297000000006,
+        "executionMs": 863,
+        "compilationMs": 696.0407999999989,
+        "runtimeMs": 163.9381000000012
+      },
+      "samples": [
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 2340.686100000001,
+          "executionMs": 2337,
+          "compilationMs": 1655.9236999999994,
+          "runtimeMs": 665.4841000000015
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 2438.4205999999995,
+          "executionMs": 2434,
+          "compilationMs": 2104.1389,
+          "runtimeMs": 323.2644
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 2286.8022999999994,
+          "executionMs": 2282,
+          "compilationMs": 1734.6610999999994,
+          "runtimeMs": 524.2365999999984
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 2270.3873999999996,
+          "executionMs": 2265,
+          "compilationMs": 1852.9040999999997,
+          "runtimeMs": 379.40650000000096
+        },
+        {
+          "workload": "compile",
+          "polls": 0,
+          "endToEndMs": 2446.694599999999,
+          "executionMs": 2440,
+          "compilationMs": 2206.1008999999995,
+          "runtimeMs": 191.5017000000007
+        }
+      ],
+      "workerReadings": [],
+      "requestsPerSecond": 2.042894575689979,
+      "jobsPerSecond": 2.042894575689979,
+      "failureRate": 0,
+      "timeoutRate": 0,
+      "percentiles": {
+        "endToEndMs": {
+          "p50": 2340.686100000001,
+          "p90": 2446.694599999999,
+          "p95": 2446.694599999999,
+          "p99": 2446.694599999999
+        },
+        "executionMs": {
+          "p50": 2337,
+          "p90": 2440,
+          "p95": 2440,
+          "p99": 2440
+        },
+        "compilationMs": {
+          "p50": 1852.9040999999997,
+          "p90": 2206.1008999999995,
+          "p95": 2206.1008999999995,
+          "p99": 2206.1008999999995
+        },
+        "runtimeMs": {
+          "p50": 379.40650000000096,
+          "p90": 665.4841000000015,
+          "p95": 665.4841000000015,
+          "p99": 665.4841000000015
+        }
+      }
+    },
+    {
+      "language": "java",
+      "run": 2,
+      "concurrency": 5,
+      "warmup": {
+        "workload": "arithmetic",
+        "polls": 0,
+        "endToEndMs": 1261.8160000000007,
+        "executionMs": 1259,
+        "compilationMs": 1008.2269000000015,
+        "runtimeMs": 245.80229999999938
+      },
+      "samples": [
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 3255.9969999999994,
+          "executionMs": 3251,
+          "compilationMs": 2738.687700000002,
+          "runtimeMs": 501.84990000000107
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 3411.9044999999987,
+          "executionMs": 3405,
+          "compilationMs": 2850.8329999999987,
+          "runtimeMs": 532.1346000000012
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 3345.6234999999997,
+          "executionMs": 3338,
+          "compilationMs": 2851.669399999999,
+          "runtimeMs": 451.53359999999884
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 3224.4264000000003,
+          "executionMs": 3217,
+          "compilationMs": 2677.7757999999994,
+          "runtimeMs": 489.83280000000013
+        },
+        {
+          "workload": "compile",
+          "polls": 0,
+          "endToEndMs": 3483.9453999999987,
+          "executionMs": 3476,
+          "compilationMs": 3156.011999999999,
+          "runtimeMs": 257.0557000000008
+        }
+      ],
+      "workerReadings": [],
+      "requestsPerSecond": 1.4344095574364553,
+      "jobsPerSecond": 1.4344095574364553,
+      "failureRate": 0,
+      "timeoutRate": 0,
+      "percentiles": {
+        "endToEndMs": {
+          "p50": 3345.6234999999997,
+          "p90": 3483.9453999999987,
+          "p95": 3483.9453999999987,
+          "p99": 3483.9453999999987
+        },
+        "executionMs": {
+          "p50": 3338,
+          "p90": 3476,
+          "p95": 3476,
+          "p99": 3476
+        },
+        "compilationMs": {
+          "p50": 2850.8329999999987,
+          "p90": 3156.011999999999,
+          "p95": 3156.011999999999,
+          "p99": 3156.011999999999
+        },
+        "runtimeMs": {
+          "p50": 489.83280000000013,
+          "p90": 532.1346000000012,
+          "p95": 532.1346000000012,
+          "p99": 532.1346000000012
+        }
+      }
+    },
+    {
+      "language": "java",
+      "run": 3,
+      "concurrency": 5,
+      "warmup": {
+        "workload": "arithmetic",
+        "polls": 0,
+        "endToEndMs": 1238.6585000000014,
+        "executionMs": 1234,
+        "compilationMs": 1060.8232000000025,
+        "runtimeMs": 168.73979999999938
+      },
+      "samples": [
+        {
+          "workload": "arithmetic",
+          "polls": 0,
+          "endToEndMs": 2819.8989,
+          "executionMs": 2816,
+          "compilationMs": 2102.8351000000002,
+          "runtimeMs": 703.7147999999979
+        },
+        {
+          "workload": "array",
+          "polls": 0,
+          "endToEndMs": 3079.6350999999995,
+          "executionMs": 3075,
+          "compilationMs": 2542.0049,
+          "runtimeMs": 508.7623999999996
+        },
+        {
+          "workload": "recursion",
+          "polls": 0,
+          "endToEndMs": 2980.5246000000006,
+          "executionMs": 2975,
+          "compilationMs": 2491.1899999999987,
+          "runtimeMs": 469.02700000000186
+        },
+        {
+          "workload": "memory",
+          "polls": 0,
+          "endToEndMs": 3071.7402,
+          "executionMs": 3066,
+          "compilationMs": 2717.248099999997,
+          "runtimeMs": 313.50900000000183
+        },
+        {
+          "workload": "compile",
+          "polls": 0,
+          "endToEndMs": 3161.9509,
+          "executionMs": 3156,
+          "compilationMs": 2875.795399999999,
+          "runtimeMs": 234.90010000000257
+        }
+      ],
+      "workerReadings": [],
+      "requestsPerSecond": 1.5807706459237532,
+      "jobsPerSecond": 1.5807706459237532,
+      "failureRate": 0,
+      "timeoutRate": 0,
+      "percentiles": {
+        "endToEndMs": {
+          "p50": 3071.7402,
+          "p90": 3161.9509,
+          "p95": 3161.9509,
+          "p99": 3161.9509
+        },
+        "executionMs": {
+          "p50": 3066,
+          "p90": 3156,
+          "p95": 3156,
+          "p99": 3156
+        },
+        "compilationMs": {
+          "p50": 2542.0049,
+          "p90": 2875.795399999999,
+          "p95": 2875.795399999999,
+          "p99": 2875.795399999999
+        },
+        "runtimeMs": {
+          "p50": 469.02700000000186,
+          "p90": 703.7147999999979,
+          "p95": 703.7147999999979,
+          "p99": 703.7147999999979
+        }
+      }
+    }
+  ]
+}
