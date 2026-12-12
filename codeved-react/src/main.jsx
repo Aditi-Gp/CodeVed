@@ -8,7 +8,7 @@ const snippets = {
     ["01", <span className="text-[#77736c] italic"># find it once. remember it.</span>],
     ["02", <><span className="text-[#ff9d7a]">def </span>{" "}<span className="text-[#d9ff5a]">two_sum</span>(nums, target):</>],
     ["03", <>{"  "}seen = {"{}"}</>],
-    ["04", <>{"  "}<span className="text-[#ff9d7a]">for</span> i, n <span className="text-[#ff9d7a]">in</span>{" "}<span className="text-[#d9ff5a]">enumerate</span>(nums):</>],
+    ["04", <>{"  "}<span className="text-[#ff9d7a]">for</span> i, n <span className="text-[#ff9d7a]">in</span>{" "}<span className="text-[#d9ff5a]"> enumerate</span>(nums):</>],
     ["05", <>{"    "}<span className="text-[#ff9d7a]">if</span> target - n <span className="text-[#ff9d7a]">in</span> seen:</>],
     ["06", <>{"      "}<span className="text-[#ff9d7a]">return</span> [seen[target - n], i]</>],
     ["07", <>{"    "}seen[n] = i</>],
